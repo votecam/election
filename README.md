@@ -5,10 +5,9 @@ The web console election administrators use to run **VoteCam**, a civic-informat
 | | |
 | --- | --- |
 | Stack | React 19 · Vite 6 · Tailwind CSS 4 · React Router 7 |
-| Backend | [`votecam/backend`](https://github.com/votecam/backend) — `https://api.votecam.org/api` |
+| Backend | [`votecam/backend`](https://github.com/votecam/backend) |
 | Mobile app | [`votecam/mobile`](https://github.com/votecam/mobile) |
 | Languages | English / French (runtime page translation) |
-| Hosting | Static build; `public/_redirects` is set up for Netlify-style SPA routing |
 
 ---
 
@@ -23,8 +22,6 @@ The web console election administrators use to run **VoteCam**, a civic-informat
 - [API usage](#api-usage)
 - [Translation](#translation)
 - [Bulk centre upload](#bulk-centre-upload)
-- [Building and deploying](#building-and-deploying)
-- [Known issues](#known-issues)
 
 ---
 
@@ -56,19 +53,17 @@ npm install
 npm run dev            # http://localhost:5173
 ```
 
-By default the dashboard talks to the production API. To work against a local backend (`votecam/backend`, `npm run dev`, port 3000), set:
+To work against a local backend (`votecam/backend`, `npm run dev`, port 3000), set:
 
 ```bash
 # .env.local  (not committed; overrides .env)
 VITE_API_URL=http://localhost:3000/api
 ```
 
-The backend's CORS reflects any origin, so no proxy is needed.
-
 | Script | What it does |
 | --- | --- |
 | `npm run dev` | Vite dev server with HMR |
-| `npm run build` | Production build into `dist/` |
+| `npm run build` | Build into `dist/` |
 | `npm run preview` | Serve `dist/` locally to check a build |
 | `npm run lint` | Currently a no-op (`eslint.config.js.disabled`) |
 
@@ -78,13 +73,11 @@ Use an administrator account from the backend's `users` collection. A new admin 
 
 ## Environment variables
 
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `VITE_API_URL` | `https://api.votecam.org/api` | API base URL, **including** `/api` |
+| Variable | Purpose |
+| --- | --- |
+| `VITE_API_URL` | API base URL, **including** `/api` |
 
 `VITE_` variables are baked into the bundle at build time — never put secrets in them.
-
-> Uploaded files are **not** derived from `VITE_API_URL`: guide downloads (`ManageGuide.jsx`) and incident evidence (`ViewReportModal.jsx`) hard-code `https://api.votecam.org`. Against a local backend, data loads locally but files still come from production.
 
 ## Project structure
 
@@ -108,7 +101,6 @@ src/
 │       ├── reports/               # Incident reports: table, filters, stats, view / manage modals
 │       └── translator.js          # Runtime English ↔ French translation
 public/
-├── _redirects                     # SPA fallback: /* → /index.html 200
 ├── csv_template/                  # Excel template for bulk centre upload
 └── images/                        # Logos, flags
 ```
@@ -135,13 +127,11 @@ Everything under `/app` is wrapped in `Layout`, which sends users without a toke
 ## Authentication and roles
 
 1. `POST /user/login` returns `{ token, user }`; both are stored in `localStorage` (`token`, `user`).
-2. The Axios instance in `apiService.js` adds `Authorization: Bearer <token>` to every request. A `401` clears `token` and `user` from storage (the redirect line is commented out); `Layout` then sends the user to `/login` on the next navigation.
+2. The Axios instance in `apiService.js` adds `Authorization: Bearer <token>` to every request. A `401` clears `token` and `user` from storage; `Layout` then sends the user to `/login`.
 3. `AuthContext` exposes `isAdmin()`, `isSuperAdmin()` and `hasPermission(feature)`. In practice:
    - `HomeRedirect` sends users for whom `isAdmin()` is true to `/app/dashboard`, and everyone else to `/app/reports/all`.
    - `Sidebar.jsx` shows most menu sections only when `isAdmin()` is true.
    - `hasPermission()` encodes a different rule (super admin: everything; admin: incident reports only) but the sidebar does not use it.
-
-   The two rules disagree about which role is the restricted one — decide which is intended before changing either (see Known issues).
 
 The backend is the real gate: every write endpoint checks the token and role server-side, so hiding a menu item is only a convenience.
 
@@ -161,7 +151,7 @@ All calls go through `src/services/apiService.js`. Main endpoints (relative to `
 | Incidents | `GET /incidents/admin/all`, `GET /incidents/:id`, `PUT /incidents/:id`, `PUT /incidents/:id/status` |
 | Other | `GET /feedback/get-all-feedback`, `GET /auth/admin/citizens`, `GET /analytics/*`, `GET /activities` |
 
-Full request/response shapes: backend README or `https://api.votecam.org/api-docs`.
+Full request/response shapes are in the backend README.
 
 ## Translation
 
@@ -174,25 +164,3 @@ Because translation is machine-generated at runtime, check French wording for of
 1. **Centres → Upload** offers the template `public/csv_template/list_of_centre_registration_centre.xlsx` for download.
 2. Fill one row per polling centre. Required columns: `region`, `department`, `municipalities`, `contact_number`. Optional: `subdivision`, `description`, `responsible`, `accessibility`, `wait_time`, opening times, and `latitude` / `longitude` (when present, geocoding is skipped).
 3. Upload the `.xlsx` / `.xls` (≤ 5 MB). The API returns the number of centres created and a per-row error list, which the page displays.
-
-## Building and deploying
-
-```bash
-npm ci
-VITE_API_URL=https://api.votecam.org/api npm run build
-```
-
-Deploy the `dist/` folder to any static host.
-
-- **Netlify:** build command `npm run build`, publish directory `dist`; `public/_redirects` already handles client-side routes.
-- **nginx / CloudPanel:** serve `dist/` and add `try_files $uri /index.html;` so deep links such as `/app/reports/all` don't 404.
-
-## Known issues
-
-1. **Role names don't match the backend.** The API stores and returns roles as `SUPER_ADMIN` / `ADMIN`, but `AuthContext` checks for `super_admin`, `admin`, `Admin`, `Super Admin` or `superadmin`. Against the backend as committed, `isAdmin()` and `isSuperAdmin()` both return `false`, so every user lands on Incident Reports with most of the sidebar hidden. Compare roles case-insensitively, and settle which role is the limited one (see [Authentication and roles](#authentication-and-roles)).
-2. **Calls to endpoints the backend doesn't have:** `GET /centre/centres`, `GET /polling/stations`, `GET/PUT /user/profile` and `POST /user/logout` in `apiService.js` and the Users page. These return 404; remove them or add the routes.
-3. **Leftover debug logging** — the API URL, user role and permission checks are printed to the browser console (`apiService.js`, `Sidebar.jsx`).
-4. **Linting is disabled** (`eslint.config.js.disabled`, `npm run lint` only echoes).
-5. **The API host is hard-coded** for guide and evidence files (see [Environment variables](#environment-variables)).
-6. **`.env` is committed.** It only holds the public API URL today; keep it that way, and put anything environment-specific in `.env.local`.
-7. **No tests**, and the README you are reading replaced the default Vite template text.
