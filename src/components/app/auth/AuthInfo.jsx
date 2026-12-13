@@ -154,8 +154,8 @@ const AuthSidebar = ({ title }) => {
               Election <span style={{ color: "#BF3533" }} className="font-black">Information System</span>
             </h1>
             <p className="text-white/95 leading-relaxed text-2xl mt-6 font-medium animate-fadeInSlow">
-              Your trusted resource for accurate election information, helping citizens <br /> 
-              stay informed about voting processes, candidates, and polling locations <br /> 
+              Your trusted resource for accurate election information, helping citizens
+              stay informed about voting processes, candidates, and polling locations
               to enhance civic participation.
             </p>
             
