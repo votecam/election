@@ -417,6 +417,67 @@ const ICONS = {
       <path d="M5.5 7.25L3 13a3 3 0 0 0 5 0zM18.5 7.25L16 13a3 3 0 0 0 5 0z" />
     </>
   ),
+  // Accessibility features
+  wheelchair: (
+    <>
+      <circle cx="10" cy="4.5" r="1.75" />
+      <path d="M10 7.5v6h5.5l2.25 5" />
+      <path d="M10 10.5h5" />
+      <path d="M7.25 11.25a5 5 0 1 0 7.5 5.25" />
+    </>
+  ),
+  ear: (
+    <>
+      <path d="M7 9.5a5 5 0 0 1 10 0c0 2.5-1.5 3.5-2.5 4.75-.9 1.1-.75 2.25-1.5 3.5A2.75 2.75 0 0 1 8 16.5" />
+      <path d="M10 10a2 2 0 0 1 4 0c0 1-.75 1.5-1.5 2" />
+    </>
+  ),
+  braille: (
+    <>
+      {dot(8, 6, 1.6)}
+      {dot(8, 12, 1.6)}
+      {dot(16, 6, 1.6)}
+      {dot(16, 18, 1.6)}
+      <circle cx="16" cy="12" r="1.6" />
+      <circle cx="8" cy="18" r="1.6" />
+    </>
+  ),
+  elevator: (
+    <>
+      <rect x="4" y="3.5" width="16" height="17" rx="2" />
+      <path d="M12 3.5v17" />
+      <path d="M6.75 10L8.25 8.25 9.75 10M6.75 14l1.5 1.75L9.75 14" />
+    </>
+  ),
+  restroom: (
+    <>
+      <circle cx="7" cy="5" r="1.5" />
+      <circle cx="17" cy="5" r="1.5" />
+      <path d="M5 9h4v5H8v6H6v-6H5zM12 3.5v17" />
+      <path d="M15.5 9h3l1.5 6h-1.75v5h-2.5v-5H14z" />
+    </>
+  ),
+  parking: (
+    <>
+      <rect x="4" y="4" width="16" height="16" rx="3" />
+      <path d="M10 16.5v-9h3a2.75 2.75 0 0 1 0 5.5h-3" />
+    </>
+  ),
+  bus: (
+    <>
+      <rect x="5" y="3.5" width="14" height="14" rx="2.5" />
+      <path d="M5 11h14M8 17.5V20M16 17.5V20M9 3.5v0" />
+      {dot(8.5, 14.25)}
+      {dot(15.5, 14.25)}
+    </>
+  ),
+  'hand-helping': (
+    <>
+      <path d="M3.5 14.5l3-2.5h4l3.5 1.25a1.5 1.5 0 0 1-1 2.75H10" />
+      <path d="M3.5 19.5l3-1.5 6 1 7-4.5a1.6 1.6 0 0 0-2-2.5L14 13.5" />
+      <path d="M15.5 4.5a2 2 0 0 1 3 2.6L16 9.5l-2.5-2.4a2 2 0 0 1 2-2.6z" />
+    </>
+  ),
 };
 
 export default function Icon({ name, className = 'h-5 w-5', strokeWidth = 1.75, ...rest }) {

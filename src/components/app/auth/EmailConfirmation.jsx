@@ -21,6 +21,8 @@ const EmailConfirmation = () => {
       
       {/* Left Column - Email Confirmation */}
       <div className="w-full lg:w-2/5 flex items-center justify-center px-8 py-6 bg-gradient-to-br from-gray-50 to-gray-100 relative">
+        {/* Logo pinned to the top-left corner */}
+        <img src="/images/logo(2).png" alt="VoteCam" className="absolute left-6 top-3 z-10 h-24 w-24 object-contain" />
         {/* Single Fingerprint - Top Left */}
         <div className="absolute inset-0 z-0 overflow-hidden">
           <div className="absolute top-32 -left-40 w-[500px] h-[500px]">
@@ -55,13 +57,6 @@ const EmailConfirmation = () => {
 
         <div className="w-full max-w-md z-10">
           <div className="text-center py-12">
-            <div className="flex flex-col items-center mb-6 mt-4">
-              <img 
-                src="/images/logo(2).png" 
-                alt="Election Information System Logo" 
-                className="w-24 h-24 object-contain mb-2"
-              />
-            </div>
             
             {/* Lottie Animation - Better integration with design */}
             <div className="mb-6 mx-auto" style={{ width: "180px", height: "180px" }}>

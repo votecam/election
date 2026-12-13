@@ -5,7 +5,7 @@ import Icon from '../../../common/Icon';
 
 const Sidebar = ({ isOpen, toggleSidebar }) => {
   const location = useLocation();
-  const { user, hasPermission, isAdmin, isSuperAdmin } = useAuth();
+  const { user, hasPermission, isAdmin, isSuperAdmin, logout } = useAuth();
   
   // Debug: Let's see what roles we're actually getting
   
@@ -300,8 +300,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
           `}</style>
 
           {/* Sidebar Menu - Updated with professional styling */}
-          <nav className="flex-1 px-5 py-4 overflow-y-auto elegant-scrollbar pb-20" aria-label="Sidebar navigation">
-            <ul className="space-y-3">
+          <nav className="flex-1 px-5 py-4 overflow-y-auto elegant-scrollbar" aria-label="Sidebar navigation">
+            <ul className="space-y-1">
               {/* Dashboard - Updated with new home icon */}
               {/* Dashboard - Show only for Limited Admin */}
               {isAdmin() && (
@@ -309,15 +309,15 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                   <Link 
                     to="/app/dashboard"
                     onClick={handleMenuItemClick}
-                    className={`flex items-center px-3 py-3 transition-all duration-200 group focus-visible-only ${
+                    className={`flex items-center px-3 py-2 transition-all duration-200 group focus-visible-only ${
                       isActive('/dashboard') 
                         ? 'bg-white/80 text-gray-800 font-medium' 
                         : 'text-white hover:bg-white/10'
                     } rounded-lg focus:outline-none`}
                     aria-current={isActive('/dashboard') ? 'page' : undefined}
                   >
-                    <div className={`flex items-center justify-center w-9 h-9 ${isActive('/dashboard') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
-                      <Icon name="dashboard" className="h-6 w-6" />
+                    <div className={`flex items-center justify-center w-6 h-6 ${isActive('/dashboard') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
+                      <Icon name="dashboard" className="h-5 w-5" />
                     </div>
                     <span className="ml-3 font-medium text-lg whitespace-nowrap">Dashboard</span>
                   </Link>
@@ -328,10 +328,10 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
               {/* Centre Management - Show only for Limited Admin */}
               {isAdmin() && (
                 <li>
-                  <div className="space-y-1">
+                  <div>
                     <button
                       onClick={() => toggleMenu('centres')}
-                      className={`w-full flex items-center justify-between px-3 py-3 transition-all duration-200 group focus-visible-only ${
+                      className={`w-full flex items-center justify-between px-3 py-2 transition-all duration-200 group focus-visible-only ${
                         isMenuActive('/app/centres') 
                           ? 'bg-white text-gray-800 font-medium' 
                           : 'text-white hover:bg-white/10'
@@ -340,8 +340,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                       aria-controls="centres-menu"
                     >
                       <div className="flex items-center">
-                        <div className={`flex items-center justify-center w-9 h-9 ${isMenuActive('/app/centres') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
-                          <Icon name="building" className="h-6 w-6" />
+                        <div className={`flex items-center justify-center w-6 h-6 ${isMenuActive('/app/centres') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
+                          <Icon name="building" className="h-5 w-5" />
                         </div>
                         <span className="ml-3 font-medium text-lg whitespace-nowrap">Centre Management</span>
                       </div>
@@ -349,12 +349,12 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                     </button>
                     
                     {expandedMenus.centres && (
-                      <ul id="centres-menu" className="mt-1 pl-10 space-y-1">
+                      <ul id="centres-menu" className="mt-1 pl-9 space-y-0.5">
                         <li>
                           <Link 
                             to="/app/centres/register"
                             onClick={handleMenuItemClick}
-                            className={`flex items-center px-3 py-2.5 focus-visible-only ${
+                            className={`flex items-center px-3 py-1.5 focus-visible-only ${
                               isActive('/app/centres/register') 
                                 ? 'bg-white/80 text-gray-800 font-medium' 
                                 : 'text-white hover:bg-white/10'
@@ -369,7 +369,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                           <Link 
                             to="/app/centres/upload"
                             onClick={handleMenuItemClick}
-                            className={`flex items-center px-3 py-2.5 focus-visible-only ${
+                            className={`flex items-center px-3 py-1.5 focus-visible-only ${
                               isActive('/app/centres/upload') 
                                 ? 'bg-white/80 text-gray-800 font-medium' 
                                 : 'text-white hover:bg-white/10'
@@ -384,7 +384,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                           <Link 
                             to="/app/centres/manage-polling"
                             onClick={handleMenuItemClick}
-                            className={`flex items-center px-3 py-2.5 focus-visible-only ${
+                            className={`flex items-center px-3 py-1.5 focus-visible-only ${
                               isActive('/app/centres/manage-polling') 
                                 ? 'bg-white/80 text-gray-800 font-medium' 
                                 : 'text-white hover:bg-white/10'
@@ -404,10 +404,10 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
               {/* Candidate Management - Show only for Limited Admin */}
               {isAdmin() && (
                 <li>
-                <div className="space-y-1">
+                <div>
                   <button
                     onClick={() => toggleMenu('candidates')}
-                    className={`w-full flex items-center justify-between px-3 py-3 transition-all duration-200 group focus-visible-only ${
+                    className={`w-full flex items-center justify-between px-3 py-2 transition-all duration-200 group focus-visible-only ${
                       isMenuActive('/app/candidates') 
                         ? 'bg-white text-gray-800 font-medium' 
                         : 'text-white hover:bg-white/10'
@@ -416,8 +416,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                     aria-controls="candidates-menu"
                   >
                     <div className="flex items-center">
-                      <div className={`flex items-center justify-center w-9 h-9 ${isMenuActive('/app/candidates') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
-                        <Icon name="users" className="h-6 w-6" />
+                      <div className={`flex items-center justify-center w-6 h-6 ${isMenuActive('/app/candidates') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
+                        <Icon name="users" className="h-5 w-5" />
                       </div>
                       <span className="ml-3 font-medium text-lg whitespace-nowrap">Candidate Management</span>
                     </div>
@@ -425,12 +425,12 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                   </button>
                   
                   {expandedMenus.candidates && (
-                    <ul id="candidates-menu" className="mt-1 pl-10 space-y-1">
+                    <ul id="candidates-menu" className="mt-1 pl-9 space-y-0.5">
                       <li>
                         <Link 
                           to="/app/candidates/register"
                           onClick={handleMenuItemClick}
-                          className={`flex items-center px-3 py-2.5 focus-visible-only ${
+                          className={`flex items-center px-3 py-1.5 focus-visible-only ${
                             isActive('/app/candidates/register') 
                               ? 'bg-white/80 text-gray-800 font-medium' 
                               : 'text-white hover:bg-white/10'
@@ -446,7 +446,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                         <Link 
                           to="/app/candidates/manage"
                           onClick={handleMenuItemClick}
-                          className={`flex items-center px-3 py-2.5 focus-visible-only ${
+                          className={`flex items-center px-3 py-1.5 focus-visible-only ${
                             isActive('/app/candidates/manage') 
                               ? 'bg-white/80 text-gray-800 font-medium' 
                               : 'text-white hover:bg-white/10'
@@ -469,15 +469,15 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                 <Link 
                   to="/app/users"
                   onClick={handleMenuItemClick}
-                  className={`flex items-center px-3 py-3 transition-all duration-200 group focus-visible-only ${
+                  className={`flex items-center px-3 py-2 transition-all duration-200 group focus-visible-only ${
                     isActive('/users') 
                       ? 'bg-white/80 text-gray-800 font-medium' 
                       : 'text-white hover:bg-white/10'
                   } rounded-lg focus:outline-none`}
                   aria-current={isActive('/users') ? 'page' : undefined}
                 >
-                  <div className={`flex items-center justify-center w-9 h-9 ${isActive('/users') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
-                    <Icon name="citizens" className="h-6 w-6" />
+                  <div className={`flex items-center justify-center w-6 h-6 ${isActive('/users') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
+                    <Icon name="citizens" className="h-5 w-5" />
                   </div>
                   <span className="ml-3 font-medium text-lg whitespace-nowrap">Citizens</span>
                 </Link>
@@ -488,10 +488,10 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
               {/* Guide Management - Show only for Limited Admin */}
               {isAdmin() && (
                 <li>
-                <div className="space-y-1">
+                <div>
                   <button
                     onClick={() => toggleMenu('guides')}
-                    className={`w-full flex items-center justify-between px-3 py-3 transition-all duration-200 group focus-visible-only ${
+                    className={`w-full flex items-center justify-between px-3 py-2 transition-all duration-200 group focus-visible-only ${
                       isMenuActive('/app/guides') 
                         ? 'bg-white text-gray-800 font-medium' 
                         : 'text-white hover:bg-white/10'
@@ -500,8 +500,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                     aria-controls="guides-menu"
                   >
                     <div className="flex items-center">
-                      <div className={`flex items-center justify-center w-9 h-9 ${isMenuActive('/app/guides') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
-                        <Icon name="book-open" className="h-6 w-6" />
+                      <div className={`flex items-center justify-center w-6 h-6 ${isMenuActive('/app/guides') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
+                        <Icon name="book-open" className="h-5 w-5" />
                       </div>
                       <span className="ml-3 font-medium text-lg whitespace-nowrap">Guide Management</span>
                     </div>
@@ -509,12 +509,12 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                   </button>
                   
                   {expandedMenus.guides && (
-                    <ul id="guides-menu" className="mt-1 pl-10 space-y-1">
+                    <ul id="guides-menu" className="mt-1 pl-9 space-y-0.5">
                       <li>
                         <Link 
                           to="/app/guides/upload"
                           onClick={handleMenuItemClick}
-                          className={`flex items-center px-3 py-2.5 focus-visible-only ${
+                          className={`flex items-center px-3 py-1.5 focus-visible-only ${
                             isActive('/app/guides/upload') 
                               ? 'bg-white/80 text-gray-800 font-medium' 
                               : 'text-white hover:bg-white/10'
@@ -529,7 +529,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                         <Link 
                           to="/app/guides/manage"
                           onClick={handleMenuItemClick}
-                          className={`flex items-center px-3 py-2.5 focus-visible-only ${
+                          className={`flex items-center px-3 py-1.5 focus-visible-only ${
                             isActive('/app/guides/manage') 
                               ? 'bg-white/80 text-gray-800 font-medium' 
                               : 'text-white hover:bg-white/10'
@@ -552,15 +552,15 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                 <Link 
                   to="/app/analytics"
                   onClick={handleMenuItemClick}
-                  className={`flex items-center px-3 py-3 transition-all duration-200 group focus-visible-only ${
+                  className={`flex items-center px-3 py-2 transition-all duration-200 group focus-visible-only ${
                     isActive('/analytics') 
                       ? 'bg-white/80 text-gray-800 font-medium' 
                       : 'text-white hover:bg-white/10'
                   } rounded-lg focus:outline-none`}
                   aria-current={isActive('/analytics') ? 'page' : undefined}
                 >
-                  <div className={`flex items-center justify-center w-9 h-9 ${isActive('/analytics') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
-                    <Icon name="chart-pie" className="h-6 w-6" />
+                  <div className={`flex items-center justify-center w-6 h-6 ${isActive('/analytics') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
+                    <Icon name="chart-pie" className="h-5 w-5" />
                   </div>
                   <span className="ml-3 font-medium text-lg whitespace-nowrap">Analytics</span>
                 </Link>
@@ -570,10 +570,10 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
               {/* Administrators - Dropdown Menu - Show only for Limited Admin */}
               {isAdmin() && (
                 <li>
-                <div className="space-y-1">
+                <div>
                   <button
                     onClick={() => toggleMenu('administrators')}
-                    className={`w-full flex items-center justify-between px-3 py-3 transition-all duration-200 group focus-visible-only ${
+                    className={`w-full flex items-center justify-between px-3 py-2 transition-all duration-200 group focus-visible-only ${
                       isMenuActive('/app/administrators') 
                         ? 'bg-white text-gray-800 font-medium' 
                         : 'text-white hover:bg-white/10'
@@ -582,8 +582,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                     aria-controls="administrators-menu"
                   >
                     <div className="flex items-center">
-                      <div className={`flex items-center justify-center w-9 h-9 ${isMenuActive('/app/administrators') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
-                        <Icon name="user-shield" className="h-6 w-6" />
+                      <div className={`flex items-center justify-center w-6 h-6 ${isMenuActive('/app/administrators') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
+                        <Icon name="user-shield" className="h-5 w-5" />
                       </div>
                       <span className="ml-3 font-medium text-lg whitespace-nowrap">Administrators</span>
                     </div>
@@ -591,12 +591,12 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                   </button>
                   
                   {expandedMenus.administrators && (
-                    <ul id="administrators-menu" className="mt-1 pl-10 space-y-1">
+                    <ul id="administrators-menu" className="mt-1 pl-9 space-y-0.5">
                       <li>
                         <Link 
                           to="/app/administrator"
                           onClick={handleMenuItemClick}
-                          className={`flex items-center px-3 py-2.5 focus-visible-only ${
+                          className={`flex items-center px-3 py-1.5 focus-visible-only ${
                             isActive('/app/administrator') 
                               ? 'bg-white/80 text-gray-800 font-medium' 
                               : 'text-white hover:bg-white/10'
@@ -611,7 +611,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                         <Link 
                           to="/app/administrators/all"
                           onClick={handleMenuItemClick}
-                          className={`flex items-center px-3 py-2.5 focus-visible-only ${
+                          className={`flex items-center px-3 py-1.5 focus-visible-only ${
                             isActive('/app/administrators/all') 
                               ? 'bg-white/80 text-gray-800 font-medium' 
                               : 'text-white hover:bg-white/10'
@@ -634,15 +634,15 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                 <Link 
                   to="/app/feedback"
                   onClick={handleMenuItemClick}
-                  className={`flex items-center px-3 py-3 transition-all duration-200 group focus-visible-only ${
+                  className={`flex items-center px-3 py-2 transition-all duration-200 group focus-visible-only ${
                     isActive('/feedback') 
                       ? 'bg-white/80 text-gray-800 font-medium' 
                       : 'text-white hover:bg-white/10'
                   } rounded-lg focus:outline-none`}
                   aria-current={isActive('/feedback') ? 'page' : undefined}
                 >
-                  <div className={`flex items-center justify-center w-9 h-9 ${isActive('/feedback') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
-                    <Icon name="feedback" className="h-6 w-6" />
+                  <div className={`flex items-center justify-center w-6 h-6 ${isActive('/feedback') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
+                    <Icon name="feedback" className="h-5 w-5" />
                   </div>
                   <span className="ml-3 font-medium text-lg whitespace-nowrap">Feedback</span>
                 </Link>
@@ -651,10 +651,10 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
               
               {/* Reports - Dropdown Menu - Available for everyone */}
               <li>
-                <div className="space-y-1">
+                <div>
                   <button
                     onClick={() => toggleMenu('reports')}
-                    className={`w-full flex items-center justify-between px-3 py-3 transition-all duration-200 group focus-visible-only ${
+                    className={`w-full flex items-center justify-between px-3 py-2 transition-all duration-200 group focus-visible-only ${
                       isMenuActive('/app/reports') 
                         ? 'bg-white text-gray-800 font-medium' 
                         : 'text-white hover:bg-white/10'
@@ -663,8 +663,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                     aria-controls="reports-menu"
                   >
                     <div className="flex items-center">
-                      <div className={`flex items-center justify-center w-9 h-9 ${isMenuActive('/app/reports') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
-                        <Icon name="report" className="h-6 w-6" />
+                      <div className={`flex items-center justify-center w-6 h-6 ${isMenuActive('/app/reports') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
+                        <Icon name="report" className="h-5 w-5" />
                       </div>
                       <span className="ml-3 font-medium text-lg whitespace-nowrap">Citizens Reports</span>
                     </div>
@@ -672,12 +672,12 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                   </button>
                   
                   {expandedMenus.reports && (
-                    <ul id="reports-menu" className="mt-1 pl-10 space-y-1">
+                    <ul id="reports-menu" className="mt-1 pl-9 space-y-0.5">
                       <li>
                         <Link 
                           to="/app/reports/all"
                           onClick={handleMenuItemClick}
-                          className={`flex items-center px-3 py-2.5 focus-visible-only ${
+                          className={`flex items-center px-3 py-1.5 focus-visible-only ${
                             isActive('/app/reports/all') 
                               ? 'bg-white/80 text-gray-800 font-medium' 
                               : 'text-white hover:bg-white/10'
@@ -692,7 +692,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                         <Link 
                           to="/app/reports/manage"
                           onClick={handleMenuItemClick}
-                          className={`flex items-center px-3 py-2.5 focus-visible-only ${
+                          className={`flex items-center px-3 py-1.5 focus-visible-only ${
                             isActive('/app/reports/manage') 
                               ? 'bg-white/80 text-gray-800 font-medium' 
                               : 'text-white hover:bg-white/10'
@@ -711,10 +711,10 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
               {/* Notifications - Show only for Limited Admin */}
               {isAdmin() && (
                 <li>
-                <div className="space-y-1">
+                <div>
                   <button
                     onClick={() => toggleMenu('notifications')}
-                    className={`w-full flex items-center justify-between px-3 py-3 transition-all duration-200 group focus-visible-only ${
+                    className={`w-full flex items-center justify-between px-3 py-2 transition-all duration-200 group focus-visible-only ${
                       isMenuActive('/app/notifications') 
                         ? 'bg-white text-gray-800 font-medium' 
                         : 'text-white hover:bg-white/10'
@@ -723,8 +723,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                     aria-controls="notifications-menu"
                   >
                     <div className="flex items-center">
-                      <div className={`flex items-center justify-center w-9 h-9 ${isMenuActive('/app/notifications') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
-                        <Icon name="bell" className="h-6 w-6" />
+                      <div className={`flex items-center justify-center w-6 h-6 ${isMenuActive('/app/notifications') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
+                        <Icon name="bell" className="h-5 w-5" />
                       </div>
                       <span className="ml-3 font-medium text-lg whitespace-nowrap">Notifications</span>
                     </div>
@@ -732,12 +732,12 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                   </button>
                   
                   {expandedMenus.notifications && (
-                    <ul id="notifications-menu" className="mt-1 pl-10 space-y-1">
+                    <ul id="notifications-menu" className="mt-1 pl-9 space-y-0.5">
                       <li>
                         <Link 
                           to="/app/notifications/create"
                           onClick={handleMenuItemClick}
-                          className={`flex items-center px-3 py-2.5 focus-visible-only ${
+                          className={`flex items-center px-3 py-1.5 focus-visible-only ${
                             isActive('/app/notifications/create') 
                               ? 'bg-white/80 text-gray-800 font-medium' 
                               : 'text-white hover:bg-white/10'
@@ -752,7 +752,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                         <Link 
                           to="/app/notifications/all"
                           onClick={handleMenuItemClick}
-                          className={`flex items-center px-3 py-2.5 focus-visible-only ${
+                          className={`flex items-center px-3 py-1.5 focus-visible-only ${
                             isActive('/app/notifications/all') 
                               ? 'bg-white/80 text-gray-800 font-medium' 
                               : 'text-white hover:bg-white/10'
@@ -772,16 +772,16 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
               {/* Settings - Show only for Limited Admin */}
               {isAdmin() && (
                 <li>
-                <div className="space-y-1">
+                <div>
                   <button
                     onClick={() => toggleMenu('settings')}
-                    className={`w-full flex items-center justify-between px-3 py-3 transition-all duration-200 group focus-visible-only text-white hover:bg-white/10 rounded-lg focus:outline-none`}
+                    className={`w-full flex items-center justify-between px-3 py-2 transition-all duration-200 group focus-visible-only text-white hover:bg-white/10 rounded-lg focus:outline-none`}
                     aria-expanded={expandedMenus.settings}
                     aria-controls="settings-menu"
                   >
                     <div className="flex items-center">
-                      <div className={`flex items-center justify-center w-9 h-9 ${isMenuActive('/app/settings') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
-                        <Icon name="settings" className="h-6 w-6" />
+                      <div className={`flex items-center justify-center w-6 h-6 ${isMenuActive('/app/settings') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
+                        <Icon name="settings" className="h-5 w-5" />
                       </div>
                       <span className="ml-3 font-medium text-lg whitespace-nowrap">Settings</span>
                     </div>
@@ -789,12 +789,12 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                   </button>
                   
                   {expandedMenus.settings && (
-                    <ul id="settings-menu" className="mt-1 pl-10 space-y-1">
+                    <ul id="settings-menu" className="mt-1 pl-9 space-y-0.5">
                       <li>
                         <Link 
                           to="/app/settings"
                           onClick={handleMenuItemClick}
-                          className={`flex items-center px-3 py-2.5 focus-visible-only ${
+                          className={`flex items-center px-3 py-1.5 focus-visible-only ${
                             isActive('/app/settings') && location.pathname === '/app/settings'
                               ? 'bg-white/80 text-gray-800 font-medium'
                               : 'text-white hover:bg-white/10'
@@ -809,7 +809,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                         <Link 
                           to="/app/settings/manage"
                           onClick={handleMenuItemClick}
-                          className={`flex items-center px-3 py-2.5 focus-visible-only ${
+                          className={`flex items-center px-3 py-1.5 focus-visible-only ${
                             isActive('/app/settings/manage')
                               ? 'bg-white/80 text-gray-800 font-medium'
                               : 'text-white hover:bg-white/10'
@@ -828,8 +828,20 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
          
             </ul>
           </nav>
-          
-          {/* Footer area with user info */}
+
+          {/* Sign out, pinned to the bottom of the sidebar */}
+          <div className="shrink-0 border-t border-white/15 px-5 py-3">
+            <button
+              type="button"
+              onClick={() => logout()}
+              className="flex w-full items-center rounded-lg px-3 py-2 text-white transition-colors duration-200 hover:bg-white/10 focus-visible-only focus:outline-none"
+            >
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center">
+                <Icon name="logout" className="h-5 w-5" />
+              </span>
+              <span className="ml-3 text-lg font-medium">Logout</span>
+            </button>
+          </div>
           
         </div>
       </div>

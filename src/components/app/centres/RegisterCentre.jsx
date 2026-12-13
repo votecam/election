@@ -601,13 +601,13 @@ const RegisterCentre = () => {
             </label>
             <div className="grid grid-cols-2 gap-3">
               {[
-                { id: 'Wheelchair Access', label: 'Wheelchair Access', icon: '♿' },
-                { id: 'Hearing Loop', label: 'Hearing Loop', icon: '🎧' },
-                { id: 'Braille Signage', label: 'Braille Signage', icon: '👆' },
-                { id: 'Elevator', label: 'Elevator', icon: '🛗' },
-                { id: 'Accessible Toilet', label: 'Accessible Toilet', icon: '🚻' },
-                { id: 'Parking', label: 'Accessible Parking', icon: '🅿️' },
-                { id: 'Public Transport', label: 'Public Transport', icon: '🚌' },
+                { id: 'Wheelchair Access', label: 'Wheelchair Access', icon: 'wheelchair' },
+                { id: 'Hearing Loop', label: 'Hearing Loop', icon: 'ear' },
+                { id: 'Braille Signage', label: 'Braille Signage', icon: 'braille' },
+                { id: 'Elevator', label: 'Elevator', icon: 'elevator' },
+                { id: 'Accessible Toilet', label: 'Accessible Toilet', icon: 'restroom' },
+                { id: 'Parking', label: 'Accessible Parking', icon: 'parking' },
+                { id: 'Public Transport', label: 'Public Transport', icon: 'bus' },
               ].map((feature) => (
                 <div key={feature.id} className="flex items-center">
                   <input
@@ -623,8 +623,8 @@ const RegisterCentre = () => {
                       color: "#00694B" 
                     }}
                   />
-                  <label htmlFor={feature.id} className="ml-3 text-base font-medium text-gray-700">
-                    <span className="mr-2">{feature.icon}</span> {feature.label}
+                  <label htmlFor={feature.id} className="ml-3 flex items-center text-base font-medium text-gray-700">
+                    <Icon name={feature.icon} className="mr-2 h-4 w-4 shrink-0 text-gray-500" /> {feature.label}
                   </label>
                 </div>
               ))}

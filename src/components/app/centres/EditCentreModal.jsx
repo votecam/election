@@ -453,12 +453,12 @@ const EditCentreModal = ({ isOpen, onClose, centre, onSave }) => {
                 </h3>
                 <div className="grid grid-cols-2 gap-3">
                   {[
-                    { id: 'Wheelchair Access', label: 'Wheelchair Access', icon: '♿' },
-                    { id: 'Parking', label: 'Accessible Parking', icon: '🅿️' },
-                    { id: 'Public Transport', label: 'Public Transport', icon: '🚌' },
-                    { id: 'Elevator', label: 'Elevator', icon: '🔼' },
-                    { id: 'Restroom Access', label: 'Restroom Access', icon: '🚻' },
-                    { id: 'Assistance Available', label: 'Assistance Available', icon: '🤝' },
+                    { id: 'Wheelchair Access', label: 'Wheelchair Access', icon: 'wheelchair' },
+                    { id: 'Parking', label: 'Accessible Parking', icon: 'parking' },
+                    { id: 'Public Transport', label: 'Public Transport', icon: 'bus' },
+                    { id: 'Elevator', label: 'Elevator', icon: 'elevator' },
+                    { id: 'Restroom Access', label: 'Restroom Access', icon: 'restroom' },
+                    { id: 'Assistance Available', label: 'Assistance Available', icon: 'hand-helping' },
                   ].map((feature, index) => (
                     <div key={index} className="flex items-center">
                       <input
@@ -472,8 +472,8 @@ const EditCentreModal = ({ isOpen, onClose, centre, onSave }) => {
                           color: "#00694B" 
                         }}
                       />
-                      <label htmlFor={`accessibility-${index}`} className="ml-3 text-base font-medium text-gray-700">
-                        <span className="mr-2">{feature.icon}</span> {feature.label}
+                      <label htmlFor={`accessibility-${index}`} className="ml-3 flex items-center text-base font-medium text-gray-700">
+                        <Icon name={feature.icon} className="mr-2 h-4 w-4 shrink-0 text-gray-500" /> {feature.label}
                       </label>
                     </div>
                   ))}

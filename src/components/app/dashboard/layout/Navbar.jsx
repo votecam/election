@@ -589,41 +589,45 @@ const Navbar = ({ toggleSidebar, sidebarOpen }) => {
             <div className="relative">
               <button
                 onClick={toggleDropdown}
-                className="dropdown-trigger flex items-center p-2 rounded-md hover:bg-gray-50 focus:outline-none border border-transparent hover:border-gray-200"
+                className="dropdown-trigger flex items-center gap-3 rounded-lg py-1.5 pl-1.5 pr-2 hover:bg-gray-50 focus:outline-none border border-transparent hover:border-gray-200"
                 aria-expanded={dropdownOpen ? 'true' : 'false'}
                 aria-haspopup="true"
               >
                 <span className="sr-only">Open user menu</span>
-                <div className="hidden sm:flex sm:flex-col sm:items-end sm:mr-3">
-                  <span className="text-base font-medium text-gray-900">
+                <div className="h-9 w-9 shrink-0 rounded-full bg-emerald-50 flex items-center justify-center ring-2 ring-emerald-500 text-sm text-gray-700 font-semibold">
+                  {getUserInitials()}
+                </div>
+                <div className="hidden sm:flex sm:flex-col sm:items-start min-w-0 max-w-44 text-left">
+                  <span className="w-full truncate text-sm font-medium text-gray-900">
                     {user?.name || 'User'}
                   </span>
-                  <span className="text-sm text-gray-500">
+                  <span className="text-xs text-gray-500">
                     {getDisplayRole()}
                   </span>
                 </div>
-                <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-emerald-50 flex items-center justify-center ring-2 ring-emerald-500 text-gray-700 font-semibold">
-                  {getUserInitials()}
-                </div>
+                <Icon
+                  name="chevron-down"
+                  className={`h-4 w-4 shrink-0 text-gray-500 transition-transform duration-150 ${dropdownOpen ? 'rotate-180' : ''}`}
+                />
               </button>
              
               {/* Profile Dropdown Menu - Simple and clean */}
               {dropdownOpen && (
                 <div 
-                  className="dropdown-content absolute right-0 mt-1 w-48 rounded-md bg-white z-50 border border-gray-200"
+                  className="dropdown-content absolute right-0 mt-2 w-60 overflow-hidden rounded-xl bg-white z-50 border border-gray-200"
                   role="menu"
                   aria-orientation="vertical"
                 >
-                  <div className="px-3 py-2 border-b border-gray-200">
+                  <div className="px-3 py-3 border-b border-gray-200">
                     <div className="flex items-center">
                       <div className="flex-shrink-0">
                         <div className="h-8 w-8 rounded-full bg-emerald-100 flex items-center justify-center ring-2 ring-emerald-500 text-gray-700 font-semibold">
                           {getUserInitials()}
                         </div>
                       </div>
-                      <div className="ml-3">
-                        <p className="text-sm font-medium text-gray-900">{user?.name || 'User'}</p>
-                        <p className="text-xs text-gray-500">{user?.email || 'user@example.com'}</p>
+                      <div className="ml-3 min-w-0 flex-1">
+                        <p className="truncate text-sm font-medium text-gray-900" title={user?.name || 'User'}>{user?.name || 'User'}</p>
+                        <p className="truncate text-xs text-gray-500" title={user?.email || ''}>{user?.email || getDisplayRole()}</p>
                       </div>
                     </div>
                   </div>
