@@ -54,7 +54,7 @@ const Layout = () => {
       <Sidebar isOpen={sidebarOpen} toggleSidebar={toggleSidebar} />
       
       {/* Main Content */}
-      <div className={`flex flex-col flex-1 w-full transition-all duration-300 ${
+      <div className={`flex flex-col flex-1 min-w-0 w-full transition-all duration-300 ${
         // For desktop always push content by the full width
         !isMobile ? 'lg:ml-80' : ''
       }`}>

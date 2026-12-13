@@ -383,7 +383,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                       </div>
                       <svg 
                         xmlns="http://www.w3.org/2000/svg" 
-                        className={`h-5 w-5 transition-transform duration-200 ${
+                        className={`h-5 w-5 shrink-0 ml-2 transition-transform duration-200 ${
                           expandedMenus.centres ? 'transform rotate-180' : ''
                         }`} 
                         fill="none" 
@@ -524,7 +524,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                     </div>
                     <svg 
                       xmlns="http://www.w3.org/2000/svg" 
-                      className={`h-5 w-5 transition-transform duration-200 ${
+                      className={`h-5 w-5 shrink-0 ml-2 transition-transform duration-200 ${
                         expandedMenus.candidates ? 'transform rotate-180' : ''
                       }`} 
                       fill="none" 
@@ -672,7 +672,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                     </div>
                     <svg 
                       xmlns="http://www.w3.org/2000/svg" 
-                      className={`h-5 w-5 transition-transform duration-200 ${
+                      className={`h-5 w-5 shrink-0 ml-2 transition-transform duration-200 ${
                         expandedMenus.guides ? 'transform rotate-180' : ''
                       }`} 
                       fill="none" 
@@ -814,7 +814,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                     </div>
                     <svg 
                       xmlns="http://www.w3.org/2000/svg" 
-                      className={`h-5 w-5 transition-transform duration-200 ${
+                      className={`h-5 w-5 shrink-0 ml-2 transition-transform duration-200 ${
                         expandedMenus.administrators ? 'transform rotate-180' : ''
                       }`} 
                       fill="none" 
@@ -956,7 +956,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                     </div>
                     <svg 
                       xmlns="http://www.w3.org/2000/svg" 
-                      className={`h-5 w-5 transition-transform duration-200 ${
+                      className={`h-5 w-5 shrink-0 ml-2 transition-transform duration-200 ${
                         expandedMenus.reports ? 'transform rotate-180' : ''
                       }`} 
                       fill="none" 
@@ -1065,7 +1065,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                     </div>
                     <svg 
                       xmlns="http://www.w3.org/2000/svg" 
-                      className={`h-5 w-5 transition-transform duration-200 ${
+                      className={`h-5 w-5 shrink-0 ml-2 transition-transform duration-200 ${
                         expandedMenus.notifications ? 'transform rotate-180' : ''
                       }`} 
                       fill="none" 
@@ -1175,7 +1175,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                     </div>
                     <svg 
                       xmlns="http://www.w3.org/2000/svg" 
-                      className={`h-5 w-5 transition-transform duration-200 ${
+                      className={`h-5 w-5 shrink-0 ml-2 transition-transform duration-200 ${
                         expandedMenus.settings ? 'transform rotate-180' : ''
                       }`} 
                       fill="none" 

@@ -398,7 +398,7 @@ const ManageGuide = () => {
                     <td className="px-3 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
                       {index + 1}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
+                    <td className="px-6 py-4 min-w-64">
                       <div className="flex items-center">
                         <div className="flex-shrink-0 h-8 w-8 flex items-center justify-center bg-gray-100 rounded-md">
                           {getFileIcon(guide.file_path)}

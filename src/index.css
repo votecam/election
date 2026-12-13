@@ -2,6 +2,30 @@
 
 @theme {
   --font-sans: "Google Sans", system-ui, sans-serif;
+
+  /* The UI was sized for Darker Grotesque, a very narrow face. Google Sans
+     is much wider at the same size, so the scale steps down to keep the
+     same visual size and layout. */
+  --text-xs: 0.6875rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.375rem;
+  --text-lg: 0.9375rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.0625rem;
+  --text-xl--line-height: 1.625rem;
+  --text-2xl: 1.25rem;
+  --text-2xl--line-height: 1.75rem;
+  --text-3xl: 1.5rem;
+  --text-3xl--line-height: 2rem;
+  --text-4xl: 1.875rem;
+  --text-4xl--line-height: 2.25rem;
+  --text-5xl: 2.25rem;
+  --text-5xl--line-height: 1.1;
+  --text-6xl: 2.75rem;
+  --text-6xl--line-height: 1.1;
 }
 
 @layer base {
@@ -12,5 +36,10 @@
   select,
   textarea {
     font-family: "Google Sans", system-ui, sans-serif;
+  }
+
+  body {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
   }
 }
