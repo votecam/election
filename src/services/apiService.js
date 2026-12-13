@@ -904,6 +904,13 @@ const apiService = {
   
   // Analytics endpoints
   analytics: {
+    // Whole-system snapshot: citizens, incidents, candidates, centres, feedback
+    getOverview: async () => {
+      const response = await api.get('/analytics/overview');
+      if (response.data && response.data.status === 'success') return response.data;
+      throw new Error('Failed to fetch analytics overview');
+    },
+
     // Get candidates grouped by party
     getCandidatesByParty: async () => {
       try {

@@ -300,9 +300,9 @@ const ManageGuide = () => {
       )}
       
       {/* Guides Table */}
-      <div className="bg-white rounded-sm border border-gray-100 overflow-hidden">
+      <div className="bg-white rounded-sm border border-gray-200 overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-100">
+          <table className="min-w-full divide-y divide-gray-200">
             <thead>
               <tr>
                 <th scope="col" className="px-3 py-3 text-left w-16 text-xs font-semibold uppercase tracking-wide text-gray-500">
@@ -319,7 +319,7 @@ const ManageGuide = () => {
                 </th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-100">
+            <tbody className="bg-white divide-y divide-gray-200">
               {loading && guides.length === 0 ? (
                 <GuideSkeleton />
               ) : filteredGuides.length > 0 ? (

@@ -18,7 +18,7 @@ const Users = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [sortField, setSortField] = useState('createdAt');
   const [sortDirection, setSortDirection] = useState('desc');
-  const [showFilters, setShowFilters] = useState(false);
+  const [statusFilter, setStatusFilter] = useState('');
 
   // Fetch users from API
 
@@ -70,10 +70,13 @@ const Users = () => {
 
   // Filter and sort users
   const filteredAndSortedUsers = users
-    .filter(user => 
-      user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      user.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    .filter(user =>
+      (user.name || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (user.email || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
       (user.phone && user.phone.includes(searchTerm))
+    )
+    .filter(user =>
+      !statusFilter || (statusFilter === 'active' ? user.isActive : !user.isActive)
     )
     .sort((a, b) => {
       let aValue = a[sortField];
@@ -305,7 +308,7 @@ const Users = () => {
         </div>
 
         {/* Search Bar Skeleton */}
-        <div className="bg-white rounded-sm border border-gray-100 p-6 mb-6">
+        <div className="bg-white rounded-sm border border-gray-200 p-6 mb-6">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0">
             <div className="h-10 w-96 bg-gray-200 rounded-lg animate-pulse"></div>
             <div className="flex items-center space-x-3">
@@ -316,9 +319,9 @@ const Users = () => {
         </div>
 
         {/* Table Skeleton */}
-        <div className="bg-white rounded-sm border border-gray-100 overflow-hidden">
+        <div className="bg-white rounded-sm border border-gray-200 overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-100">
+            <table className="min-w-full divide-y divide-gray-200">
               <thead>
                 <tr>
                   {[...Array(6)].map((_, i) => (
@@ -328,7 +331,7 @@ const Users = () => {
                   ))}
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-100">
+              <tbody className="bg-white divide-y divide-gray-200">
                 {[...Array(8)].map((_, i) => (
                   <tr key={i}>
                     <td className="px-3 py-3">
@@ -397,93 +400,55 @@ const Users = () => {
           </div>
         )}
 
-        {/* Search and Filters */}
-        <div className="bg-white rounded-sm border border-gray-100 p-6 mb-6">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0">
-            <div className="flex-1 max-w-3xl">
-              <SearchInput value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search users by name, email, or phone number..." onClear={() => setSearchTerm('')} />
-            </div>
-            
-            <div className="flex items-center space-x-4">
-              <button
-                onClick={() => setShowFilters(!showFilters)}
-                className={`inline-flex items-center px-5 py-3 text-base font-medium transition-colors ${
-                  showFilters 
-                    ? 'bg-emerald-50 text-emerald-700' 
-                    : 'bg-gray-50 text-gray-700 hover:bg-gray-100'
-                } focus:outline-none focus:ring-2 focus:ring-emerald-500`}
+        {/* Search and filters, one row */}
+        <div className="mb-6 flex flex-col gap-3 lg:flex-row lg:items-center">
+          <SearchInput className="flex-1" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search users by name, email, or phone number..." onClear={() => setSearchTerm('')} />
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="relative">
+              <Icon name="filter" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+              <select
+                value={sortField}
+                onChange={(e) => setSortField(e.target.value)}
+                className="h-10 appearance-none rounded-lg border border-gray-300 bg-white pl-9 pr-9 text-sm text-gray-700 cursor-pointer transition-colors focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/15"
               >
-                <Icon name="filter" className="w-5 h-5 mr-2" />
-                Filters
-                {searchTerm && (
-                  <span className="ml-2 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
-                    Active
-                  </span>
-                )}
-              </button>
-              
-              <div className="flex items-center space-x-2 text-base text-gray-600">
-                <Icon name="chart-bar" className="w-5 h-5 text-emerald-500" />
-                <span className="font-semibold text-emerald-600">{filteredAndSortedUsers.length}</span>
-                <span>of</span>
-                <span className="font-semibold text-gray-800">{users.length}</span>
-                <span>users</span>
-              </div>
+                <option value="createdAt">Join Date</option>
+                <option value="name">Name</option>
+                <option value="email">Email</option>
+              </select>
+              <Icon name="chevron-down" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" />
+            </div>
+            <div className="relative">
+              <Icon name="sort" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+              <select
+                value={sortDirection}
+                onChange={(e) => setSortDirection(e.target.value)}
+                className="h-10 appearance-none rounded-lg border border-gray-300 bg-white pl-9 pr-9 text-sm text-gray-700 cursor-pointer transition-colors focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/15"
+              >
+                <option value="desc">Newest First</option>
+                <option value="asc">Oldest First</option>
+              </select>
+              <Icon name="chevron-down" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" />
+            </div>
+            <div className="relative">
+              <Icon name="filter" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+              <select
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                className="h-10 appearance-none rounded-lg border border-gray-300 bg-white pl-9 pr-9 text-sm text-gray-700 cursor-pointer transition-colors focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/15"
+              >
+                <option value="">All Status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+              <Icon name="chevron-down" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" />
             </div>
           </div>
-          
-          {/* Advanced Filters Panel */}
-          <div className="bg-white border border-gray-200 p-6 mb-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              <div className="relative">
-                  <select
-                    value={sortField}
-                    onChange={(e) => setSortField(e.target.value)}
-                  className="w-full appearance-none bg-white border-2 border-gray-300 px-4 py-3 pr-10 text-base font-medium text-gray-700 cursor-pointer focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500"
-                  >
-                  <option value="createdAt">Join Date</option>
-                    <option value="name">Name</option>
-                    <option value="email">Email</option>
-                  </select>
-                <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-                  <Icon name="chevron-down" className="w-4 h-4 text-gray-500" />
-                </div>
-                </div>
-                
-              <div className="relative">
-                  <select
-                    value={sortDirection}
-                    onChange={(e) => setSortDirection(e.target.value)}
-                  className="w-full appearance-none bg-white border-2 border-gray-300 px-4 py-3 pr-10 text-base font-medium text-gray-700 cursor-pointer focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500"
-                  >
-                    <option value="desc">Newest First</option>
-                    <option value="asc">Oldest First</option>
-                  </select>
-                <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-                  <Icon name="chevron-down" className="w-4 h-4 text-gray-500" />
-                </div>
-                </div>
-                
-              <div className="relative">
-                  <select
-                  className="w-full appearance-none bg-white border-2 border-gray-300 px-4 py-3 pr-10 text-base font-medium text-gray-700 cursor-pointer focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500"
-                  >
-                    <option value="">All Status</option>
-                    <option value="active">Active</option>
-                    <option value="inactive">Inactive</option>
-                  </select>
-                <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-                  <Icon name="chevron-down" className="w-4 h-4 text-gray-500" />
-                </div>
-              </div>
-              </div>
-            </div>
         </div>
 
         {/* Users Table */}
-        <div className="bg-white rounded-sm border border-gray-100 overflow-hidden">
+        <div className="bg-white rounded-sm border border-gray-200 overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-100">
+            <table className="min-w-full divide-y divide-gray-200">
               <thead>
                 <tr>
                   <th scope="col" className="px-3 py-3 text-left w-16 text-xs font-semibold uppercase tracking-wide text-gray-500">
@@ -527,7 +492,7 @@ const Users = () => {
                   </th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-100">
+              <tbody className="bg-white divide-y divide-gray-200">
                 {filteredAndSortedUsers.length > 0 ? (
                   filteredAndSortedUsers.map((user, index) => (
                     <tr key={user.id} className="hover:bg-gray-50">

@@ -1,505 +1,488 @@
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import apiService from '../../../services/apiService';
 import Icon from '../../common/Icon';
+import StatusBadge from '../../common/StatusBadge';
+import PriorityBadge from '../../common/PriorityBadge';
 
-const Analytics = () => {
-  // State for chart animations and data
-  const [activeTab, setActiveTab] = useState('party');
-  const [candidatesByParty, setCandidatesByParty] = useState([]);
-  const [partyDataLoading, setPartyDataLoading] = useState(true);
-  const [partyDataError, setPartyDataError] = useState(null);
-  
-  // State for regional data
-  const [regionData, setRegionData] = useState([]);
-  const [regionDataLoading, setRegionDataLoading] = useState(true);
-  const [regionDataError, setRegionDataError] = useState(null);
-  const [totalCentres, setTotalCentres] = useState(0);
-  
-  // State for position data
-  const [candidatesByPosition, setCandidatesByPosition] = useState([]);
-  const [positionDataLoading, setPositionDataLoading] = useState(true);
-  const [positionDataError, setPositionDataError] = useState(null);
-  
-  // Monthly registration data
-  const monthlyData = [
-    { month: 'Jan', registrations: 23 },
-    { month: 'Feb', registrations: 45 },
-    { month: 'Mar', registrations: 38 },
-    { month: 'Apr', registrations: 78 },
-    { month: 'May', registrations: 56 },
-    { month: 'Jun', registrations: 43 },
-  ];
-  
-  // Fetch candidates by party from API
-  useEffect(() => {
-    const fetchCandidatesByParty = async () => {
-      setPartyDataLoading(true);
-      try {
-        const result = await apiService.analytics.getCandidatesByParty();
-        
-        if (result.status === 'success' && Array.isArray(result.data)) {
-          // Calculate total candidates
-          const total = result.data.reduce((sum, party) => sum + party.count, 0);
-          
-          // Process the data and add colors
-          const colors = ['#10B981', '#3B82F6', '#6366F1', '#EC4899', '#F59E0B', '#8B5CF6', '#2DD4BF', '#F97316'];
-          
-          const processedData = result.data.map((party, index) => ({
-            name: party.name,
-            count: party.count,
-            percentage: total > 0 ? Math.round((party.count / total) * 100) : 0,
-            color: colors[index % colors.length]
-          }));
-          
-          setCandidatesByParty(processedData);
-        } else {
-          setPartyDataError('Failed to load party data');
-        }
-      } catch (error) {
-        console.error('Error fetching candidates by party:', error);
-        setPartyDataError('Error loading party data. Please try again later.');
-      } finally {
-        setPartyDataLoading(false);
-      }
-    };
-    
-    fetchCandidatesByParty();
-  }, []);
+// Fixed categorical order (never cycled by rank): blue, orange, aqua, yellow,
+// magenta, green, violet, red. A 9th+ slice folds into "Other".
+const SERIES = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
+const OTHER = '#9ca3af';
+const BAR = '#059669'; // single-hue magnitude bars (brand emerald-600)
 
-  // Fetch centres by region from API
-  useEffect(() => {
-    const fetchCentresByRegion = async () => {
-      setRegionDataLoading(true);
-      try {
-        const result = await apiService.analytics.getCentresByRegion();
-        
-        if (result.status === 'success' && result.data && Array.isArray(result.data.regions)) {
-          // Set total centres
-          setTotalCentres(result.data.total || 0);
-          
-          // Process the data and add colors
-          const colors = ['#10B981', '#3B82F6', '#6366F1', '#EC4899', '#F59E0B', '#8B5CF6', '#2DD4BF', '#F97316'];
-          
-          const processedData = result.data.regions.map((item, index) => ({
-            name: item.region,
-            count: item.count,
-            color: colors[index % colors.length]
-          }));
-          
-          setRegionData(processedData);
-        } else {
-          setRegionDataError('Failed to load regional data');
-        }
-      } catch (error) {
-        console.error('Error fetching centres by region:', error);
-        setRegionDataError('Error loading regional data. Please try again later.');
-      } finally {
-        setRegionDataLoading(false);
-      }
-    };
-    
-    fetchCentresByRegion();
-  }, []);
-  
-  // Fetch candidates by position from API
-  useEffect(() => {
-    const fetchCandidatesByPosition = async () => {
-      setPositionDataLoading(true);
-      try {
-        const result = await apiService.analytics.getCandidatesByPosition();
-        
-        if (result.status === 'success' && Array.isArray(result.data)) {
-          // Calculate total candidates
-          const total = result.data.reduce((sum, position) => sum + position.count, 0);
-          
-          // Process the data and add colors
-          const colors = ['#10B981', '#3B82F6', '#6366F1', '#EC4899', '#F59E0B', '#8B5CF6'];
-          
-          const processedData = result.data.map((position, index) => ({
-            name: position.position,
-            count: position.count,
-            percentage: total > 0 ? Math.round((position.count / total) * 100) : 0,
-            color: colors[index % colors.length]
-          }));
-          
-          setCandidatesByPosition(processedData);
-        } else {
-          setPositionDataError('Failed to load position data');
-        }
-      } catch (error) {
-        console.error('Error fetching candidates by position:', error);
-        setPositionDataError('Error loading position data. Please try again later.');
-      } finally {
-        setPositionDataLoading(false);
-      }
-    };
-    
-    fetchCandidatesByPosition();
-  }, []);
-  
-  // Get the total candidates
-  const getTotalByParty = () => {
-    return candidatesByParty.reduce((total, item) => total + item.count, 0);
-  };
-  
-  const getTotalByPosition = () => {
-    return candidatesByPosition.reduce((total, item) => total + item.count, 0);
-  };
+const nf = new Intl.NumberFormat();
+const fmt = (n) => nf.format(Number(n) || 0);
+const pct = (part, whole) => (whole > 0 ? Math.round((part / whole) * 100) : 0);
+const titleCase = (s = '') =>
+  String(s).replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+const monthLabel = (key) =>
+  new Date(`${key}-01T00:00:00Z`).toLocaleDateString(undefined, { month: 'short', timeZone: 'UTC' });
+const dayLabel = (key) =>
+  new Date(`${key}T00:00:00Z`).toLocaleDateString(undefined, { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
-  // Find the max count for the bar chart scaling
-  const getMaxRegionCount = () => {
-    if (regionData.length === 0) return 50;
-    return Math.max(...regionData.map(region => region.count));
-  };
+/* ---------- building blocks ---------- */
 
-  // CSS for animations
-  const animationStyles = `
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    
-    @keyframes pieSliceIn {
-      from { opacity: 0; transform: scale(0.8); }
-      to { opacity: 1; transform: scale(1); }
-    }
-    
-    @keyframes scaleYIn {
-      from { transform: scaleY(0); }
-      to { transform: scaleY(1); }
-    }
-    
-    .animate-fade-in {
-      animation: fadeIn 0.5s ease-out forwards;
-    }
-    
-    .animate-pie-slice {
-      animation: pieSliceIn 0.5s ease-out forwards;
-    }
-    
-    .pie-chart-container {
-      transition: all 0.3s ease-in-out;
-    }
-    
-    .tab-button {
-      transition: all 0.3s ease;
-    }
-    
-    .tab-button:hover {
-      transform: translateY(-2px);
-    }
-    
-    .tab-button.active {
-      background-color: #10B981;
-      color: white;
-    }
-    
-    .region-bar {
-      transition: all 0.3s ease;
-    }
-    
-    .region-bar:hover {
-      filter: brightness(1.1);
-      transform: scaleY(1.05);
-    }
-    
-    .region-name {
-      display: inline-block;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-  `;
-
-  // Function to render pie chart
-  const renderPieChart = (data, total, title) => {
-    let cumulativePercentage = 0;
-    
-    return (
-      <div className="flex flex-col items-center animate-fade-in" style={{ animationDelay: '100ms' }}>
-        {/* Title */}
-        <h3 className="text-lg font-semibold text-gray-800 mb-4">{title}</h3>
-        
-        {/* Pie Chart */}
-        <div className="relative w-56 h-56 mb-6">
-          <svg className="w-full h-full" viewBox="0 0 100 100">
-            {/* Pie chart segments */}
-            {data.map((item, index) => {
-              const startAngle = cumulativePercentage * 3.6; // 3.6 = 360 / 100
-              cumulativePercentage += item.percentage;
-              const endAngle = cumulativePercentage * 3.6;
-              
-              // Convert angles to radians
-              const startRad = (startAngle - 90) * Math.PI / 180;
-              const endRad = (endAngle - 90) * Math.PI / 180;
-              
-              // Calculate path coordinates
-              const x1 = 50 + 48 * Math.cos(startRad);
-              const y1 = 50 + 48 * Math.sin(startRad);
-              const x2 = 50 + 48 * Math.cos(endRad);
-              const y2 = 50 + 48 * Math.sin(endRad);
-              
-              // Create path command
-              const largeArcFlag = item.percentage > 50 ? 1 : 0;
-              const pathData = `
-                M 50 50
-                L ${x1} ${y1}
-                A 48 48 0 ${largeArcFlag} 1 ${x2} ${y2}
-                Z
-              `;
-              
-              return (
-                <path 
-                  key={item.name}
-                  d={pathData}
-                  fill={item.color}
-                  stroke="#ffffff"
-                  strokeWidth="1"
-                  className="animate-pie-slice"
-                  style={{ animationDelay: `${100 + (index * 100)}ms` }}
-                />
-              );
-            })}
-            {/* Center circle for donut effect */}
-            <circle cx="50" cy="50" r="20" fill="white" />
-          </svg>
-          {/* Center text */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="text-2xl font-bold text-gray-800">{total}</span>
-            <span className="text-sm text-gray-500">Candidates</span>
-          </div>
+const Card = ({ title, subtitle, action, className = '', children }) => (
+  <section className={`rounded-sm border border-gray-200 bg-white p-5 ${className}`}>
+    {(title || action) && (
+      <div className="mb-4 flex items-start justify-between gap-3">
+        <div>
+          <h2 className="text-sm font-semibold text-gray-900">{title}</h2>
+          {subtitle && <p className="mt-0.5 text-xs text-gray-500">{subtitle}</p>}
         </div>
-        
-        {/* Legend - Two column layout */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3 w-full">
-          {data.map((item, index) => (
-            <div 
-              key={item.name} 
-              className="flex items-center group animate-fade-in" 
-              style={{ animationDelay: `${200 + (index * 100)}ms` }}
-            >
-              <div className="w-4 h-4 rounded-sm mr-2 flex-shrink-0" style={{ backgroundColor: item.color }}></div>
-              <div className="relative flex-1 min-w-0">
-                <span className="text-sm font-medium text-gray-700 truncate block" title={item.name}>
-                  {item.name}
-                </span>
-                {/* Tooltip for long names */}
-                <div className="absolute left-0 -top-8 z-10 bg-gray-800 text-white text-xs px-2 py-1 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
-                  {item.name}
-                </div>
-              </div>
-              <span className="ml-2 text-sm font-semibold text-gray-900 whitespace-nowrap flex-shrink-0">
-                {item.count} ({item.percentage}%)
-              </span>
-            </div>
-          ))}
-        </div>
+        {action}
       </div>
-    );
-  };
+    )}
+    {children}
+  </section>
+);
 
+const Empty = ({ text = 'No data yet' }) => (
+  <div className="flex h-32 items-center justify-center text-sm text-gray-400">{text}</div>
+);
+
+const Delta = ({ now, prev }) => {
+  if (!prev && !now) return null;
+  if (!prev) return <span className="text-xs font-medium text-emerald-600">New this month</span>;
+  const change = Math.round(((now - prev) / prev) * 100);
+  const up = change >= 0;
   return (
-    <div className="w-full">
-      {/* Add animation styles */}
-      <style>{animationStyles}</style>
-      
-      <header className="mb-6 animate-fade-in">
-        <h1 className="text-3xl font-bold text-gray-800">Voting Information Analytics</h1>
-        <p className="text-gray-600 text-lg mt-2">Visual insights into polling centers, candidates, and voting data</p>
-      </header>
-      
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-        {/* Candidates by Party - Pie Chart */}
-        <div className="bg-white rounded-lg border border-gray-100 p-6 duration-300">
-          <h2 className="text-xl font-semibold text-gray-900 mb-4">Candidates by Party</h2>
-          
-          {partyDataLoading ? (
-            <div className="flex justify-center items-center h-64">
-              <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-emerald-500"></div>
+    <span className={`text-xs font-medium ${up ? 'text-emerald-600' : 'text-red-600'}`}>
+      {up ? '▲' : '▼'} {Math.abs(change)}% vs previous 30 days
+    </span>
+  );
+};
+
+const Kpi = ({ icon, label, value, children }) => (
+  <div className="rounded-sm border border-gray-200 bg-white p-4">
+    <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-gray-500">
+      <Icon name={icon} className="h-4 w-4 text-gray-400" />
+      {label}
+    </div>
+    <div className="mt-2 text-2xl font-semibold text-gray-900">{value}</div>
+    <div className="mt-1 min-h-[1rem] text-xs text-gray-500">{children}</div>
+  </div>
+);
+
+// Horizontal bars: label + value above a thin bar, one hue.
+const BarList = ({ items, color = BAR, label = (i) => i.name, total, limit }) => {
+  const shown = limit ? items.slice(0, limit) : items;
+  const max = Math.max(1, ...items.map((i) => i.count));
+  if (!items.length) return <Empty />;
+  return (
+    <ul className="space-y-3">
+      {shown.map((item) => (
+        <li key={item.id || item.name} title={`${typeof label(item) === 'string' ? label(item) : item.name}: ${fmt(item.count)}`}>
+          <div className="mb-1 flex items-center justify-between gap-3 text-sm">
+            <span className="min-w-0 truncate text-gray-700">{label(item)}</span>
+            <span className="shrink-0 tabular-nums text-gray-900">
+              {fmt(item.count)}
+              {total ? <span className="ml-1 text-xs text-gray-400">{pct(item.count, total)}%</span> : null}
+            </span>
+          </div>
+          <div className="h-2 rounded-full bg-gray-100">
+            <div
+              className="h-2 rounded-full"
+              style={{ width: `${Math.max(2, (item.count / max) * 100)}%`, backgroundColor: item.color || color }}
+            />
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+};
+
+// Vertical columns with a hover tooltip; x labels thinned so they never collide.
+const Columns = ({ data, valueKey = 'count', labelOf, every = 1, height = 'h-48', unit = '' }) => {
+  const max = Math.max(1, ...data.map((d) => d[valueKey]));
+  const total = data.reduce((s, d) => s + d[valueKey], 0);
+  if (!data.length) return <Empty />;
+  return (
+    <div>
+      <div className={`relative mt-5 flex ${height} items-end gap-[2px] border-b border-gray-200`}>
+        {[0.5, 1].map((f) => (
+          <div key={f} className="pointer-events-none absolute inset-x-0 border-t border-dashed border-gray-100" style={{ bottom: `${f * 100}%` }} />
+        ))}
+        <span className="pointer-events-none absolute -top-1 left-0 -translate-y-full text-[10px] text-gray-400">{fmt(max)}</span>
+        {data.map((d, i) => (
+          <div key={i} className="group relative flex h-full flex-1 items-end">
+            <div
+              className="w-full rounded-t-[4px] transition-opacity group-hover:opacity-80"
+              style={{ height: d[valueKey] ? `${Math.max(2, (d[valueKey] / max) * 100)}%` : '0%', backgroundColor: BAR }}
+            />
+            <div className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 -translate-x-1/2 whitespace-nowrap rounded-sm bg-gray-900 px-2 py-1 text-xs text-white opacity-0 group-hover:opacity-100">
+              {labelOf(d)}: {fmt(d[valueKey])}{unit}
             </div>
-          ) : partyDataError ? (
-            <div className="bg-red-50 border-l-4 border-red-500 p-4 my-6">
-              <div className="flex">
-                <div className="flex-shrink-0">
-                  <Icon name="x-circle" className="h-5 w-5 text-red-500" />
-                </div>
-                <div className="ml-3">
-                  <p className="text-sm text-red-700">{partyDataError}</p>
-                </div>
-              </div>
-            </div>
-          ) : candidatesByParty.length === 0 ? (
-            <div className="flex justify-center items-center h-64">
-              <p className="text-gray-500 text-center">No party data available</p>
-            </div>
-          ) : (
-            <div className="flex justify-center">
-              <div className="max-w-md w-full">
-                {renderPieChart(candidatesByParty, getTotalByParty(), "Political Parties")}
-              </div>
-            </div>
-          )}
-        </div>
-        
-        {/* Candidates by Position - Pie Chart */}
-        <div className="bg-white rounded-lg border border-gray-100 p-6 duration-300">
-          <h2 className="text-xl font-semibold text-gray-900 mb-4">Candidates by Position</h2>
-          
-          {positionDataLoading ? (
-            <div className="flex justify-center items-center h-64">
-              <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-emerald-500"></div>
-            </div>
-          ) : positionDataError ? (
-            <div className="bg-red-50 border-l-4 border-red-500 p-4 my-6">
-              <div className="flex">
-                <div className="flex-shrink-0">
-                  <Icon name="x-circle" className="h-5 w-5 text-red-500" />
-                </div>
-                <div className="ml-3">
-                  <p className="text-sm text-red-700">{positionDataError}</p>
-                </div>
-              </div>
-            </div>
-          ) : candidatesByPosition.length === 0 ? (
-            <div className="flex justify-center items-center h-64">
-              <p className="text-gray-500 text-center">No position data available</p>
-            </div>
-          ) : (
-            <div className="flex justify-center">
-              <div className="max-w-md w-full">
-                {renderPieChart(candidatesByPosition, getTotalByPosition(), "Election Positions")}
-              </div>
-            </div>
-          )}
-        </div>
+          </div>
+        ))}
       </div>
-      
-      {/* Regions Bar Chart */}
-      <div className="bg-white rounded-lg border border-gray-100 p-6 mb-6 duration-300">
-        <h2 className="text-xl font-semibold text-gray-900 mb-4 animate-fade-in" style={{ animationDelay: '300ms' }}>Electoral Centres by Region</h2>
-        
-        {regionDataLoading ? (
-          <div className="flex justify-center items-center h-80">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-emerald-500"></div>
+      <div className="mt-1.5 flex gap-[2px] text-[10px] text-gray-400">
+        {data.map((d, i) => (
+          <div key={i} className="flex-1 whitespace-nowrap text-center">
+            {i % every === 0 || i === data.length - 1 ? labelOf(d) : ''}
           </div>
-        ) : regionDataError ? (
-          <div className="bg-red-50 border-l-4 border-red-500 p-4 my-6">
-            <div className="flex">
-              <div className="flex-shrink-0">
-                <Icon name="x-circle" className="h-5 w-5 text-red-500" />
-              </div>
-              <div className="ml-3">
-                <p className="text-sm text-red-700">{regionDataError}</p>
-              </div>
-            </div>
-          </div>
-        ) : regionData.length === 0 ? (
-          <div className="flex justify-center items-center h-80">
-            <p className="text-gray-500 text-center">No regional data available</p>
-          </div>
-        ) : (
-          <div className="mt-4">
-            <div className="relative h-96">
-              {/* Y-axis labels */}
-              <div className="absolute left-0 top-0 bottom-32 flex flex-col justify-between text-xs text-gray-500 py-2">
-                {[...Array(6)].map((_, i) => {
-                  const maxCount = getMaxRegionCount();
-                  const step = Math.ceil(maxCount / 5);
-                  const value = (5 - i) * step;
-                  return <span key={i}>{value}</span>;
-                })}
-              </div>
-              
-              {/* Chart grid lines */}
-              <div className="absolute left-8 right-0 top-0 bottom-32 flex flex-col justify-between">
-                {[...Array(6)].map((_, i) => (
-                  <div key={i} className="border-b border-gray-100"></div>
-                ))}
-              </div>
-              
-              {/* Actual bar chart */}
-              <div className="absolute left-10 right-0 top-0 bottom-32 flex items-end">
-                <div className="flex items-end justify-around w-full h-full">
-                  {regionData.map((region, index) => {
-                    const maxCount = getMaxRegionCount();
-                    const heightPercentage = (region.count / maxCount) * 100;
-                    
-                    return (
-                      <div 
-                        key={region.name} 
-                        className="flex flex-col items-center group animate-fade-in" 
-                        style={{ 
-                          width: `${100 / Math.max(regionData.length, 1)}%`, 
-                          maxWidth: "160px",
-                          animationDelay: `${400 + (index * 100)}ms` 
-                        }}
-                      >
-                        {/* Value label */}
-                        <div className="mb-1 text-xs font-semibold text-gray-700">
-                          {region.count}
-                        </div>
-                        
-                        {/* Bar */}
-                        <div className="relative w-full px-2">
-                          <div 
-                            className="w-full rounded-t transition-all duration-300 group-hover:opacity-90 region-bar"
-                            style={{ 
-                              height: `${heightPercentage}%`, 
-                              backgroundColor: region.color,
-                              minHeight: '24px',
-                              transform: 'scaleY(0)',
-                              animation: 'scaleYIn 0.5s ease-out forwards',
-                              animationDelay: `${400 + (index * 100)}ms`
-                            }}
-                          >
-                            {/* Hover tooltip */}
-                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 opacity-0 group-hover:opacity-100 transition-opacity z-10 pointer-events-none">
-                              <div className="bg-gray-800 text-white text-xs px-2 py-1 rounded whitespace-nowrap">
-                                {region.name}: {region.count} centres
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        
-                        {/* Region name label */}
-                        <div className="mt-2 px-1 w-full">
-                          <div className="text-xs font-medium text-gray-600 text-center region-name" title={region.name}>
-                            {region.name}
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-              
-              {/* X-axis */}
-              <div className="absolute left-10 right-0 bottom-0 h-32 border-t border-gray-200">
-                
-              </div>
-            </div>
-            
-            <div className="mt-2 pt-4 border-t border-gray-100">
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-gray-500">Source: National Electoral Commission</span>
-                <div className="flex items-center space-x-4">
-                  <span className="text-sm font-medium text-gray-700">Total Centres: {totalCentres}</span>
-                  {/* <button className="px-3 py-1 bg-emerald-50 text-emerald-600 text-sm font-medium rounded-md border border-emerald-100 hover:bg-emerald-100 transition-colors duration-300">
-                    View Details
-                  </button> */}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
+        ))}
       </div>
-      
-      <div className="grid grid-cols-1 gap-6 mb-6">
-      
-      </div>
+      {total === 0 && <p className="mt-2 text-center text-xs text-gray-400">No activity in this period</p>}
     </div>
   );
 };
 
-export default Analytics; 
+// Donut drawn with stroke segments, so a single 100% slice still renders.
+const Donut = ({ items, centre, centreLabel }) => {
+  const total = items.reduce((s, i) => s + i.count, 0);
+  if (!total) return <Empty />;
+  const slices = items.length > 8
+    ? [...items.slice(0, 7), { name: 'Other', count: items.slice(7).reduce((s, i) => s + i.count, 0) }]
+    : items;
+  const r = 15.915; // circumference = 100
+  const gap = slices.length > 1 ? 0.6 : 0;
+  let offset = 0;
+  return (
+    <div className="flex flex-col items-center gap-5">
+      <div className="relative h-40 w-40 shrink-0">
+        <svg viewBox="0 0 42 42" className="h-full w-full -rotate-90">
+          <circle cx="21" cy="21" r={r} fill="none" stroke="#f3f4f6" strokeWidth="6" />
+          {slices.map((s, i) => {
+            const len = (s.count / total) * 100;
+            const seg = (
+              <circle
+                key={s.name}
+                cx="21" cy="21" r={r} fill="none"
+                stroke={s.name === 'Other' ? OTHER : SERIES[i]}
+                strokeWidth="6"
+                strokeDasharray={`${Math.max(0, len - gap)} ${100 - Math.max(0, len - gap)}`}
+                strokeDashoffset={-offset}
+              >
+                <title>{`${s.name}: ${fmt(s.count)} (${pct(s.count, total)}%)`}</title>
+              </circle>
+            );
+            offset += len;
+            return seg;
+          })}
+        </svg>
+        <div className="absolute inset-0 flex flex-col items-center justify-center">
+          <span className="text-xl font-semibold text-gray-900">{fmt(centre ?? total)}</span>
+          <span className="text-xs text-gray-500">{centreLabel}</span>
+        </div>
+      </div>
+      <ul className="w-full min-w-0 space-y-2">
+        {slices.map((s, i) => (
+          <li key={s.name} className="flex items-center gap-2 text-sm">
+            <span className="h-2.5 w-2.5 shrink-0 rounded-sm" style={{ backgroundColor: s.name === 'Other' ? OTHER : SERIES[i] }} />
+            <span className="min-w-0 flex-1 truncate text-gray-700" title={s.name}>{titleCase(s.name)}</span>
+            <span className="shrink-0 tabular-nums text-gray-900">{fmt(s.count)}</span>
+            <span className="w-9 shrink-0 text-right text-xs text-gray-400">{pct(s.count, total)}%</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
+const Stars = ({ rating }) => (
+  <span className="inline-flex items-center gap-0.5" aria-label={`${rating} stars`}>
+    {[1, 2, 3, 4, 5].map((n) => (
+      <Icon key={n} name="star" className={`h-3.5 w-3.5 ${n <= rating ? 'text-amber-400' : 'text-gray-200'}`} />
+    ))}
+  </span>
+);
+
+/* ---------- skeleton ---------- */
+
+const Bone = ({ className = "", style }) => <div style={style} className={`animate-pulse rounded-sm bg-gray-100 ${className}`} />;
+
+const AnalyticsSkeleton = () => (
+  <div className="space-y-6" aria-busy="true" aria-label="Loading analytics">
+    <div className="flex justify-between"><Bone className="h-5 w-48" /><Bone className="h-9 w-24" /></div>
+    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      {Array.from({ length: 8 }).map((_, i) => (
+        <div key={i} className="rounded-sm border border-gray-200 bg-white p-4">
+          <Bone className="h-3 w-24" /><Bone className="mt-3 h-7 w-20" /><Bone className="mt-2 h-3 w-32" />
+        </div>
+      ))}
+    </div>
+    {[0, 1, 2].map((row) => (
+      <div key={row} className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="rounded-sm border border-gray-200 bg-white p-5 lg:col-span-2">
+          <Bone className="h-4 w-40" />
+          <div className="mt-6 flex h-48 items-end gap-1">
+            {Array.from({ length: 24 }).map((_, i) => (
+              <Bone key={i} className="flex-1" style={{ height: `${20 + ((i * 37) % 70)}%` }} />
+            ))}
+          </div>
+        </div>
+        <div className="rounded-sm border border-gray-200 bg-white p-5">
+          <Bone className="h-4 w-32" />
+          <div className="mt-6 space-y-4">
+            {Array.from({ length: 5 }).map((_, i) => (<div key={i}><Bone className="h-3 w-full" /><Bone className="mt-1.5 h-2 w-3/4" /></div>))}
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
+/* ---------- data ---------- */
+
+// Older API without /analytics/overview: build what we can from the
+// three per-chart endpoints so the page still shows candidates and centres.
+const fallbackOverview = async () => {
+  const [party, position, region] = await Promise.allSettled([
+    apiService.analytics.getCandidatesByParty(),
+    apiService.analytics.getCandidatesByPosition(),
+    apiService.analytics.getCentresByRegion(),
+  ]);
+  const byParty = party.status === 'fulfilled' ? party.value.data.filter((p) => p.count > 0) : [];
+  const byPosition = position.status === 'fulfilled'
+    ? position.value.data.map((p) => ({ name: p.position, count: p.count })) : [];
+  const regions = region.status === 'fulfilled' ? region.value.data : { regions: [], total: 0 };
+  return {
+    partial: true,
+    candidates: {
+      total: byPosition.reduce((s, p) => s + p.count, 0),
+      byParty, byPosition, byElectionType: [],
+    },
+    centres: {
+      total: regions.total || 0,
+      byRegion: (regions.regions || []).map((r) => ({ name: r.region, count: r.count })),
+      accessibility: [],
+    },
+  };
+};
+
+const PARTY_STEP = 5;
+
+const Analytics = () => {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [partyLimit, setPartyLimit] = useState(PARTY_STEP);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await apiService.analytics.getOverview();
+      setData(res.data);
+    } catch {
+      try {
+        setData(await fallbackOverview());
+      } catch (e) {
+        setError(e.message || 'Could not load analytics.');
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { load(); }, [load]);
+
+  if (loading && !data) return <div className="mx-auto w-full max-w-7xl"><AnalyticsSkeleton /></div>;
+
+  if (error) {
+    return (
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="flex items-center justify-between rounded-sm border border-red-200 bg-white p-4 text-sm text-red-700">
+          <span>{error}</span>
+          <button onClick={load} className="rounded-sm border border-gray-200 px-3 py-1.5 text-gray-700 hover:bg-gray-50">Try again</button>
+        </div>
+      </div>
+    );
+  }
+
+  const { citizens, incidents, candidates, centres, feedback, notifications, admins } = data;
+  const parties = candidates?.byParty || [];
+
+  return (
+    <div className={`mx-auto w-full max-w-7xl space-y-6 ${loading ? 'opacity-60' : ''}`}>
+      {/* Toolbar */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-gray-500">
+          {data.generatedAt
+            ? `Updated ${new Date(data.generatedAt).toLocaleString()}`
+            : 'Showing candidates and centres only'}
+        </p>
+        <button
+          onClick={load}
+          disabled={loading}
+          className="inline-flex h-10 items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-60"
+        >
+          <Icon name="refresh" className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+          Refresh
+        </button>
+      </div>
+
+      {/* Headline numbers */}
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {citizens && (
+          <Kpi icon="users" label="Citizens" value={fmt(citizens.total)}>
+            <Delta now={citizens.new30} prev={citizens.prev30} />
+          </Kpi>
+        )}
+        {citizens && (
+          <Kpi icon="shield-check" label="Verified" value={`${pct(citizens.verified, citizens.total)}%`}>
+            {fmt(citizens.verified)} verified · {fmt(citizens.activeLast30)} signed in (30d)
+          </Kpi>
+        )}
+        {incidents && (
+          <Kpi icon="warning" label="Incident reports" value={fmt(incidents.total)}>
+            <Delta now={incidents.new30} prev={incidents.prev30} />
+          </Kpi>
+        )}
+        {incidents && (
+          <Kpi icon="clock" label="Open incidents" value={fmt(incidents.open)}>
+            {incidents.criticalOpen > 0
+              ? <span className="font-medium text-red-600">{fmt(incidents.criticalOpen)} critical waiting</span>
+              : 'No critical reports waiting'}
+          </Kpi>
+        )}
+        {incidents && (
+          <Kpi icon="check-circle" label="Resolution rate" value={`${incidents.resolutionRate}%`}>
+            {incidents.avgResolutionHours ? `Avg ${incidents.avgResolutionHours} h to resolve` : 'Of closed reports'}
+          </Kpi>
+        )}
+        <Kpi icon="flag" label="Candidates" value={fmt(candidates?.total)}>
+          {fmt(parties.length)} parties · {fmt(candidates?.byPosition?.length)} positions
+        </Kpi>
+        <Kpi icon="map-pin" label="Polling centres" value={fmt(centres?.total)}>
+          {centres?.withGps != null
+            ? `${pct(centres.withGps, centres.total)}% on the map`
+            : `${fmt(centres?.byRegion?.length)} regions`}
+        </Kpi>
+        {feedback && (
+          <Kpi icon="star" label="App rating" value={feedback.average ? `${feedback.average} / 5` : '–'}>
+            {fmt(feedback.total)} reviews · {fmt(feedback.new30)} this month
+          </Kpi>
+        )}
+      </div>
+
+      {/* Incidents */}
+      {incidents && (
+        <>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <Card
+              className="lg:col-span-2"
+              title="Incident reports, last 30 days"
+              subtitle={`${fmt(incidents.new30)} reports · ${fmt(incidents.last7)} in the last 7 days`}
+            >
+              <Columns data={incidents.daily} labelOf={(d) => dayLabel(d.day)} every={5} />
+            </Card>
+            <Card title="By status" subtitle="Where every report stands">
+              <BarList
+                items={incidents.byStatus}
+                total={incidents.total}
+                label={(i) => <StatusBadge status={i.name} />}
+              />
+            </Card>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <Card title="By incident type">
+              <BarList items={incidents.byType} total={incidents.total} label={(i) => titleCase(i.name)} />
+            </Card>
+            <Card title="By priority">
+              <BarList
+                items={['critical', 'high', 'medium', 'low']
+                  .map((p) => incidents.byPriority.find((x) => x.name === p) || { name: p, count: 0 })}
+                total={incidents.total}
+                label={(i) => <PriorityBadge priority={i.name} />}
+              />
+            </Card>
+            <Card title="Top locations" subtitle="Where most reports come from">
+              <BarList items={incidents.topLocations} label={(i) => i.name} />
+            </Card>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <Kpi icon="image" label="Reports with media" value={`${pct(incidents.withMedia, incidents.total)}%`}>
+              {fmt(incidents.withMedia)} with photo, video or audio
+            </Kpi>
+            <Kpi icon="eye-off" label="Anonymous reports" value={`${pct(incidents.anonymous, incidents.total)}%`}>
+              {fmt(incidents.anonymous)} reporters hid their name
+            </Kpi>
+            <Kpi icon="x-circle" label="Dismissed" value={fmt(incidents.dismissed)}>
+              {pct(incidents.dismissed, incidents.total)}% of all reports
+            </Kpi>
+          </div>
+        </>
+      )}
+
+      {/* Citizens */}
+      {citizens && (
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <Card
+            className="lg:col-span-2"
+            title="New citizens per month"
+            subtitle={`${fmt(citizens.new30)} joined in the last 30 days`}
+          >
+            <Columns data={citizens.monthly} labelOf={(d) => monthLabel(d.month)} />
+          </Card>
+          <Card title="Sign-up method">
+            <Donut items={citizens.byProvider} centreLabel="Citizens" />
+          </Card>
+        </div>
+      )}
+
+      {/* Candidates */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <Card title="Candidates by party" subtitle={`${fmt(parties.length)} parties with candidates`}>
+          <BarList items={parties} total={candidates?.total} limit={partyLimit} label={(i) => i.name} />
+          {parties.length > PARTY_STEP && (
+            <div className="mt-4 flex justify-center">
+              <button
+                onClick={() => setPartyLimit((n) => (n >= parties.length ? PARTY_STEP : n + PARTY_STEP))}
+                className="inline-flex items-center gap-1.5 rounded-full border border-gray-300 bg-white px-4 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+              >
+                {partyLimit >= parties.length ? 'Show Less' : 'Load More'}
+                <Icon name={partyLimit >= parties.length ? 'chevron-up' : 'chevron-down'} className="h-4 w-4" />
+              </button>
+            </div>
+          )}
+        </Card>
+        <Card title="Candidates by position">
+          <Donut items={candidates?.byPosition || []} centreLabel="Candidates" />
+        </Card>
+        <Card title="By election type">
+          <BarList items={candidates?.byElectionType || []} total={candidates?.total} label={(i) => titleCase(i.name)} />
+        </Card>
+      </div>
+
+      {/* Centres + feedback */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <Card title="Polling centres by region" subtitle={`${fmt(centres?.total)} centres`}>
+          <BarList items={centres?.byRegion || []} total={centres?.total} label={(i) => i.name} />
+        </Card>
+        <Card title="Accessibility at centres" subtitle="Centres offering each feature">
+          <BarList items={centres?.accessibility || []} total={centres?.total} label={(i) => titleCase(i.name)} />
+        </Card>
+        {feedback ? (
+          <Card title="App ratings" subtitle={`${fmt(feedback.total)} reviews`}>
+            <BarList
+              items={feedback.byRating.map((r) => ({ name: String(r.rating), count: r.count, color: '#f2a600' }))}
+              total={feedback.total}
+              label={(i) => <Stars rating={Number(i.name)} />}
+            />
+          </Card>
+        ) : <div className="hidden lg:block" />}
+      </div>
+
+      {/* Reach */}
+      {notifications && (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <Kpi icon="megaphone" label="Notifications sent" value={fmt(notifications.total)}>
+            {fmt(notifications.new30)} in the last 30 days
+          </Kpi>
+          <Kpi icon="phone" label="Devices reachable" value={fmt(notifications.devices)}>
+            Phones registered for push alerts
+          </Kpi>
+          <Kpi icon="user-shield" label="Administrators" value={fmt(admins?.total)}>
+            {fmt(admins?.enabled)} enabled
+          </Kpi>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default Analytics;

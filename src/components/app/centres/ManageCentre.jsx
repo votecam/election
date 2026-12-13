@@ -481,7 +481,7 @@ const ManageCentre = () => {
         <div className="overflow-x-auto -mx-4 sm:-mx-6 lg:-mx-8 w-auto">
           <div className="w-full max-w-none align-middle">
             <div className="overflow-hidden border border-gray-200 rounded-lg">
-              <table className="w-full table-fixed divide-y divide-gray-100">
+              <table className="w-full table-fixed divide-y divide-gray-200">
                 <thead>
                   <tr>
                     <th scope="col" className="pl-4 sm:pl-5 pr-2 sm:pr-3 py-3 text-center w-10 text-xs font-semibold uppercase tracking-wide text-gray-500">#</th>
@@ -492,7 +492,7 @@ const ManageCentre = () => {
                     <th scope="col" className="px-2 sm:px-6 py-3 text-right text-xs font-semibold uppercase tracking-wide text-gray-500">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-gray-100">
+                <tbody className="bg-white divide-y divide-gray-200">
                   {/* Skeleton rows */}
                   {[...Array(5)].map((_, index) => (
                     <tr key={index} className="animate-pulse">
@@ -551,7 +551,7 @@ const ManageCentre = () => {
                 </div>
               )}
               
-              <table className={`w-full table-fixed divide-y divide-gray-100 ${tableLoading ? 'opacity-70' : ''}`}>
+              <table className={`w-full table-fixed divide-y divide-gray-200 ${tableLoading ? 'opacity-70' : ''}`}>
                 <thead>
                   <tr>
                     <th scope="col" className="pl-4 sm:pl-5 pr-2 sm:pr-3 py-3 text-center w-10 text-xs font-semibold uppercase tracking-wide text-gray-500">#</th>
@@ -562,7 +562,7 @@ const ManageCentre = () => {
                     <th scope="col" className="px-2 sm:px-6 py-3 text-right text-xs font-semibold uppercase tracking-wide text-gray-500">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-gray-100">
+                <tbody className="bg-white divide-y divide-gray-200">
                   {filteredCentres.length > 0 ? (
                     filteredCentres.map((centre, index) => (
                       <tr key={centre.id} className="hover:bg-gray-50 transition-colors">

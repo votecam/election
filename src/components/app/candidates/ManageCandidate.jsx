@@ -461,7 +461,7 @@ const ManageCandidate = () => {
       {/* Skeleton Table */}
       {loading && (
         <div className="overflow-hidden border border-gray-200 rounded-lg">
-          <table className="min-w-full divide-y divide-gray-100">
+          <table className="min-w-full divide-y divide-gray-200">
             <thead>
               <tr>
                 <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">#</th>
@@ -473,7 +473,7 @@ const ManageCandidate = () => {
                 <th scope="col" className="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wide text-gray-500">Actions</th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-100">
+            <tbody className="bg-white divide-y divide-gray-200">
               {[...Array(5)].map((_, index) => (
                 <SkeletonTableRow key={index} />
               ))}
@@ -500,7 +500,7 @@ const ManageCandidate = () => {
       {/* Candidates Table */}
       {!loading && !error && (
         <div className="overflow-hidden border border-gray-200 rounded-lg">
-          <table className="min-w-full divide-y divide-gray-100">
+          <table className="min-w-full divide-y divide-gray-200">
             <thead>
               <tr>
                 <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">#</th>
@@ -512,7 +512,7 @@ const ManageCandidate = () => {
                 <th scope="col" className="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wide text-gray-500">Actions</th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-100">
+            <tbody className="bg-white divide-y divide-gray-200">
               {filteredCandidates.length > 0 ? (
                 filteredCandidates.map((candidate, index) => (
                   <tr key={candidate.id} className="hover:bg-gray-50 transition-colors">

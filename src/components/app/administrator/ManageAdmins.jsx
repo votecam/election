@@ -106,7 +106,7 @@ const ManageAdmins = () => {
       )}
 
       {error ? (
-        <div className="rounded-sm border border-gray-100 bg-white p-8 text-center">
+        <div className="rounded-sm border border-gray-200 bg-white p-8 text-center">
           <Icon name="warning" className="mx-auto h-8 w-8 text-red-500" />
           <p className="mt-2 text-sm font-medium text-gray-900">{error}</p>
           <button onClick={fetchAdmins} className="mt-3 text-sm font-medium text-emerald-700 hover:text-emerald-800">

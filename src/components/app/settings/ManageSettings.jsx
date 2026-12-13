@@ -121,7 +121,7 @@ const ManageSettings = () => {
           </div>
         </header>
 
-        <div className="bg-white rounded-sm border border-gray-100">
+        <div className="bg-white rounded-sm border border-gray-200">
           <div className="px-6 py-4 bg-gray-50 border-b border-gray-200">
             <div className="h-6 w-32 bg-gray-200 rounded animate-pulse"></div>
           </div>
@@ -185,7 +185,7 @@ const ManageSettings = () => {
         </div>
       )}
 
-      <div className="bg-white rounded-sm border border-gray-100">
+      <div className="bg-white rounded-sm border border-gray-200">
         <div className="px-6 py-4 bg-gray-50 border-b border-gray-200">
           <h2 className="text-xl font-semibold text-gray-800">All Settings</h2>
         </div>
@@ -195,7 +195,7 @@ const ManageSettings = () => {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-100">
+            <table className="min-w-full divide-y divide-gray-200">
               <thead>
                 <tr>
                   <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">#</th>
@@ -204,7 +204,7 @@ const ManageSettings = () => {
                   <th scope="col" className="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wide text-gray-500">Actions</th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-100">
+              <tbody className="bg-white divide-y divide-gray-200">
                 {filteredSettings.length === 0 ? (
                   <tr>
                     <td colSpan="4" className="px-6 py-4 text-center">
