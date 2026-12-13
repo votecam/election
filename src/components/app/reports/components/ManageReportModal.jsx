@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import apiService from '../../../../services/apiService';
 import Icon from '../../../common/Icon';
+import StatusBadge from '../../../common/StatusBadge';
+import PriorityBadge from '../../../common/PriorityBadge';
 
 const ManageReportModal = ({ isOpen, onClose, report, onReportUpdated }) => {
   const [isVisible, setIsVisible] = useState(false);
@@ -62,266 +64,185 @@ const ManageReportModal = ({ isOpen, onClose, report, onReportUpdated }) => {
     setShowStatusForm(true);
   };
 
-  // Get status badge styling
-  const getStatusBadge = (status) => {
-    const styles = {
-      'pending': 'bg-yellow-100 text-yellow-800',
-      'investigating': 'bg-blue-100 text-blue-800',
-      'resolved': 'bg-green-100 text-green-800',
-      'dismissed': 'bg-red-100 text-red-800',
-    };
-    return styles[status?.toLowerCase()] || 'bg-gray-100 text-gray-800';
+  const cancelForm = () => {
+    setShowStatusForm(false);
+    setSelectedStatus('');
+    setStatusDescription('');
+    setUpdateError(null);
   };
 
-  // Get priority badge styling
-  const getPriorityBadge = (priority) => {
-    const styles = {
-      'critical': 'bg-red-100 text-red-800',
-      'high': 'bg-orange-100 text-orange-800',
-      'medium': 'bg-yellow-100 text-yellow-800',
-      'low': 'bg-green-100 text-green-800',
-    };
-    return styles[priority?.toLowerCase()] || 'bg-gray-100 text-gray-800';
-  };
+  const status = report?.status?.toLowerCase();
+  const actions = [
+    status === 'pending' && {
+      status: 'investigating', label: 'Investigate', text: 'Escalate for a detailed investigation',
+      note: 'Escalated to investigation after initial review', icon: <Icon name="search" className="h-4 w-4 text-blue-600" />,
+    },
+    status !== 'resolved' && {
+      status: 'resolved', label: 'Resolve', text: 'Mark the incident as resolved',
+      note: 'Incident resolved after review', icon: <img src="/images/check.png" alt="" className="h-4 w-4" />,
+    },
+    status !== 'dismissed' && {
+      status: 'dismissed', label: 'Dismiss', text: 'Close the report as not valid',
+      note: 'Incident dismissed after review', icon: <Icon name="close" className="h-4 w-4 text-red-600" />,
+    },
+  ].filter(Boolean);
+
+  const field = 'w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/15';
 
   return (
     <div className="relative z-[100]">
-      {/* Backdrop with blur effect */}
-      <div 
-        className={`fixed inset-0 bg-emerald-600/30 backdrop-blur-sm transition-opacity duration-300 ${
-          isVisible ? 'opacity-100' : 'opacity-0'
-        }`}
+      <div
+        className={`fixed inset-0 bg-gray-900/30 transition-opacity duration-300 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
         onClick={onClose}
         style={{ zIndex: 100 }}
       />
 
-      {/* Modal container - slide from right */}
-      <div 
-        className={`fixed top-0 right-0 h-full w-full max-w-2xl bg-white transform transition-transform duration-300 ease-in-out ${
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-label="Manage report"
+        className={`fixed right-0 top-0 flex h-full w-full max-w-lg flex-col border-l border-gray-200 bg-white transition-transform duration-300 ease-in-out ${
           isVisible ? 'translate-x-0' : 'translate-x-full'
         }`}
         style={{ zIndex: 101 }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-gray-200 bg-emerald-50">
-          <div className="text-center flex-1">
-            <h2 className="text-3xl font-bold text-gray-800">Manage Report</h2>
-            <p className="text-lg text-gray-600 mt-2">Update status and add timeline notes</p>
+        <div className="flex items-center justify-between border-b border-gray-200 px-5 py-3.5">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Manage report</p>
+            <p className="text-sm text-gray-700">Update the status and add a timeline note</p>
           </div>
-          <button 
+          <button
+            type="button"
             onClick={onClose}
-            className="p-2 rounded-full hover:bg-white/80 transition-colors"
+            aria-label="Close"
+            className="flex h-8 w-8 items-center justify-center rounded-sm border border-gray-200 text-gray-500 hover:bg-gray-50"
           >
-            <Icon name="close" className="h-6 w-6 text-gray-500" />
+            <Icon name="close" className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Content */}
-        <div className="flex-1 overflow-y-auto p-6 pb-32" style={{ maxHeight: 'calc(100vh - 200px)' }}>
-          {report ? (
+        <div className="flex-1 space-y-5 overflow-y-auto p-5">
+          {!report ? (
+            <div className="py-12 text-center">
+              <Icon name="warning" className="mx-auto h-10 w-10 text-gray-300" />
+              <p className="mt-2 text-sm font-medium text-gray-900">No report selected</p>
+            </div>
+          ) : (
             <>
-              {/* Report Summary */}
-              <div className="bg-gray-50 rounded-lg p-4 mb-6">
-                <div className="flex items-start justify-between mb-3">
-                  <h3 className="text-xl font-bold text-gray-800">{report.title}</h3>
-                  <div className="flex space-x-3">
-                    <span className={`text-base font-bold ${
-                      report.status?.toLowerCase() === 'pending' ? 'text-yellow-600' :
-                      report.status?.toLowerCase() === 'investigating' ? 'text-blue-600' :
-                      report.status?.toLowerCase() === 'resolved' ? 'text-green-600' :
-                      report.status?.toLowerCase() === 'dismissed' ? 'text-red-600' :
-                      'text-gray-600'
-                    }`}>
-                      {report.status}
-                    </span>
-                    <span className={`text-base font-bold ${
-                      report.priority?.toLowerCase() === 'high' ? 'text-red-600' :
-                      report.priority?.toLowerCase() === 'medium' ? 'text-yellow-600' :
-                      report.priority?.toLowerCase() === 'low' ? 'text-green-600' :
-                      'text-gray-600'
-                    }`}>
-                      {report.priority}
-                    </span>
-                  </div>
+              {/* Summary */}
+              <section className="rounded-sm border border-gray-200 p-4">
+                <h3 className="text-base font-semibold text-gray-900">{report.title}</h3>
+                <div className="mt-2 flex flex-wrap items-center gap-3">
+                  <StatusBadge status={report.status} />
+                  <PriorityBadge priority={report.priority} />
                 </div>
-                <p className="text-base text-gray-700 mb-3 leading-relaxed">{report.description}</p>
-                <div className="text-sm text-gray-600">
-                  <span className="font-semibold">Reference:</span> {report.referenceNumber || 'N/A'}
-                  <span className="mx-2">•</span>
-                  <span className="font-semibold">Location:</span> {report.location || 'N/A'}
+                {report.description && <p className="mt-3 text-sm leading-relaxed text-gray-700">{report.description}</p>}
+                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-t border-gray-200 pt-3 text-xs text-gray-500">
+                  <span>Ref <span className="font-medium text-gray-800">#{report.referenceNumber || '–'}</span></span>
+                  {report.location && (
+                    <span className="inline-flex items-center gap-1">
+                      <Icon name="map-pin" className="h-3.5 w-3.5" />
+                      <span className="text-gray-800">{report.location}</span>
+                    </span>
+                  )}
                 </div>
-              </div>
+              </section>
 
-              {/* Quick Actions */}
+              {/* Quick actions */}
               {!showStatusForm && (
-                <div className="mb-6">
-                  <h4 className="text-2xl font-bold text-gray-800 mb-5">Quick Actions</h4>
-                  <div className="grid grid-cols-1 gap-4">
-                    {report.status?.toLowerCase() === 'pending' && (
-                      <button
-                        onClick={() => handleQuickAction('investigating', 'Escalated to investigation after initial review')}
-                        className="flex items-center justify-between p-4 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 transition-colors"
-                      >
-                        <div className="flex items-center">
-                          <Icon name="warning" className="h-5 w-5 text-blue-600 mr-3" />
-                          <div className="text-left">
-                        <div className="text-xl font-bold text-blue-800">Investigate</div>
-                            <div className="text-base text-blue-600">Escalate for detailed investigation</div>
-                          </div>
-                        </div>
-                        <div className="text-xl text-blue-600">→</div>
-                      </button>
-                    )}
-                    
-                    <button
-                      onClick={() => handleQuickAction('resolved', 'Incident resolved after review')}
-                      className="flex items-center justify-between p-4 bg-green-50 border border-green-200 rounded-lg hover:bg-green-100 transition-colors"
-                    >
-                      <div className="flex items-center">
-                        <Icon name="check-circle" className="h-5 w-5 text-green-600 mr-3" />
-                        <div className="text-left">
-                        <div className="text-xl font-bold text-green-800">Resolve</div>
-                            <div className="text-base text-green-600">Mark incident as resolved</div>
-                        </div>
-                      </div>
-                        <div className="text-xl text-green-600">→</div>
-                    </button>
-                    
-                    <button
-                      onClick={() => handleQuickAction('dismissed', 'Incident dismissed after review')}
-                      className="flex items-center justify-between p-4 bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 transition-colors"
-                    >
-                      <div className="flex items-center">
-                        <Icon name="close" className="h-5 w-5 text-red-600 mr-3" />
-                        <div className="text-left">
-                        <div className="text-xl font-bold text-red-800">Dismiss</div>
-                            <div className="text-base text-red-600">Dismiss incident as invalid</div>
-                        </div>
-                      </div>
-                        <div className="text-xl text-red-600">→</div>
-                    </button>
-                  </div>
-                </div>
+                <section>
+                  <h4 className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-500">Quick actions</h4>
+                  {actions.length === 0 ? (
+                    <p className="text-sm text-gray-500">This report is closed.</p>
+                  ) : (
+                    <div className="divide-y divide-gray-200 rounded-sm border border-gray-200">
+                      {actions.map((a) => (
+                        <button
+                          key={a.status}
+                          type="button"
+                          onClick={() => handleQuickAction(a.status, a.note)}
+                          className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-gray-50"
+                        >
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-gray-200">{a.icon}</span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-sm font-medium text-gray-900">{a.label}</span>
+                            <span className="block text-xs text-gray-500">{a.text}</span>
+                          </span>
+                          <Icon name="chevron-right" className="h-4 w-4 text-gray-400" />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </section>
               )}
 
-              {/* Status Update Form */}
+              {/* Status form */}
               {showStatusForm && (
-                <div className="mb-6">
-                  <div className="flex items-center justify-between mb-5">
-                    <h4 className="text-2xl font-bold text-gray-800">Update Status</h4>
-                    <button
-                      onClick={() => {
-                        setShowStatusForm(false);
-                        setSelectedStatus('');
-                        setStatusDescription('');
-                        setUpdateError(null);
-                      }}
-                      className="text-lg text-gray-500 hover:text-gray-700 font-medium"
-                    >
-                      Cancel
-                    </button>
-                  </div>
-                  
-                  <div className="space-y-5">
-                    <div>
-                      <label className="block text-lg font-semibold text-gray-700 mb-3">
-                        New Status
-                      </label>
+                <section className="space-y-4">
+                  <div>
+                    <label htmlFor="new-status" className="mb-1.5 block text-sm font-medium text-gray-700">New status</label>
+                    <div className="relative">
                       <select
+                        id="new-status"
                         value={selectedStatus}
                         onChange={(e) => setSelectedStatus(e.target.value)}
-                        className="w-full px-4 py-3 text-lg border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
+                        className={`${field} h-10 cursor-pointer appearance-none pr-9`}
                       >
                         <option value="">Select status...</option>
                         <option value="investigating">Investigating</option>
                         <option value="resolved">Resolved</option>
                         <option value="dismissed">Dismissed</option>
                       </select>
+                      <Icon name="chevron-down" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" />
                     </div>
-                    
-                    <div>
-                      <label className="block text-lg font-semibold text-gray-700 mb-3">
-                        Timeline Description
-                      </label>
-                      <textarea
-                        value={statusDescription}
-                        onChange={(e) => setStatusDescription(e.target.value)}
-                        placeholder="Add a description for the timeline..."
-                        rows={5}
-                        className="w-full px-4 py-3 text-lg border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
-                      />
-                      <p className="text-base text-gray-500 mt-2">
-                        This description will be added to the incident timeline
-                      </p>
+                  </div>
+                  <div>
+                    <label htmlFor="status-note" className="mb-1.5 block text-sm font-medium text-gray-700">Timeline note</label>
+                    <textarea
+                      id="status-note"
+                      value={statusDescription}
+                      onChange={(e) => setStatusDescription(e.target.value)}
+                      placeholder="Add a note for the timeline..."
+                      rows={4}
+                      className={`${field} py-2`}
+                    />
+                    <p className="mt-1 text-xs text-gray-500">This note is added to the incident timeline.</p>
+                  </div>
+                  {updateError && (
+                    <div className="flex items-center gap-2 rounded-sm border border-red-200 bg-white px-3 py-2 text-sm text-red-700">
+                      <Icon name="x-circle" className="h-4 w-4 shrink-0" />
+                      {updateError}
                     </div>
-                    
-                    {updateError && (
-                      <div className="p-4 bg-red-50 border border-red-200 rounded-lg">
-                        <p className="text-lg text-red-600 font-medium">{updateError}</p>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {/* Additional Management Options */}
-              {!showStatusForm && (
-                <div className="mb-6">
-                  <h4 className="text-2xl font-bold text-gray-800 mb-5">Additional Actions</h4>
-                  <div className="space-y-4">
-                    <button className="w-full text-left p-5 bg-gray-50 border border-gray-200 rounded-lg hover:bg-gray-100 transition-colors">
-                      <div className="text-xl font-bold text-gray-800">Export Report</div>
-                      <div className="text-base text-gray-600 mt-1">Generate PDF report for this incident</div>
-                    </button>
-                  </div>
-                </div>
+                  )}
+                </section>
               )}
             </>
-          ) : (
-            <div className="text-center py-8">
-              <div className="text-gray-400 mb-4">
-                <Icon name="warning" className="h-12 w-12 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold text-gray-800 mb-2">No Report Selected</h3>
-              <p className="text-base text-gray-600">Please select a report to manage.</p>
-            </div>
           )}
         </div>
 
-        {/* Footer */}
         {showStatusForm && (
-          <div className="border-t border-gray-200 bg-gray-50 px-6 py-4">
-            <div className="flex justify-end space-x-3">
-              <button
-                onClick={() => {
-                  setShowStatusForm(false);
-                  setSelectedStatus('');
-                  setStatusDescription('');
-                  setUpdateError(null);
-                }}
-                className="px-6 py-3 text-lg font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                disabled={isUpdating}
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleStatusUpdate}
-                disabled={isUpdating || !selectedStatus}
-                className={`px-8 py-3 text-lg font-bold text-white bg-emerald-600 border border-transparent rounded-lg hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
-                  isUpdating || !selectedStatus ? 'opacity-50 cursor-not-allowed' : ''
-                }`}
-              >
-                {isUpdating ? (
-                  <div className="flex items-center">
-                    <Icon name="spinner" className="animate-spin -ml-1 mr-2 h-5 w-5 text-white" />
-                    Updating...
-                  </div>
-                ) : 'Update Status'}
-              </button>
-            </div>
+          <div className="flex justify-end gap-2 border-t border-gray-200 px-5 py-3">
+            <button
+              type="button"
+              onClick={cancelForm}
+              disabled={isUpdating}
+              className="inline-flex h-10 items-center rounded-lg border border-gray-300 bg-white px-4 text-sm font-medium text-gray-700 hover:bg-gray-50"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={handleStatusUpdate}
+              disabled={isUpdating || !selectedStatus}
+              className="inline-flex h-10 items-center gap-2 rounded-lg bg-emerald-700 px-4 text-sm font-medium text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {isUpdating && <Icon name="spinner" className="h-4 w-4 animate-spin" />}
+              {isUpdating ? 'Updating...' : 'Update status'}
+            </button>
           </div>
         )}
-      </div>
+      </aside>
     </div>
   );
 };

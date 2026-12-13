@@ -1,668 +1,345 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Icon from '../../../common/Icon';
+import StatusBadge from '../../../common/StatusBadge';
+import PriorityBadge from '../../../common/PriorityBadge';
 
+// Report details panel: slides in from the right. White sections with a
+// gray-200 border, small labels, our own status and priority badges.
 
-// Video Player Component
-const VideoPlayer = ({ media, index }) => {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const videoRef = useRef(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (video) {
-      const updateTime = () => setCurrentTime(video.currentTime);
-      const updateDuration = () => setDuration(video.duration);
-      
-      video.addEventListener('timeupdate', updateTime);
-      video.addEventListener('loadedmetadata', updateDuration);
-      video.addEventListener('ended', () => setIsPlaying(false));
-
-      return () => {
-        video.removeEventListener('timeupdate', updateTime);
-        video.removeEventListener('loadedmetadata', updateDuration);
-        video.removeEventListener('ended', () => setIsPlaying(false));
-      };
-    }
-  }, []);
-
-  const togglePlayPause = () => {
-    const video = videoRef.current;
-    if (video) {
-      if (isPlaying) {
-        video.pause();
-      } else {
-        video.play();
-      }
-      setIsPlaying(!isPlaying);
-    }
-  };
-
-  const formatTime = (time) => {
-    if (isNaN(time)) return '0:00';
-    const minutes = Math.floor(time / 60);
-    const seconds = Math.floor(time % 60);
-    return `${minutes}:${seconds.toString().padStart(2, '0')}`;
-  };
-
-  return (
-    <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
-      <div className="relative">
-        <video
-          ref={videoRef}
-          src={media.url ? (media.url.startsWith('http') ? media.url : `https://api.votecam.org${media.url}`) : media.src}
-          className="w-full h-64 bg-black"
-          poster={media.thumbnail ? (media.thumbnail.startsWith('http') ? media.thumbnail : `https://api.votecam.org${media.thumbnail}`) : undefined}
-          preload="metadata"
-          controls={isPlaying}
-          onClick={togglePlayPause}
-        />
-        
-        {/* Play/Pause Overlay - Only show when not playing */}
-        {!isPlaying && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30 pointer-events-none">
-            <div className="pointer-events-auto">
-              <button
-                onClick={togglePlayPause}
-                className="w-16 h-16 rounded-full flex items-center justify-center bg-white hover:bg-gray-100 transition-all duration-200"
-              >
-                <Icon name="play" className="w-8 h-8 text-gray-600 ml-1" />
-              </button>
-            </div>
-          </div>
-        )}
-        
-        {/* Custom Controls Overlay - Show when playing */}
-        {isPlaying && (
-          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4 pointer-events-none">
-            <div className="pointer-events-auto flex items-center justify-center">
-              <button
-                onClick={togglePlayPause}
-                className="w-12 h-12 rounded-full flex items-center justify-center bg-emerald-600 hover:bg-emerald-700 transition-all duration-200"
-              >
-                <Icon name="pause" className="w-6 h-6 text-white" />
-              </button>
-            </div>
-          </div>
-        )}
-      </div>
-      
-      {/* Video Info */}
-      <div className="p-4">
-        <div className="flex items-center space-x-2 mb-2">
-          <Icon name="video" className="w-4 h-4 text-red-600" />
-          <span className="text-sm font-medium text-gray-900">Video {index + 1}</span>
-          <span className="text-xs text-gray-500">• {formatTime(duration)}</span>
-        </div>
-        
-        {/* Time Display */}
-        <div className="flex justify-between text-xs text-gray-500">
-          <span>{formatTime(currentTime)}</span>
-          <span>{formatTime(duration)}</span>
-        </div>
-      </div>
-    </div>
-  );
+const API = 'https://api.votecam.org';
+const mediaUrl = (m) => (m.url ? (m.url.startsWith('http') ? m.url : `${API}${m.url}`) : m.src);
+const titleCase = (s = '') => String(s).replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+const fmtSize = (bytes) => (bytes ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : null);
+const fmtTime = (t) => {
+  if (!t || Number.isNaN(t) || !Number.isFinite(t)) return '0:00';
+  return `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 };
+const fmtDateTime = (d) =>
+  new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
-// Voice Note Player Component
-const VoiceNotePlayer = ({ media, index }) => {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
+const Section = ({ title, count, children }) => (
+  <section className="rounded-sm border border-gray-200 bg-white">
+    <div className="flex items-center justify-between border-b border-gray-200 px-4 py-2.5">
+      <h3 className="text-sm font-semibold text-gray-900">{title}</h3>
+      {count != null && <span className="text-xs text-gray-500">{count}</span>}
+    </div>
+    <div className="p-4">{children}</div>
+  </section>
+);
+
+const Field = ({ label, children, wide }) => (
+  <div className={wide ? 'sm:col-span-2' : ''}>
+    <dt className="text-xs font-medium uppercase tracking-wide text-gray-500">{label}</dt>
+    <dd className="mt-1 text-sm text-gray-900">{children}</dd>
+  </div>
+);
+
+// Voice note: play button, seek bar and time, nothing else.
+const VoiceNote = ({ media, index }) => {
+  const ref = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [volume, setVolume] = useState(1);
-  const audioRef = useRef(null);
-  const animationRef = useRef(null);
 
   useEffect(() => {
-    const audio = audioRef.current;
-    if (audio) {
-      const updateTime = () => setCurrentTime(audio.currentTime);
-      const updateDuration = () => setDuration(audio.duration);
-      
-      audio.addEventListener('timeupdate', updateTime);
-      audio.addEventListener('loadedmetadata', updateDuration);
-      audio.addEventListener('ended', () => setIsPlaying(false));
-
-      return () => {
-        audio.removeEventListener('timeupdate', updateTime);
-        audio.removeEventListener('loadedmetadata', updateDuration);
-        audio.removeEventListener('ended', () => setIsPlaying(false));
-      };
-    }
+    const a = ref.current;
+    if (!a) return undefined;
+    const onTime = () => setTime(a.currentTime);
+    const onMeta = () => setDuration(a.duration);
+    const onEnd = () => setPlaying(false);
+    a.addEventListener('timeupdate', onTime);
+    a.addEventListener('loadedmetadata', onMeta);
+    a.addEventListener('ended', onEnd);
+    return () => {
+      a.removeEventListener('timeupdate', onTime);
+      a.removeEventListener('loadedmetadata', onMeta);
+      a.removeEventListener('ended', onEnd);
+    };
   }, []);
 
-  const togglePlayPause = () => {
-    const audio = audioRef.current;
-    if (audio) {
-      if (isPlaying) {
-        audio.pause();
-        cancelAnimationFrame(animationRef.current);
-      } else {
-        audio.play();
-        animateFrequency();
-      }
-      setIsPlaying(!isPlaying);
-    }
+  const toggle = () => {
+    const a = ref.current;
+    if (!a) return;
+    if (playing) a.pause(); else a.play();
+    setPlaying(!playing);
   };
-
-  const animateFrequency = () => {
-    if (isPlaying) {
-      animationRef.current = requestAnimationFrame(animateFrequency);
-    }
-  };
-
-  const handleSeek = (e) => {
-    const audio = audioRef.current;
-    if (audio) {
-      const rect = e.currentTarget.getBoundingClientRect();
-      const clickX = e.clientX - rect.left;
-      const newTime = (clickX / rect.width) * duration;
-      audio.currentTime = newTime;
-      setCurrentTime(newTime);
-    }
-  };
-
-  const formatTime = (time) => {
-    if (isNaN(time)) return '0:00';
-    const minutes = Math.floor(time / 60);
-    const seconds = Math.floor(time % 60);
-    return `${minutes}:${seconds.toString().padStart(2, '0')}`;
-  };
-
-  // Generate frequency bars for visualization
-  const generateFrequencyBars = () => {
-    const bars = [];
-    const barCount = 20;
-    for (let i = 0; i < barCount; i++) {
-      const height = isPlaying ? Math.random() * 100 : Math.random() * 20;
-      bars.push(
-        <div
-          key={i}
-          className={`bg-emerald-500 transition-all duration-75 ${isPlaying ? 'animate-pulse' : ''}`}
-          style={{
-            height: `${height}%`,
-            width: '3px',
-            borderRadius: '2px'
-          }}
-        />
-      );
-    }
-    return bars;
+  const seek = (e) => {
+    const a = ref.current;
+    if (!a || !duration) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    a.currentTime = ((e.clientX - r.left) / r.width) * duration;
   };
 
   return (
-    <div className="bg-white rounded-lg p-4 border border-gray-200">
-      <div className="flex items-center space-x-4">
-        {/* Play/Pause Button */}
-        <button
-          onClick={togglePlayPause}
-          className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-200 ${
-            isPlaying 
-              ? 'bg-emerald-600 hover:bg-emerald-700' 
-              : 'bg-gray-100 hover:bg-gray-200'
-          }`}
-        >
-          {isPlaying ? (
-            <Icon name="pause" className="w-6 h-6 text-white" />
-          ) : (
-            <Icon name="play" className="w-6 h-6 text-gray-600 ml-1" />
-          )}
-        </button>
-
-        {/* Voice Note Info */}
-        <div className="flex-1">
-          <div className="flex items-center space-x-2 mb-2">
-            <Icon name="mic" className="w-4 h-4 text-emerald-600" />
-            <span className="text-sm font-medium text-gray-900">Voice Note {index + 1}</span>
-            <span className="text-xs text-gray-500">• {formatTime(duration)}</span>
-          </div>
-
-          {/* Progress Bar */}
-          <div 
-            className="w-full h-2 bg-gray-200 rounded-full cursor-pointer mb-2"
-            onClick={handleSeek}
-          >
-            <div 
-              className="h-full bg-emerald-600 rounded-full transition-all duration-100"
-              style={{ width: `${duration ? (currentTime / duration) * 100 : 0}%` }}
-            />
-          </div>
-
-          {/* Time Display */}
-          <div className="flex justify-between text-xs text-gray-500">
-            <span>{formatTime(currentTime)}</span>
-            <span>{formatTime(duration)}</span>
-          </div>
+    <div className="flex items-center gap-3 rounded-sm border border-gray-200 px-3 py-2.5">
+      <button
+        type="button"
+        onClick={toggle}
+        aria-label={playing ? 'Pause' : 'Play'}
+        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+      >
+        <Icon name={playing ? 'pause' : 'play'} className={`h-4 w-4 ${playing ? '' : 'ml-0.5'}`} />
+      </button>
+      <div className="min-w-0 flex-1">
+        <div className="mb-1.5 flex items-center justify-between text-xs text-gray-500">
+          <span className="font-medium text-gray-700">Voice note {index + 1}</span>
+          <span className="tabular-nums">{fmtTime(time)} / {fmtTime(duration)}</span>
         </div>
-
-        {/* Frequency Visualization */}
-        <div className="flex items-end space-x-1 h-12">
-          {generateFrequencyBars()}
+        <div className="h-1.5 cursor-pointer rounded-full bg-gray-100" onClick={seek}>
+          <div className="h-1.5 rounded-full bg-emerald-600" style={{ width: `${duration ? (time / duration) * 100 : 0}%` }} />
         </div>
       </div>
-
-      {/* Hidden Audio Element */}
-      <audio
-        ref={audioRef}
-        src={media.url ? (media.url.startsWith('http') ? media.url : `https://api.votecam.org${media.url}`) : media.src}
-        preload="metadata"
-        volume={volume}
-      />
+      <audio ref={ref} src={mediaUrl(media)} preload="metadata" />
     </div>
   );
 };
 
 const ViewReportModal = ({ isOpen, onClose, report }) => {
-  const [isVisible, setIsVisible] = useState(false);
-  const [expandedImageIndex, setExpandedImageIndex] = useState(null);
+  const [visible, setVisible] = useState(false);
+  const [openImage, setOpenImage] = useState(null);
 
   useEffect(() => {
-    if (isOpen) {
-      setIsVisible(true);
-    } else {
-      setIsVisible(false);
-    }
+    setVisible(isOpen);
+    if (!isOpen) setOpenImage(null);
   }, [isOpen]);
 
-  // If modal is not open, don't render anything
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
-  // Get status badge styling
-  const getStatusBadge = (status) => {
-    const styles = {
-      'pending': 'bg-yellow-100 text-yellow-800',
-      'investigating': 'bg-blue-100 text-blue-800',
-      'resolved': 'bg-green-100 text-green-800',
-      'dismissed': 'bg-red-100 text-red-800',
-      'Pending': 'bg-yellow-100 text-yellow-800',
-      'Approved': 'bg-green-100 text-green-800',
-      'Rejected': 'bg-red-100 text-red-800',
-      'Disabled': 'bg-gray-100 text-gray-800'
-    };
-    return styles[status] || 'bg-gray-100 text-gray-800';
-  };
-
-  // Get priority badge styling
-  const getPriorityBadge = (priority) => {
-    const styles = {
-      'critical': 'bg-red-100 text-red-800',
-      'high': 'bg-orange-100 text-orange-800',
-      'medium': 'bg-yellow-100 text-yellow-800',
-      'low': 'bg-green-100 text-green-800',
-      'High': 'bg-red-100 text-red-800',
-      'Medium': 'bg-yellow-100 text-yellow-800',
-      'Low': 'bg-green-100 text-green-800'
-    };
-    return styles[priority] || 'bg-gray-100 text-gray-800';
-  };
-
-
-
-  // Handle image click
-  const handleImageClick = (index) => {
-    if (expandedImageIndex === index) {
-      setExpandedImageIndex(null); // Collapse if already expanded
-    } else {
-      setExpandedImageIndex(index); // Expand the clicked image
-    }
-  };
+  const media = report?.media || [];
+  const images = media.filter((m) => m.type === 'image');
+  const videos = media.filter((m) => m.type === 'video');
+  const audio = media.filter((m) => m.type === 'audio');
+  const reporter = report?.reporter?.name || report?.reporter?.fullDetails?.name || 'Anonymous';
+  const submitted = report?.createdAt ? fmtDateTime(report.createdAt) : report?.date ? `${report.date} ${report.time || ''}` : '–';
+  const coords = report?.coordinates;
 
   return (
     <div className="relative z-[100]">
-      {/* Backdrop with blur effect */}
-      <div 
-        className={`fixed inset-0 bg-emerald-600/30 backdrop-blur-sm transition-opacity duration-300 ${
-          isVisible ? 'opacity-100' : 'opacity-0'
-        }`}
+      <div
+        className={`fixed inset-0 bg-gray-900/30 transition-opacity duration-300 ${visible ? 'opacity-100' : 'opacity-0'}`}
         onClick={onClose}
         style={{ zIndex: 100 }}
       />
 
-      {/* Modal container - slide from right */}
-      <div 
-        className={`fixed top-0 right-0 h-full w-full max-w-2xl bg-white transform transition-transform duration-300 ease-in-out ${
-          isVisible ? 'translate-x-0' : 'translate-x-full'
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-label="Report details"
+        className={`fixed right-0 top-0 flex h-full w-full max-w-xl flex-col border-l border-gray-200 bg-white transition-transform duration-300 ease-in-out ${
+          visible ? 'translate-x-0' : 'translate-x-full'
         }`}
         style={{ zIndex: 101 }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-gray-200">
-          <h2 className="text-3xl font-bold text-gray-800">Report Details</h2>
-          <button 
-            onClick={(e) => {
-              e.stopPropagation();
-              onClose();
-            }}
-            className="p-2 rounded-full hover:bg-gray-100 transition-colors"
+        <div className="flex items-center justify-between border-b border-gray-200 px-5 py-3.5">
+          <div className="min-w-0">
+            <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Report details</p>
+            {report?.referenceNumber && <p className="text-sm text-gray-700">#{report.referenceNumber}</p>}
+          </div>
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); onClose(); }}
+            aria-label="Close"
+            className="flex h-8 w-8 items-center justify-center rounded-sm border border-gray-200 text-gray-500 hover:bg-gray-50"
           >
-            <Icon name="close" className="h-6 w-6 text-gray-500" />
+            <Icon name="close" className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Content */}
-        <div className="p-6 overflow-y-auto h-[calc(100vh-80px)]">
-          {report ? (
+        <div className="flex-1 space-y-4 overflow-y-auto p-5">
+          {!report ? (
+            <div className="py-12 text-center">
+              <Icon name="file-text" className="mx-auto h-10 w-10 text-gray-300" />
+              <p className="mt-2 text-sm font-medium text-gray-900">No report selected</p>
+            </div>
+          ) : (
             <>
-              {/* Report Title and Status */}
-              <div className="flex flex-col sm:flex-row items-center sm:items-start mb-8">
-                  <div className="text-center sm:text-left flex-1">
-                  <h3 className="text-4xl font-bold text-gray-800">{report.title || 'Untitled Incident'}</h3>
-                  <p className="text-2xl text-gray-600 mt-1">
-                    {report.type ? report.type.split('_').map(word => 
-                      word.charAt(0).toUpperCase() + word.slice(1)
-                    ).join(' ') : 'Unknown Type'}
-                  </p>
-                  
-                  {/* Status and Priority */}
-                  <div className="mt-2 flex items-center justify-center sm:justify-start space-x-2">
-                    <span className={`inline-flex items-center px-4 py-2 rounded-full text-lg font-semibold ${getStatusBadge(report.status)}`}>
-                      {report.status?.charAt(0).toUpperCase() + report.status?.slice(1)}
-                    </span>
-                    <span className={`inline-flex items-center px-4 py-2 rounded-full text-lg font-semibold ${getPriorityBadge(report.priority)}`}>
-                      {report.priority?.charAt(0).toUpperCase() + report.priority?.slice(1)} Priority
-                    </span>
-                  </div>
+              {/* Title, type, badges */}
+              <div>
+                <h2 className="text-xl font-semibold text-gray-900">{report.title || 'Untitled incident'}</h2>
+                <p className="mt-0.5 text-sm text-gray-500">{report.type ? titleCase(report.type) : 'Unknown type'}</p>
+                <div className="mt-3 flex flex-wrap items-center gap-3">
+                  <StatusBadge status={report.status} />
+                  <PriorityBadge priority={report.priority} />
                 </div>
               </div>
 
-              {/* Description Section */}
-              <div className="bg-gray-50 rounded-lg p-5 mb-6">
-                <h4 className="text-xl font-semibold text-gray-800 mb-4">Report Description</h4>
-                <p className="text-lg text-gray-700 leading-relaxed">
+              <Section title="Description">
+                <p className="whitespace-pre-line text-sm leading-relaxed text-gray-700">
                   {report.description || 'No description provided for this incident.'}
                 </p>
-              </div>
+              </Section>
 
-              {/* Details Section */}
-              <div className="bg-gray-50 rounded-lg p-5 mb-6">
-                <h4 className="text-xl font-semibold text-gray-800 mb-4">Report Information</h4>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <div>
-                      <p className="text-base text-gray-500">Submitted By</p>
-                      <p className="text-lg font-medium">
-                        {report.reporter?.name || report.reporter?.fullDetails?.name || 'Anonymous'}
-                        {report.reporter?.isAnonymous && (
-                          <span className="ml-2 text-sm text-gray-500">(Anonymous)</span>
-                        )}
-                      </p>
-                    </div>
-                    
-                    <div>
-                      <p className="text-base text-gray-500">Report Type</p>
-                      <p className="text-lg font-medium">
-                        {report.type ? report.type.split('_').map(word => 
-                          word.charAt(0).toUpperCase() + word.slice(1)
-                        ).join(' ') : 'Unknown'}
-                      </p>
-                    </div>
-                  </div>
-                  
-                  <div className="space-y-2">
-                    <div>
-                      <p className="text-base text-gray-500">Submission Date</p>
-                      <p className="text-lg font-medium">
-                        {report.createdAt ? new Date(report.createdAt).toLocaleDateString('en-US', {
-                          year: 'numeric',
-                          month: 'short',
-                          day: 'numeric',
-                          hour: '2-digit',
-                          minute: '2-digit'
-                        }) : report.date ? `${report.date} ${report.time || ''}` : 'N/A'}
-                      </p>
-                    </div>
-                    
-                    <div>
-                      <p className="text-base text-gray-500">Report ID</p>
-                      <p className="text-lg font-medium">
-                        #{report.referenceNumber || report.id || report._id || 'N/A'}
-                      </p>
-                    </div>
-                  </div>
-                  
+              <Section title="Information">
+                <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <Field label="Submitted by">
+                    {reporter}
+                    {report.reporter?.isAnonymous && <span className="ml-1 text-gray-500">(anonymous)</span>}
+                  </Field>
+                  <Field label="Submitted">{submitted}</Field>
+                  <Field label="Report type">{report.type ? titleCase(report.type) : '–'}</Field>
+                  <Field label="Report ID">#{report.referenceNumber || report.id || report._id || '–'}</Field>
                   {report.location && report.location !== 'Unknown Location' && (
-                    <div className="md:col-span-2 mt-4">
-                      <p className="text-sm text-gray-500">Location</p>
-                      <p className="text-base font-medium">{report.location}</p>
-                    </div>
+                    <Field label="Location" wide>
+                      <span className="inline-flex items-center gap-1.5">
+                        <Icon name="map-pin" className="h-4 w-4 text-gray-400" />
+                        {report.location}
+                      </span>
+                    </Field>
                   )}
-                  
-                  {report.tags && report.tags.length > 0 && (
-                    <div className="md:col-span-2 mt-4">
-                      <p className="text-sm text-gray-500">Tags</p>
-                      <div className="flex flex-wrap gap-2 mt-1">
-                        {report.tags.map((tag, index) => (
-                          <span key={index} className="px-2 py-1 bg-emerald-100 text-emerald-800 text-xs rounded-full">
-                            {tag}
-                          </span>
+                  {report.tags?.length > 0 && (
+                    <Field label="Tags" wide>
+                      <div className="flex flex-wrap gap-1.5">
+                        {report.tags.map((tag) => (
+                          <span key={tag} className="rounded-full border border-gray-200 px-2 py-0.5 text-xs text-gray-700">{tag}</span>
                         ))}
                       </div>
-                    </div>
+                    </Field>
                   )}
-                </div>
-              </div>
+                </dl>
+              </Section>
 
-              {/* Location Map Section */}
-              {report.coordinates && (
-                <div className="bg-gray-50 rounded-lg p-5 mb-6">
-                  <h4 className="text-lg font-semibold text-gray-800 mb-4">Incident Location</h4>
-                  
-                  {/* Map Container */}
-                  <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
-                    <div className="h-64 w-full relative">
-                      <iframe
-                        src={`https://www.openstreetmap.org/export/embed.html?bbox=${report.coordinates.lng-0.01},${report.coordinates.lat-0.01},${report.coordinates.lng+0.01},${report.coordinates.lat+0.01}&layer=mapnik&marker=${report.coordinates.lat},${report.coordinates.lng}`}
-                        width="100%"
-                        height="100%"
-                        style={{ border: 0 }}
-                        allowFullScreen=""
-                        loading="lazy"
-                        referrerPolicy="no-referrer-when-downgrade"
-                        title="Incident Location Map"
-                      ></iframe>
-                    </div>
-                    
-                    {/* Coordinates Info */}
-                    <div className="p-4 border-t border-gray-200">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center space-x-4">
-                          <div className="flex items-center space-x-2">
-                            <div className="w-2 h-2 bg-emerald-500 rounded-full"></div>
-                            <span className="text-sm text-gray-500">Latitude</span>
-                          </div>
-                          <span className="text-sm font-semibold text-gray-800">
-                            {report.coordinates.lat}
-                          </span>
-                        </div>
-                        <div className="flex items-center space-x-4">
-                          <div className="flex items-center space-x-2">
-                            <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                            <span className="text-sm text-gray-500">Longitude</span>
-                          </div>
-                          <span className="text-sm font-semibold text-gray-800">
-                            {report.coordinates.lng}
-                          </span>
-                        </div>
-                      </div>
+              {coords && (
+                <Section title="Map">
+                  <div className="-m-4">
+                    <iframe
+                      src={`https://www.openstreetmap.org/export/embed.html?bbox=${coords.lng - 0.01},${coords.lat - 0.01},${coords.lng + 0.01},${coords.lat + 0.01}&layer=mapnik&marker=${coords.lat},${coords.lng}`}
+                      className="block h-56 w-full border-0"
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      title="Incident location map"
+                    />
+                    <div className="flex justify-between border-t border-gray-200 px-4 py-2 text-xs text-gray-500">
+                      <span>Lat <span className="font-medium tabular-nums text-gray-800">{coords.lat}</span></span>
+                      <span>Lng <span className="font-medium tabular-nums text-gray-800">{coords.lng}</span></span>
                     </div>
                   </div>
-                </div>
+                </Section>
               )}
 
-              {/* Timeline Section */}
-              {report.timeline && report.timeline.length > 0 && (
-                <div className="bg-gray-50 rounded-lg p-5 mb-6">
-                  <h4 className="text-2xl font-semibold text-gray-800 mb-4">Incident Timeline</h4>
-                  <div className="space-y-4">
-                    {report.timeline.map((event, index) => (
-                      <div key={index} className="flex items-start space-x-3">
-                        <div className="flex-shrink-0 w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center">
-                          <Icon name="clock" className="w-5 h-5 text-emerald-600" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center space-x-2">
-                            <p className="text-lg font-medium text-gray-900">
-                              {event.action ? event.action.split('_').map(word => 
-                                word.charAt(0).toUpperCase() + word.slice(1)
-                              ).join(' ') : 'Event'}
-                            </p>
-                            <span className="text-sm text-gray-500">
-                              {event.timestamp ? new Date(event.timestamp).toLocaleString('en-US', {
-                                year: 'numeric',
-                                month: 'short',
-                                day: 'numeric',
-                                hour: '2-digit',
-                                minute: '2-digit'
-                              }) : 'Unknown time'}
-                            </span>
+              {report.timeline?.length > 0 && (
+                <Section title="Timeline" count={report.timeline.length}>
+                  {/* Same flow as the CAA application history: check.png per step,
+                      joined by a dashed line, who did it, the action pill, note, time. */}
+                  <ol>
+                    {report.timeline.map((ev, i) => {
+                      const first = i === 0;
+                      const last = i === report.timeline.length - 1;
+                      return (
+                        <li key={ev.id || i} className="flex items-stretch gap-3.5">
+                          <div className="flex w-[18px] shrink-0 flex-col items-center">
+                            <div className={`h-[3px] w-0 ${first ? '' : 'border-l-2 border-dashed border-slate-300'}`} />
+                            <img src="/images/check.png" alt="Done" className="relative z-10 block h-[18px] w-[18px] shrink-0 object-contain" />
+                            {!last && <div className="w-0 flex-1 border-l-2 border-dashed border-slate-300" />}
                           </div>
-                          <p className="text-base text-gray-600 mt-1">
-                            {event.description || 'No description available'}
-                          </p>
-                          {event.user && (
-                            <p className="text-sm text-gray-500 mt-1">
-                              by {event.user.name} ({event.user.role})
-                            </p>
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Media Section */}
-              <div className="bg-gray-50 rounded-lg p-5 mb-6">
-                <h4 className="text-lg font-semibold text-gray-800 mb-4">Attached Media</h4>
-                {report.media && report.media.length > 0 ? (
-                  <div className="space-y-6">
-                    {/* Images */}
-                    {report.media.filter(media => media.type === 'image').length > 0 && (
-                      <div>
-                        <h5 className="text-md font-medium text-gray-700 mb-3 flex items-center">
-                          <Icon name="image" className="w-4 h-4 mr-2 text-blue-600" />
-                          Images ({report.media.filter(media => media.type === 'image').length})
-                        </h5>
-                        
-                        {/* Expanded Image */}
-                        {expandedImageIndex !== null && (
-                          <div className="mb-6 bg-black rounded-lg overflow-hidden">
-                            <div className="relative">
-                              <img
-                                src={report.media.filter(media => media.type === 'image')[expandedImageIndex]?.url ? 
-                                  (report.media.filter(media => media.type === 'image')[expandedImageIndex].url.startsWith('http') ? 
-                                    report.media.filter(media => media.type === 'image')[expandedImageIndex].url : 
-                                    `https://api.votecam.org${report.media.filter(media => media.type === 'image')[expandedImageIndex].url}`) : 
-                                  report.media.filter(media => media.type === 'image')[expandedImageIndex]?.src}
-                                alt={`Expanded incident image ${expandedImageIndex + 1}`}
-                                className="w-full h-96 object-contain"
-                                onError={(e) => {
-                                  e.target.src = '/placeholder-image.png';
-                                }}
-                              />
-                              <button
-                                onClick={() => setExpandedImageIndex(null)}
-                                className="absolute top-2 right-2 p-2 bg-black bg-opacity-50 rounded-full text-white hover:bg-opacity-70 transition-colors"
-                              >
-                                <Icon name="close" className="w-5 h-5" />
-                              </button>
-                            </div>
-                            <div className="p-3 bg-gray-800 text-white">
-                              <p className="text-sm">Image {expandedImageIndex + 1}</p>
-                              {report.media.filter(media => media.type === 'image')[expandedImageIndex]?.size && (
-                                <p className="text-xs text-gray-300">{(report.media.filter(media => media.type === 'image')[expandedImageIndex].size / 1024 / 1024).toFixed(1)} MB</p>
+                          <div className={`flex min-w-0 flex-1 flex-col gap-1.5 ${last ? '' : 'pb-6'}`}>
+                            <div className="flex min-h-[24px] flex-wrap items-center gap-2">
+                              {ev.user?.name && (
+                                <span className="text-[15px] font-semibold leading-5 text-[#1E8232]">{ev.user.name}</span>
                               )}
+                              <span className="inline-flex h-6 items-center rounded-full border border-gray-200 bg-white px-2.5 text-xs font-medium text-gray-700">
+                                {ev.action ? titleCase(ev.action) : 'Update'}
+                              </span>
+                              {ev.user?.role && <span className="text-[13px] text-gray-500">{titleCase(ev.user.role)}</span>}
                             </div>
+                            <p className="text-sm leading-5 text-gray-700">{ev.description || 'No comment provided'}</p>
+                            {ev.timestamp && <p className="text-[13px] leading-[18px] text-gray-500">{fmtDateTime(ev.timestamp)}</p>}
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </Section>
+              )}
+
+              <Section title="Attached media" count={media.length || null}>
+                {media.length === 0 ? (
+                  <p className="text-sm text-gray-500">No photos, videos or voice notes were attached.</p>
+                ) : (
+                  <div className="space-y-5">
+                    {images.length > 0 && (
+                      <div>
+                        <p className="mb-2 flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-gray-500">
+                          <Icon name="image" className="h-4 w-4" /> Photos ({images.length})
+                        </p>
+                        {openImage != null && images[openImage] && (
+                          <div className="relative mb-3 overflow-hidden rounded-sm border border-gray-200 bg-gray-900">
+                            <img src={mediaUrl(images[openImage])} alt={`Photo ${openImage + 1}`} className="max-h-96 w-full object-contain" />
+                            <button
+                              type="button"
+                              onClick={() => setOpenImage(null)}
+                              aria-label="Close photo"
+                              className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-sm border border-gray-200 bg-white text-gray-600 hover:bg-gray-50"
+                            >
+                              <Icon name="close" className="h-4 w-4" />
+                            </button>
                           </div>
                         )}
-                        
-                        {/* Thumbnail Grid */}
-                        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                          {report.media.filter(media => media.type === 'image').map((media, index) => (
-                            <div 
-                              key={index} 
-                              className={`bg-white rounded-lg border overflow-hidden transition-all duration-200 cursor-pointer ${
-                                expandedImageIndex === index ? 'ring-2 ring-blue-500 border-blue-500' : 'border-gray-200'
-                              }`}
+                        <div className="grid grid-cols-3 gap-2">
+                          {images.map((m, i) => (
+                            <button
+                              key={i}
+                              type="button"
+                              onClick={() => setOpenImage(openImage === i ? null : i)}
+                              className={`overflow-hidden rounded-sm border text-left ${openImage === i ? 'border-emerald-600' : 'border-gray-200'}`}
                             >
                               <img
-                                src={media.url ? (media.url.startsWith('http') ? media.url : `https://api.votecam.org${media.url}`) : media.src}
-                                alt={`Incident image ${index + 1}`}
-                                className="w-full h-32 object-cover hover:scale-105 transition-transform duration-200"
-                                onClick={() => handleImageClick(index)}
-                                onError={(e) => {
-                                  e.target.src = '/placeholder-image.png';
-                                }}
+                                src={mediaUrl(m)}
+                                alt={`Photo ${i + 1}`}
+                                className="h-24 w-full object-cover"
+                                onError={(e) => { e.target.style.visibility = 'hidden'; }}
                               />
-                              <div className="p-2">
-                                <p className="text-xs text-gray-600">Image {index + 1}</p>
-                                {media.size && (
-                                  <p className="text-xs text-gray-500">{(media.size / 1024 / 1024).toFixed(1)} MB</p>
-                                )}
-                              </div>
+                              <span className="block border-t border-gray-200 px-2 py-1 text-xs text-gray-500">
+                                Photo {i + 1}{fmtSize(m.size) ? ` · ${fmtSize(m.size)}` : ''}
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {videos.length > 0 && (
+                      <div>
+                        <p className="mb-2 flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-gray-500">
+                          <Icon name="video" className="h-4 w-4" /> Videos ({videos.length})
+                        </p>
+                        <div className="space-y-3">
+                          {videos.map((m, i) => (
+                            <div key={i} className="overflow-hidden rounded-sm border border-gray-200">
+                              <video src={mediaUrl(m)} controls preload="metadata" className="block max-h-72 w-full bg-gray-900" />
+                              <p className="border-t border-gray-200 px-3 py-1.5 text-xs text-gray-500">
+                                Video {i + 1}{fmtSize(m.size) ? ` · ${fmtSize(m.size)}` : ''}
+                              </p>
                             </div>
                           ))}
                         </div>
                       </div>
                     )}
 
-                    {/* Videos */}
-                    {report.media.filter(media => media.type === 'video').length > 0 && (
+                    {audio.length > 0 && (
                       <div>
-                        <h5 className="text-md font-medium text-gray-700 mb-3 flex items-center">
-                          <Icon name="video" className="w-4 h-4 mr-2 text-red-600" />
-                          Videos ({report.media.filter(media => media.type === 'video').length})
-                        </h5>
-                        <div className="space-y-4">
-                          {report.media.filter(media => media.type === 'video').map((media, index) => (
-                            <VideoPlayer key={index} media={media} index={index} />
-                          ))}
+                        <p className="mb-2 flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-gray-500">
+                          <Icon name="mic" className="h-4 w-4" /> Voice notes ({audio.length})
+                        </p>
+                        <div className="space-y-2">
+                          {audio.map((m, i) => <VoiceNote key={i} media={m} index={i} />)}
                         </div>
                       </div>
                     )}
-
-                    {/* Audio/Voice Notes */}
-                    {report.media.filter(media => media.type === 'audio').length > 0 && (
-                      <div>
-                        <h5 className="text-md font-medium text-gray-700 mb-3 flex items-center">
-                          <Icon name="mic" className="w-4 h-4 mr-2 text-emerald-600" />
-                          Voice Notes ({report.media.filter(media => media.type === 'audio').length})
-                        </h5>
-                        <div className="space-y-4">
-                          {report.media.filter(media => media.type === 'audio').map((media, index) => (
-                            <VoiceNotePlayer key={index} media={media} index={index} />
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <div className="text-center py-8">
-                    <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <Icon name="mic" className="w-8 h-8 text-gray-400" />
-                    </div>
-                    <h3 className="mt-2 text-sm font-medium text-gray-900">No media attached</h3>
-                    <p className="mt-1 text-sm text-gray-500">This incident report has no media files attached.</p>
                   </div>
                 )}
-              </div>
-
+              </Section>
             </>
-          ) : (
-            <div className="text-center py-8">
-              <Icon name="file-text" className="mx-auto h-12 w-12 text-gray-400" />
-              <h3 className="mt-2 text-sm font-medium text-gray-900">No report selected</h3>
-              <p className="mt-1 text-sm text-gray-500">Please select a report to view its details.</p>
-            </div>
           )}
         </div>
-      </div>
-
-
-
+      </aside>
     </div>
   );
 };
