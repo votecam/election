@@ -1,13 +1,11 @@
 import axios from 'axios';
 
 // Log the API URL for debugging
-console.log('API URL:', import.meta.env.VITE_API_URL);
 
 // Utility function to check token validity
 const checkTokenValidity = () => {
   const token = localStorage.getItem('token');
   if (!token) {
-    console.log('No token found in localStorage');
     return false;
   }
   
@@ -17,16 +15,13 @@ const checkTokenValidity = () => {
     const now = Math.floor(Date.now() / 1000);
     
     if (payload.exp && payload.exp < now) {
-      console.log('Token has expired');
       localStorage.removeItem('token');
       localStorage.removeItem('user');
       return false;
     }
     
-    console.log('Token is valid, expires at:', new Date(payload.exp * 1000));
     return true;
   } catch (error) {
-    console.log('Invalid token format:', error);
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     return false;
@@ -48,11 +43,8 @@ api.interceptors.request.use(
     if (checkTokenValidity()) {
       const token = localStorage.getItem('token');
       config.headers.Authorization = `Bearer ${token}`;
-      console.log('Token found and added to request:', token.substring(0, 20) + '...');
     } else {
-      console.log('No valid token found - request will be made without authentication');
     }
-    console.log('Making request to:', config.url);
     return config;
   },
   (error) => Promise.reject(error)
@@ -62,11 +54,9 @@ api.interceptors.request.use(
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    console.log('API Response Error:', error.response?.status, error.response?.data);
     
     // Handle common errors here (e.g., 401 unauthorized, etc.)
     if (error.response && error.response.status === 401) {
-      console.log('401 Unauthorized - clearing localStorage');
       // Clear localStorage on authentication failure
       localStorage.removeItem('token');
       localStorage.removeItem('user');
@@ -652,13 +642,6 @@ const apiService = {
         }
         
         // Debug: Log form data
-        console.log('Candidate form data being sent:');
-        console.log('- name:', formData.get('name'));
-        console.log('- party_id:', formData.get('party_id'));
-        console.log('- position:', formData.get('position'));
-        console.log('- region:', formData.get('region'));
-        console.log('- election_type:', formData.get('election_type'));
-        console.log('- candidate_image:', formData.get('candidate_image') ? 'File attached' : 'No file');
         
         const response = await api.post('/candidate/register-candidate', formData, {
           headers: {
@@ -818,17 +801,8 @@ const apiService = {
     uploadGuide: async (formData) => {
       try {
         // Log what we're sending
-        console.log('Calling guide/add-guide endpoint');
         
         // Log form data contents
-        console.log('FormData contents:');
-        for (let pair of formData.entries()) {
-          if (pair[0] === 'file') {
-            console.log(pair[0], 'File object:', pair[1].name, pair[1].type, pair[1].size);
-          } else {
-            console.log(pair[0], pair[1]);
-          }
-        }
         
         const response = await api.post('/guide/add-guide', formData, {
           headers: {
@@ -837,7 +811,6 @@ const apiService = {
         });
         
         // Log the response
-        console.log('API response:', response.data);
         
         // Check if response is successful
         if (response.data && response.data.status === 'success') {
@@ -972,14 +945,6 @@ const apiService = {
         formData.append('background_picture', settingData.background_picture);
 
         // Log the FormData contents for debugging
-        console.log('Settings form data being sent:');
-        for (let pair of formData.entries()) {
-          if (pair[0] === 'background_picture') {
-            console.log('background_picture:', pair[1].name, pair[1].type, pair[1].size);
-          } else {
-            console.log(pair[0], pair[1]);
-          }
-        }
 
         const response = await api.post('/setting/add-setting', formData, {
           headers: {
@@ -1074,7 +1039,6 @@ const apiService = {
     getAll: async () => {
       try {
         const response = await api.get('/activities');
-        console.log('Activities API Response:', response.data); // Add logging
         
         if (response.data && response.data.status === 'success') {
           return response.data;

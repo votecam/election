@@ -23,7 +23,6 @@ const RecentActivity = () => {
   const fetchActivities = async () => {
     try {
       const response = await apiService.activities.getAll();
-      console.log('Activities Response:', response); // Add logging
       
       if (response && response.data && Array.isArray(response.data)) {
         const activities = response.data.map(activity => ({
@@ -31,7 +30,6 @@ const RecentActivity = () => {
           timestamp: new Date()
         }));
 
-        console.log('Processed Activities:', activities);
         setActivities(activities);
       } else {
         console.error('Invalid response structure:', response);

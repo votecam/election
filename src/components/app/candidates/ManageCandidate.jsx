@@ -59,7 +59,6 @@ const ManageCandidate = () => {
         // Use apiService.parties.getAll() to fetch parties
         const response = await apiService.parties.getAll();
         
-        console.log('Parties response:', response);
         
         // Process party data into a map for easy lookup
         const partiesMap = {};
@@ -97,7 +96,6 @@ const ManageCandidate = () => {
         
         // Check if response has the expected structure
         if (response && response.candidates) {
-          console.log("Candidates data:", response.candidates);
           setCandidates(response.candidates);
           setPagination(response.pagination || pagination);
         }
@@ -384,7 +382,7 @@ const ManageCandidate = () => {
           <div className="h-5 w-64 bg-gray-200 rounded"></div>
         </div>
         <div>
-          <nav className="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
+          <nav className="relative z-0 inline-flex rounded-md -space-x-px" aria-label="Pagination">
             <div className="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-gray-200 h-10 w-10"></div>
             {[...Array(5)].map((_, i) => (
               <div key={i} className="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-gray-200 h-10 w-10 mx-1"></div>
@@ -426,7 +424,7 @@ const ManageCandidate = () => {
         <div className="w-full md:w-auto flex">
           <a 
             href="/app/candidates/register" 
-            className="w-full md:inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500"
+            className="w-full md:inline-flex items-center px-4 py-2 border border-transparent rounded-md text-base font-medium text-white bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500"
           >
             <svg className="-ml-1 mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
               <path fillRule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clipRule="evenodd" />
@@ -605,12 +603,11 @@ const ManageCandidate = () => {
                           {activeMenu === candidate.id && (
                             <div 
                               ref={menuRef} 
-                              className="origin-top-right absolute w-48 rounded-md shadow-lg bg-white focus:outline-none z-50"
+                              className="origin-top-right absolute w-48 rounded-md bg-white focus:outline-none z-50"
                               style={{
                                 position: 'fixed',
                                 top: menuButtonRefs.current[candidate.id]?.getBoundingClientRect().top - 120,
-                                right: window.innerWidth - menuButtonRefs.current[candidate.id]?.getBoundingClientRect().right,
-                                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)'
+                                right: window.innerWidth - menuButtonRefs.current[candidate.id]?.getBoundingClientRect().right
                               }}
                             >
                               <div className="py-1 border border-gray-200 rounded-md" role="menu" aria-orientation="vertical">
@@ -697,7 +694,7 @@ const ManageCandidate = () => {
               </p>
             </div>
             <div>
-              <nav className="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
+              <nav className="relative z-0 inline-flex rounded-md -space-x-px" aria-label="Pagination">
                 <button
                   onClick={() => handlePageChange(pagination.page - 1)}
                   disabled={pagination.page === 1}
@@ -824,7 +821,7 @@ const ManageCandidate = () => {
       {/* Delete Confirmation Modal */}
       {showDeleteConfirmation && (
         <div className="fixed inset-0 z-[1000] flex items-center justify-center" style={{ backgroundColor: 'rgba(0, 0, 0, 0.5)' }}>
-          <div className="bg-white rounded-lg shadow-xl w-full max-w-md mx-4 overflow-hidden" style={{ pointerEvents: 'auto' }}>
+          <div className="bg-white rounded-lg w-full max-w-md mx-4 overflow-hidden" style={{ pointerEvents: 'auto' }}>
             {/* Header */}
             <div className="bg-white px-4 pt-5 pb-4 sm:p-6">
               <div className="sm:flex sm:items-start">
@@ -853,14 +850,14 @@ const ManageCandidate = () => {
             <div className="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
               <button 
                 type="button" 
-                className="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm"
+                className="w-full inline-flex justify-center rounded-md border border-transparent px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm"
                 onClick={confirmDeleteCandidate}
               >
                 Delete
               </button>
               <button 
                 type="button" 
-                className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
+                className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
                 onClick={cancelDeleteCandidate}
               >
                 Cancel

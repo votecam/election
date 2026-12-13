@@ -354,7 +354,7 @@ const RegisterCentre = () => {
                 </div>
                 
                 {regionOpen && (
-                  <div className="absolute z-50 mt-1 w-full bg-white shadow-xl border border-gray-200 rounded-md overflow-hidden transform origin-top transition-all duration-200 ease-in-out">
+                  <div className="absolute z-50 mt-1 w-full bg-white border border-gray-200 rounded-md overflow-hidden transform origin-top transition-all duration-200 ease-in-out">
                     <div className="py-1 max-h-60 overflow-y-auto">
                       <div 
                         className="px-4 py-2.5 hover:bg-gray-50 cursor-pointer text-gray-500 border-b border-gray-100 flex items-center"
@@ -438,7 +438,7 @@ const RegisterCentre = () => {
                 </div>
                 
                 {municipalitiesOpen && (
-                  <div className="absolute z-50 mt-1 w-full bg-white shadow-xl border border-gray-200 rounded-md overflow-hidden transform origin-top transition-all duration-200 ease-in-out">
+                  <div className="absolute z-50 mt-1 w-full bg-white border border-gray-200 rounded-md overflow-hidden transform origin-top transition-all duration-200 ease-in-out">
                     <div className="py-1 max-h-60 overflow-y-auto">
                       <div 
                         className="px-4 py-2.5 hover:bg-gray-50 cursor-pointer text-gray-500 border-b border-gray-100 flex items-center"
@@ -753,7 +753,7 @@ const RegisterCentre = () => {
               name="description_details"
               rows={4}
               ref={descriptionRef}
-              className={`block w-full px-4 py-3 border ${errors.description_details ? 'border-red-500 focus:ring-red-500 focus:border-red-500' : 'border-gray-300 focus:border-emerald-600'} rounded-none focus:outline-none focus:ring-1 transition-shadow duration-300 text-base font-medium bg-white`}
+              className={`block w-full px-4 py-3 border ${errors.description_details ? 'border-red-500 focus:ring-red-500 focus:border-red-500' : 'border-gray-300 focus:border-emerald-600'} rounded-none focus:outline-none focus:ring-1 duration-300 text-base font-medium bg-white`}
               style={{ 
                 "--tw-ring-color": "#00694B",
                 "--tw-border-opacity": 1,

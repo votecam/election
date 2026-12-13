@@ -83,7 +83,6 @@ const ChangePasswordModal = ({ isOpen, onClose }) => {
         throw new Error('User email not found. Please log in again.');
       }
 
-      console.log('Attempting to update password for email:', userEmail);
 
       // Call the update password endpoint
       const response = await apiService.auth.updatePassword(
@@ -92,7 +91,6 @@ const ChangePasswordModal = ({ isOpen, onClose }) => {
         formData.newPassword
       );
 
-      console.log('Password update response:', response);
 
       if (response && response.status === 'success') {
         // Show success message
@@ -144,7 +142,7 @@ const ChangePasswordModal = ({ isOpen, onClose }) => {
     <div className="fixed inset-0 z-50 overflow-y-auto backdrop-blur-[3px]">
       <div className="flex items-center justify-center min-h-screen p-4">
         <div 
-          className="relative bg-white w-full max-w-md rounded-none shadow-xl transform transition-all"
+          className="relative bg-white w-full max-w-md rounded-none transform transition-all"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="px-6 py-4 bg-gray-50 border-b border-gray-200 flex justify-between items-center">
@@ -206,7 +204,7 @@ const ChangePasswordModal = ({ isOpen, onClose }) => {
                       name="currentPassword"
                       value={formData.currentPassword}
                       onChange={handleChange}
-                        className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 transition-shadow duration-300 text-base font-medium bg-white"
+                        className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 duration-300 text-base font-medium bg-white"
                         style={{ 
                           "--tw-ring-color": "#00694B",
                           "--tw-border-opacity": 1,
@@ -250,7 +248,7 @@ const ChangePasswordModal = ({ isOpen, onClose }) => {
                       name="newPassword"
                       value={formData.newPassword}
                       onChange={handleChange}
-                        className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 transition-shadow duration-300 text-base font-medium bg-white"
+                        className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 duration-300 text-base font-medium bg-white"
                         style={{ 
                           "--tw-ring-color": "#00694B",
                           "--tw-border-opacity": 1,
@@ -296,7 +294,7 @@ const ChangePasswordModal = ({ isOpen, onClose }) => {
                       name="confirmPassword"
                       value={formData.confirmPassword}
                       onChange={handleChange}
-                        className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 transition-shadow duration-300 text-base font-medium bg-white"
+                        className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 duration-300 text-base font-medium bg-white"
                         style={{ 
                           "--tw-ring-color": "#00694B",
                           "--tw-border-opacity": 1,
@@ -334,7 +332,7 @@ const ChangePasswordModal = ({ isOpen, onClose }) => {
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2 border border-transparent text-sm font-medium rounded-none shadow-sm text-white focus:outline-none focus:ring-1 focus:ring-offset-1 transition-all duration-300 disabled:opacity-50"
+                    className="px-5 py-2 border border-transparent text-sm font-medium rounded-none text-white focus:outline-none focus:ring-1 focus:ring-offset-1 transition-all duration-300 disabled:opacity-50"
                     style={{ 
                       background: "linear-gradient(to right, #00694B, #005941)",
                       "--tw-ring-color": "#00694B" 

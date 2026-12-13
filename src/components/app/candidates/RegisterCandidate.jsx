@@ -86,12 +86,10 @@ const RegisterCandidate = () => {
         setLoadingParties(true);
         // Use apiService.parties.getAll() to fetch parties
         const response = await apiService.parties.getAll();
-        console.log('Parties response:', response);
         
         // Check if the response has the expected data structure
         if (response && response.status === 'success' && Array.isArray(response.data)) {
           // Debug log for party data including logos
-          console.log('Party data with logos:', response.data);
           
           setParties(response.data);
         } else {
@@ -232,7 +230,6 @@ const RegisterCandidate = () => {
       const registeredCandidate = await apiService.candidates.register(candidateData);
       
       // Log the response
-      console.log('Registered candidate:', registeredCandidate);
       
       // Handle success
       setSubmitSuccess(true);
@@ -419,7 +416,7 @@ const RegisterCandidate = () => {
             name="fullName"
             id="fullName"
             required
-            className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 transition-shadow duration-300 text-base font-medium bg-white"
+            className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 duration-300 text-base font-medium bg-white"
             style={{ 
               "--tw-ring-color": "#00694B",
               "--tw-border-opacity": 1,
@@ -451,7 +448,7 @@ const RegisterCandidate = () => {
             name="region"
             id="region"
             required
-            className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 transition-shadow duration-300 text-base font-medium bg-white"
+            className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 duration-300 text-base font-medium bg-white"
             style={{ 
               "--tw-ring-color": "#00694B",
               "--tw-border-opacity": 1,
@@ -481,7 +478,7 @@ const RegisterCandidate = () => {
 {/*      */}
           <button
             type="button"
-            className={`pl-16 w-full px-4 py-3 border border-gray-300 rounded-none text-left focus:outline-none focus:ring-1 focus:border-emerald-600 transition-shadow duration-300 text-base font-medium bg-white ${!formData.partyName && 'text-gray-500'}`}
+            className={`pl-16 w-full px-4 py-3 border border-gray-300 rounded-none text-left focus:outline-none focus:ring-1 focus:border-emerald-600 duration-300 text-base font-medium bg-white ${!formData.partyName && 'text-gray-500'}`}
             style={{ 
               "--tw-ring-color": "#00694B",
               "--tw-border-opacity": 1,
@@ -537,7 +534,7 @@ const RegisterCandidate = () => {
           <p className="mt-1 text-xs text-gray-500">Select the political affiliation of the candidate</p>
           
           {partyOpen && (
-            <div className="absolute z-10 mt-0 w-full bg-white shadow-lg max-h-60 py-1 text-base overflow-auto focus:outline-none sm:text-sm border border-gray-300"
+            <div className="absolute z-10 mt-0 w-full bg-white max-h-60 py-1 text-base overflow-auto focus:outline-none sm:text-sm border border-gray-300"
               style={{ maxHeight: '250px', overflowY: 'auto', bottom: 'auto', top: '100%' }}>
               {loadingParties ? (
                 <div className="p-2 text-center text-gray-500">Loading parties...</div>
@@ -638,7 +635,7 @@ const RegisterCandidate = () => {
     
           <button
             type="button"
-            className={`pl-16 w-full px-4 py-3 border border-gray-300 rounded-none text-left focus:outline-none focus:ring-1 focus:border-emerald-600 transition-shadow duration-300 text-base font-medium bg-white ${!formData.position && 'text-gray-500'}`}
+            className={`pl-16 w-full px-4 py-3 border border-gray-300 rounded-none text-left focus:outline-none focus:ring-1 focus:border-emerald-600 duration-300 text-base font-medium bg-white ${!formData.position && 'text-gray-500'}`}
             style={{ 
               "--tw-ring-color": "#00694B",
               "--tw-border-opacity": 1,
@@ -658,7 +655,7 @@ const RegisterCandidate = () => {
           <p className="mt-1 text-xs text-gray-500">Select the electoral position the candidate is contesting</p>
           
           {positionOpen && (
-            <div className="absolute z-10 mt-0 w-full bg-white shadow-lg max-h-60 py-1 text-base overflow-auto focus:outline-none sm:text-sm border border-gray-300"
+            <div className="absolute z-10 mt-0 w-full bg-white max-h-60 py-1 text-base overflow-auto focus:outline-none sm:text-sm border border-gray-300"
               style={{ maxHeight: '250px', overflowY: 'auto', bottom: 'auto', top: '100%' }}>
               <ul>
                 {positions.map((position, index) => (
@@ -701,7 +698,7 @@ const RegisterCandidate = () => {
           {/* Vertical separator line */}
              <button
             type="button"
-            className={`pl-16 w-full px-4 py-3 border border-gray-300 rounded-none text-left focus:outline-none focus:ring-1 focus:border-emerald-600 transition-shadow duration-300 text-base font-medium bg-white ${!formData.election_type && 'text-gray-500'}`}
+            className={`pl-16 w-full px-4 py-3 border border-gray-300 rounded-none text-left focus:outline-none focus:ring-1 focus:border-emerald-600 duration-300 text-base font-medium bg-white ${!formData.election_type && 'text-gray-500'}`}
             style={{ 
               "--tw-ring-color": "#00694B",
               "--tw-border-opacity": 1,
@@ -723,7 +720,7 @@ const RegisterCandidate = () => {
           <p className="mt-1 text-xs text-gray-500">Select the type of election this candidate is participating in</p>
           
           {electionTypeOpen && (
-            <div className="absolute z-10 mt-0 w-full bg-white shadow-lg max-h-60 py-1 text-base overflow-auto focus:outline-none sm:text-sm border border-gray-300"
+            <div className="absolute z-10 mt-0 w-full bg-white max-h-60 py-1 text-base overflow-auto focus:outline-none sm:text-sm border border-gray-300"
               style={{ maxHeight: '250px', overflowY: 'auto', bottom: 'auto', top: '100%' }}>
               <ul>
                 {electionTypes.map((type, index) => (
@@ -804,14 +801,14 @@ const RegisterCandidate = () => {
     <div className="mt-10 flex justify-end space-x-4">
       <button
         type="button"
-        className="px-6 py-3 border border-gray-300 rounded-none shadow-sm text-base font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500"
+        className="px-6 py-3 border border-gray-300 rounded-none text-base font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500"
       >
         Cancel Registration
       </button>
       <button
         type="submit"
         onClick={scrollToTop}
-        className={`inline-flex justify-center py-3 px-8 border border-transparent shadow-sm text-base font-medium rounded-none text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 ${
+        className={`inline-flex justify-center py-3 px-8 border border-transparent text-base font-medium rounded-none text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 ${
           submitting 
           ? 'bg-emerald-400 cursor-not-allowed' 
           : 'bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700'

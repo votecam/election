@@ -342,7 +342,7 @@ const CandidatesList = () => {
                     
                     {/* Party Badge positioned at bottom right of the profile image */}
                     <div className="absolute bottom-0 right-0 z-20">
-                      <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center border-2 border-white overflow-hidden bg-white shadow-sm">
+                      <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center border-2 border-white overflow-hidden bg-white">
                           {candidate.party_id && parties[candidate.party_id]?.logo ? (
                             // Use actual party logo if available
                             <img 

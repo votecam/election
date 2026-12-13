@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import apiService from '../../../services/apiService';
 
@@ -241,7 +241,7 @@ const CreateNotification = () => {
               onChange={handleChange}
               rows={5}
               placeholder="Enter the notification message..."
-              className={`block w-full px-4 py-3 border ${errors.message ? 'border-red-500 focus:ring-red-500 focus:border-red-500' : 'border-gray-300 focus:border-emerald-600'} rounded-none focus:outline-none focus:ring-1 transition-shadow duration-300 text-base font-medium bg-white`}
+              className={`block w-full px-4 py-3 border ${errors.message ? 'border-red-500 focus:ring-red-500 focus:border-red-500' : 'border-gray-300 focus:border-emerald-600'} rounded-none focus:outline-none focus:ring-1 duration-300 text-base font-medium bg-white`}
               style={{ 
                 "--tw-ring-color": "#00694B",
                 "--tw-border-opacity": 1,

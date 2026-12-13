@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { XMarkIcon, PlusIcon, MinusIcon } from '@heroicons/react/24/outline';
+import { XMarkIcon } from '@heroicons/react/24/outline';
 
 const EditCentreModal = ({ isOpen, onClose, centre, onSave }) => {
   const [isVisible, setIsVisible] = useState(false);
@@ -135,7 +135,7 @@ const EditCentreModal = ({ isOpen, onClose, centre, onSave }) => {
 
       {/* Modal container - slide from right with more width */}
       <div 
-        className={`fixed top-0 right-0 h-full w-full max-w-3xl bg-white shadow-xl transform transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 right-0 h-full w-full max-w-3xl bg-white transform transition-transform duration-300 ease-in-out ${
           isVisible ? 'translate-x-0' : 'translate-x-full'
         }`}
         style={{ zIndex: 201 }}

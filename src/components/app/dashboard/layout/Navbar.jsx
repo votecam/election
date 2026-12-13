@@ -285,7 +285,6 @@ const Navbar = ({ toggleSidebar, sidebarOpen }) => {
     const fetchFeedbacks = async () => {
       try {
         const response = await apiService.feedback.getAllFeedback(1, 10);
-        console.log('Feedback API Response:', response);
         
         if (response?.status === 'success' && response.data) {
           const feedbacksArray = response.data.feedbacks || [];
@@ -299,10 +298,7 @@ const Navbar = ({ toggleSidebar, sidebarOpen }) => {
           setFeedbacks(feedbacksArray);
           setUnreadFeedbackCount(newFeedbacks.length);
           
-          console.log('New feedbacks since last view:', newFeedbacks.length);
-          console.log('Recent feedbacks:', feedbacksArray.slice(0, 2));
         } else {
-          console.log('No feedback data in response');
           setFeedbacks([]);
           setUnreadFeedbackCount(0);
         }
@@ -503,7 +499,7 @@ const Navbar = ({ toggleSidebar, sidebarOpen }) => {
               {/* Language Dropdown - Simple & Professional */}
               {languageOpen && (
                 <div 
-                  className="dropdown-content absolute right-0 mt-1 w-40 rounded-md shadow-md bg-white ring-1 ring-gray-200 z-50"
+                  className="dropdown-content absolute right-0 mt-1 w-40 rounded-md bg-white ring-1 ring-gray-200 z-50"
                   role="menu"
                   aria-orientation="vertical"
                 >
@@ -556,7 +552,7 @@ const Navbar = ({ toggleSidebar, sidebarOpen }) => {
 
               {/* Feedback Dropdown */}
               {notificationsOpen && (
-                <div className="dropdown-content absolute right-0 mt-1 w-72 rounded-md shadow-md bg-white z-50 border border-gray-200">
+                <div className="dropdown-content absolute right-0 mt-1 w-72 rounded-md bg-white z-50 border border-gray-200">
                   <div className="bg-white rounded-md">
                     <div className="flex items-center justify-between px-3 py-2 border-b border-gray-200">
                       <h3 className="text-sm font-medium text-gray-900">Recent Feedback</h3>
@@ -647,7 +643,7 @@ const Navbar = ({ toggleSidebar, sidebarOpen }) => {
               {/* Profile Dropdown Menu - Simple and clean */}
               {dropdownOpen && (
                 <div 
-                  className="dropdown-content absolute right-0 mt-1 w-48 rounded-md shadow-md bg-white z-50 border border-gray-200"
+                  className="dropdown-content absolute right-0 mt-1 w-48 rounded-md bg-white z-50 border border-gray-200"
                   role="menu"
                   aria-orientation="vertical"
                 >

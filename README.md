@@ -86,11 +86,9 @@ src/
 ├── main.jsx, App.jsx              # Router + providers
 ├── index.css                      # Tailwind entry + global styles
 ├── context/
-│   ├── AuthContext.jsx            # login / logout, user + token in localStorage, role helpers
-│   └── LanguageContext.jsx
+│   └── AuthContext.jsx            # login / logout, user + token in localStorage, role helpers
 ├── services/
-│   ├── apiService.js              # Axios instance (base URL, Bearer token, 401 handling) + grouped API calls
-│   └── mockUserService.js         # Old mock, unused
+│   └── apiService.js              # Axios instance (base URL, Bearer token, 401 handling) + grouped API calls
 ├── components/
 │   ├── common/                    # Alert, HomeRedirect (role-based landing page)
 │   └── app/
@@ -155,7 +153,7 @@ Full request/response shapes are in the backend README.
 
 ## Translation
 
-The dashboard does not use translation files. `components/app/translator.js` translates the rendered page text at runtime between English and French through the public Google Translate endpoint, triggered from the language selector in the navbar. `i18next` and `react-i18next` are installed but not wired up (`src/i18n.js` is empty).
+The dashboard does not use translation files. `components/app/translator.js` translates the rendered page text at runtime between English and French through the public Google Translate endpoint, triggered from the language selector in the navbar.
 
 Because translation is machine-generated at runtime, check French wording for official terms (election categories, incident types) and exclude them from translation if needed.
 

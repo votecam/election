@@ -7,12 +7,6 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
   const { user, hasPermission, isAdmin, isSuperAdmin } = useAuth();
   
   // Debug: Let's see what roles we're actually getting
-  console.log('=== SIDEBAR DEBUG ===');
-  console.log('User object:', user);
-  console.log('User role:', user?.role);
-  console.log('isAdmin():', isAdmin());
-  console.log('isSuperAdmin():', isSuperAdmin());
-  console.log('====================');
   
   const [expandedMenus, setExpandedMenus] = useState({
     dashboard: true,
@@ -220,7 +214,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
 
       {/* Sidebar */}
       <div 
-        className={`fixed inset-0 left-0 z-40 w-80 shadow-lg ${
+        className={`fixed inset-0 left-0 z-40 w-80 ${
           // On mobile, translate based on isOpen state
           isMobile ? (isOpen ? 'translate-x-0' : '-translate-x-full') : 'translate-x-0'
         } transition-transform duration-300 ease-in-out overflow-hidden`}
@@ -286,12 +280,11 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
             /* Only show focus styles for keyboard navigation, not for mouse clicks */
             .focus-visible-only:focus:not(:focus-visible) {
               outline: none;
-              box-shadow: none;
             }
-            
+
             .focus-visible-only:focus-visible {
-              outline: none;
-              box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3), 0 0 0 4px rgba(0, 74, 54, 0.8);
+              outline: 2px solid rgba(0, 74, 54, 0.8);
+              outline-offset: 2px;
             }
 
             /* Custom elegant scrollbar for sidebar */
@@ -331,7 +324,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                     onClick={handleMenuItemClick}
                     className={`flex items-center px-3 py-3 transition-all duration-200 group focus-visible-only ${
                       isActive('/dashboard') 
-                        ? 'bg-white/80 text-gray-800 font-medium shadow-sm' 
+                        ? 'bg-white/80 text-gray-800 font-medium' 
                         : 'text-white hover:bg-white/10'
                     } rounded-lg focus:outline-none`}
                     aria-current={isActive('/dashboard') ? 'page' : undefined}
@@ -362,7 +355,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                       onClick={() => toggleMenu('centres')}
                       className={`w-full flex items-center justify-between px-3 py-3 transition-all duration-200 group focus-visible-only ${
                         isMenuActive('/app/centres') 
-                          ? 'bg-white text-gray-800 font-medium shadow-sm' 
+                          ? 'bg-white text-gray-800 font-medium' 
                           : 'text-white hover:bg-white/10'
                       } rounded-lg focus:outline-none`}
                       aria-expanded={expandedMenus.centres}
@@ -503,7 +496,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                     onClick={() => toggleMenu('candidates')}
                     className={`w-full flex items-center justify-between px-3 py-3 transition-all duration-200 group focus-visible-only ${
                       isMenuActive('/app/candidates') 
-                        ? 'bg-white text-gray-800 font-medium shadow-sm' 
+                        ? 'bg-white text-gray-800 font-medium' 
                         : 'text-white hover:bg-white/10'
                     } rounded-lg focus:outline-none`}
                     aria-expanded={expandedMenus.candidates}
@@ -621,7 +614,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                   onClick={handleMenuItemClick}
                   className={`flex items-center px-3 py-3 transition-all duration-200 group focus-visible-only ${
                     isActive('/users') 
-                      ? 'bg-white/80 text-gray-800 font-medium shadow-sm' 
+                      ? 'bg-white/80 text-gray-800 font-medium' 
                       : 'text-white hover:bg-white/10'
                   } rounded-lg focus:outline-none`}
                   aria-current={isActive('/users') ? 'page' : undefined}
@@ -651,7 +644,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                     onClick={() => toggleMenu('guides')}
                     className={`w-full flex items-center justify-between px-3 py-3 transition-all duration-200 group focus-visible-only ${
                       isMenuActive('/app/guides') 
-                        ? 'bg-white text-gray-800 font-medium shadow-sm' 
+                        ? 'bg-white text-gray-800 font-medium' 
                         : 'text-white hover:bg-white/10'
                     } rounded-lg focus:outline-none`}
                     aria-expanded={expandedMenus.guides}
@@ -765,7 +758,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                   onClick={handleMenuItemClick}
                   className={`flex items-center px-3 py-3 transition-all duration-200 group focus-visible-only ${
                     isActive('/analytics') 
-                      ? 'bg-white/80 text-gray-800 font-medium shadow-sm' 
+                      ? 'bg-white/80 text-gray-800 font-medium' 
                       : 'text-white hover:bg-white/10'
                   } rounded-lg focus:outline-none`}
                   aria-current={isActive('/analytics') ? 'page' : undefined}
@@ -793,7 +786,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                     onClick={() => toggleMenu('administrators')}
                     className={`w-full flex items-center justify-between px-3 py-3 transition-all duration-200 group focus-visible-only ${
                       isMenuActive('/app/administrators') 
-                        ? 'bg-white text-gray-800 font-medium shadow-sm' 
+                        ? 'bg-white text-gray-800 font-medium' 
                         : 'text-white hover:bg-white/10'
                     } rounded-lg focus:outline-none`}
                     aria-expanded={expandedMenus.administrators}
@@ -907,7 +900,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                   onClick={handleMenuItemClick}
                   className={`flex items-center px-3 py-3 transition-all duration-200 group focus-visible-only ${
                     isActive('/feedback') 
-                      ? 'bg-white/80 text-gray-800 font-medium shadow-sm' 
+                      ? 'bg-white/80 text-gray-800 font-medium' 
                       : 'text-white hover:bg-white/10'
                   } rounded-lg focus:outline-none`}
                   aria-current={isActive('/feedback') ? 'page' : undefined}
@@ -936,7 +929,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                     onClick={() => toggleMenu('reports')}
                     className={`w-full flex items-center justify-between px-3 py-3 transition-all duration-200 group focus-visible-only ${
                       isMenuActive('/app/reports') 
-                        ? 'bg-white text-gray-800 font-medium shadow-sm' 
+                        ? 'bg-white text-gray-800 font-medium' 
                         : 'text-white hover:bg-white/10'
                     } rounded-lg focus:outline-none`}
                     aria-expanded={expandedMenus.reports}
@@ -1046,7 +1039,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                     onClick={() => toggleMenu('notifications')}
                     className={`w-full flex items-center justify-between px-3 py-3 transition-all duration-200 group focus-visible-only ${
                       isMenuActive('/app/notifications') 
-                        ? 'bg-white text-gray-800 font-medium shadow-sm' 
+                        ? 'bg-white text-gray-800 font-medium' 
                         : 'text-white hover:bg-white/10'
                     } rounded-lg focus:outline-none`}
                     aria-expanded={expandedMenus.notifications}

@@ -311,7 +311,7 @@ const Analytics = () => {
       
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
         {/* Candidates by Party - Pie Chart */}
-        <div className="bg-white rounded-lg border border-gray-100 p-6 shadow-sm hover:shadow-md transition-shadow duration-300">
+        <div className="bg-white rounded-lg border border-gray-100 p-6 duration-300">
           <h2 className="text-xl font-semibold text-gray-900 mb-4">Candidates by Party</h2>
           
           {partyDataLoading ? (
@@ -345,7 +345,7 @@ const Analytics = () => {
         </div>
         
         {/* Candidates by Position - Pie Chart */}
-        <div className="bg-white rounded-lg border border-gray-100 p-6 shadow-sm hover:shadow-md transition-shadow duration-300">
+        <div className="bg-white rounded-lg border border-gray-100 p-6 duration-300">
           <h2 className="text-xl font-semibold text-gray-900 mb-4">Candidates by Position</h2>
           
           {positionDataLoading ? (
@@ -380,7 +380,7 @@ const Analytics = () => {
       </div>
       
       {/* Regions Bar Chart */}
-      <div className="bg-white rounded-lg border border-gray-100 p-6 mb-6 shadow-sm hover:shadow-md transition-shadow duration-300">
+      <div className="bg-white rounded-lg border border-gray-100 p-6 mb-6 duration-300">
         <h2 className="text-xl font-semibold text-gray-900 mb-4 animate-fade-in" style={{ animationDelay: '300ms' }}>Electoral Centres by Region</h2>
         
         {regionDataLoading ? (

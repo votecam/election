@@ -70,19 +70,12 @@ const UploadGuide = () => {
     formData.append('file', selectedFile);
     
     // Log for debugging
-    console.log('Submitting form with:', {
-      title,
-      fileName: selectedFile.name,
-      fileSize: selectedFile.size,
-      fileType: selectedFile.type
-    });
     
     try {
       // Call API to upload guide
       const response = await apiService.guides.uploadGuide(formData);
       
       // Log success response
-      console.log('Upload success:', response);
       
       setSubmitting(false);
       setSubmitSuccess(true);
@@ -174,7 +167,7 @@ const UploadGuide = () => {
                 type="text"
                 id="title"
                 name="title"
-                className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 transition-shadow duration-300 text-base font-medium bg-white"
+                className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 duration-300 text-base font-medium bg-white"
                 style={{ 
                   "--tw-ring-color": "#00694B",
                   "--tw-border-opacity": 1,

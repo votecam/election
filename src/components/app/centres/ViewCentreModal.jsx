@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { XMarkIcon, MapPinIcon, PhoneIcon, EnvelopeIcon, GlobeAltIcon, UserGroupIcon, CalendarIcon, ClockIcon, BuildingLibraryIcon, HomeModernIcon, TableCellsIcon } from '@heroicons/react/24/outline';
+import { XMarkIcon, MapPinIcon, PhoneIcon, CalendarIcon, ClockIcon, BuildingLibraryIcon, HomeModernIcon } from '@heroicons/react/24/outline';
 import axios from 'axios';
 
 // Create an axios instance with the correct base URL
@@ -169,7 +169,7 @@ const ViewCentreModal = ({ isOpen, onClose, centre, onCentreDeleted }) => {
 
       {/* Modal container */}
       <div 
-        className={`fixed top-0 right-0 h-full w-full max-w-2xl bg-white shadow-xl transform transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 right-0 h-full w-full max-w-2xl bg-white transform transition-transform duration-300 ease-in-out ${
           isVisible ? 'translate-x-0' : 'translate-x-full'
         }`}
         style={{ zIndex: 101 }}
@@ -370,7 +370,7 @@ const ViewCentreModal = ({ isOpen, onClose, centre, onCentreDeleted }) => {
       {/* Delete Confirmation Modal */}
       {showDeleteConfirmation && (
         <div className="fixed inset-0 z-[1000] flex items-center justify-center" style={{ backgroundColor: 'rgba(0, 0, 0, 0.5)' }}>
-          <div className="bg-white rounded-lg shadow-xl w-full max-w-md mx-4 overflow-hidden" style={{ pointerEvents: 'auto' }}>
+          <div className="bg-white rounded-lg w-full max-w-md mx-4 overflow-hidden" style={{ pointerEvents: 'auto' }}>
             {/* Header */}
             <div className="bg-white px-4 pt-5 pb-4 sm:p-6">
               <div className="sm:flex sm:items-start">
@@ -399,7 +399,7 @@ const ViewCentreModal = ({ isOpen, onClose, centre, onCentreDeleted }) => {
             <div className="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
               <button 
                 type="button" 
-                className="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full inline-flex justify-center rounded-md border border-transparent px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed"
                 onClick={confirmDelete}
                 disabled={isDeleting}
               >
@@ -415,7 +415,7 @@ const ViewCentreModal = ({ isOpen, onClose, centre, onCentreDeleted }) => {
               </button>
               <button 
                 type="button" 
-                className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed"
                 onClick={cancelDelete}
                 disabled={isDeleting}
               >

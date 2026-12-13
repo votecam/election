@@ -161,7 +161,7 @@ const ViewCandidateModal = ({ isOpen, onClose, candidate, onCandidateDeleted }) 
 
       {/* Modal container */}
       <div 
-        className={`fixed top-0 right-0 h-full w-full max-w-2xl bg-white shadow-xl transform transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 right-0 h-full w-full max-w-2xl bg-white transform transition-transform duration-300 ease-in-out ${
           isVisible ? 'translate-x-0' : 'translate-x-full'
         }`}
         style={{ zIndex: 101 }}
@@ -287,7 +287,7 @@ const ViewCandidateModal = ({ isOpen, onClose, candidate, onCandidateDeleted }) 
                   <img
                     src={getImageUrl(partyDetails.logo)}
                     alt={partyDetails.name}
-                    className="w-12 h-12 mr-4 object-contain bg-white p-1 rounded shadow-sm"
+                    className="w-12 h-12 mr-4 object-contain bg-white p-1 rounded"
                     onError={(e) => {
                       e.target.onerror = null;
                       e.target.src = "https://via.placeholder.com/48?text=Logo";
@@ -352,7 +352,7 @@ const ViewCandidateModal = ({ isOpen, onClose, candidate, onCandidateDeleted }) 
       {/* Delete Confirmation Modal */}
       {showDeleteConfirmation && (
         <div className="fixed inset-0 z-[1000] flex items-center justify-center" style={{ backgroundColor: 'rgba(0, 0, 0, 0.5)' }}>
-          <div className="bg-white rounded-lg shadow-xl w-full max-w-md mx-4 overflow-hidden" style={{ pointerEvents: 'auto' }}>
+          <div className="bg-white rounded-lg w-full max-w-md mx-4 overflow-hidden" style={{ pointerEvents: 'auto' }}>
             {/* Header */}
             <div className="bg-white px-4 pt-5 pb-4 sm:p-6">
               <div className="sm:flex sm:items-start">
@@ -381,7 +381,7 @@ const ViewCandidateModal = ({ isOpen, onClose, candidate, onCandidateDeleted }) 
             <div className="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
               <button
                 type="button"
-                className={`w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:ml-3 sm:w-auto sm:text-sm ${
+                className={`w-full inline-flex justify-center rounded-md border border-transparent px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:ml-3 sm:w-auto sm:text-sm ${
                   isDeleting ? 'opacity-75 cursor-not-allowed' : ''
                 }`}
                 onClick={confirmDelete}
@@ -399,7 +399,7 @@ const ViewCandidateModal = ({ isOpen, onClose, candidate, onCandidateDeleted }) 
               </button>
               <button
                 type="button"
-                className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
+                className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
                 onClick={cancelDelete}
                 disabled={isDeleting}
               >

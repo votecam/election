@@ -158,7 +158,7 @@ const ForgotPassword = () => {
                   name="email"
                   value={email}
                   onChange={handleChange}
-                  className={`pl-16 w-full px-4 py-3 border ${errors.email ? 'border-red-500' : 'border-gray-300'} rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 transition-shadow duration-300 text-lg font-medium bg-white`}
+                  className={`pl-16 w-full px-4 py-3 border ${errors.email ? 'border-red-500' : 'border-gray-300'} rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 duration-300 text-lg font-medium bg-white`}
                   style={{ 
                     "--tw-ring-color": "#00694B",
                     "--tw-border-opacity": 1,

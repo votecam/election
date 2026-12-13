@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import AuthInfo from './AuthInfo';
 
@@ -6,7 +6,6 @@ const EmailConfirmation = () => {
   const navigate = useNavigate();
 
   const handleResend = () => {
-    console.log('Resending password reset email');
     // Add resend logic here
   };
 
@@ -70,7 +69,6 @@ const EmailConfirmation = () => {
                 src="/images/lottiefile.gif" 
                 alt="Email Sent Animation" 
                 className="w-full h-full object-contain"
-                style={{ filter: "drop-shadow(0 4px 6px rgba(0, 105, 75, 0.1))" }}
               />
             </div>
             

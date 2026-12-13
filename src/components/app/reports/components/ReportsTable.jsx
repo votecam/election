@@ -128,7 +128,7 @@ const ReportsTable = ({ filteredReports, pagination, onPageChange, loading, erro
                       <div className="text-lg font-semibold text-gray-900 leading-tight">{report.title}</div>
                       <div className="text-base text-gray-600 leading-relaxed max-w-md">{report.description}</div>
                       <div className="flex flex-wrap items-center gap-2 text-sm">
-                        <span className="bg-gray-100 px-3 py-1.5 rounded-md font-mono text-sm">#{report.referenceNumber}</span>
+                        <span className="bg-gray-100 px-3 py-1.5 rounded-md text-sm">#{report.referenceNumber}</span>
                         {report.location && (
                           <span className="flex items-center text-gray-500">
                             <svg className="w-4 h-4 mr-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -195,7 +195,7 @@ const ReportsTable = ({ filteredReports, pagination, onPageChange, loading, erro
                   <td className="px-4 py-4 whitespace-normal">
                     <button
                       onClick={() => handleViewReport(report)}
-report fix                      className="inline-flex items-center px-4 py-2.5 border border-emerald-300 text-sm font-semibold rounded-lg text-emerald-700 bg-emerald-50 hover:bg-emerald-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-all duration-200 shadow-sm hover:shadow-md"
+report fix                      className="inline-flex items-center px-4 py-2.5 border border-emerald-300 text-sm font-semibold rounded-lg text-emerald-700 bg-emerald-50 hover:bg-emerald-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-all duration-200"
                     >
                       <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />

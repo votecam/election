@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { XMarkIcon, CalendarIcon, DocumentTextIcon, PhotoIcon } from '@heroicons/react/24/outline';
+import { XMarkIcon, CalendarIcon, DocumentTextIcon } from '@heroicons/react/24/outline';
 import apiService from '../../../services/apiService';
 
 const ViewSettingsModal = ({ isOpen, onClose, settingId, onSettingDeleted }) => {
@@ -26,9 +26,7 @@ const ViewSettingsModal = ({ isOpen, onClose, settingId, onSettingDeleted }) => 
       setIsLoading(true);
       setError(null);
       const response = await apiService.settings.getSettingById(settingId);
-      console.log('Setting response:', response); // Debug log
       if (response.status === 'success' && response.data) {
-        console.log('Setting background picture:', response.data.background_picture); // Debug log
         setSetting(response.data);
       } else {
         throw new Error('Failed to fetch setting details');
@@ -163,7 +161,7 @@ const ViewSettingsModal = ({ isOpen, onClose, settingId, onSettingDeleted }) => 
 
       {/* Modal container */}
       <div 
-        className={`fixed top-0 right-0 h-full w-full max-w-2xl bg-white shadow-xl transform transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 right-0 h-full w-full max-w-2xl bg-white transform transition-transform duration-300 ease-in-out ${
           isVisible ? 'translate-x-0' : 'translate-x-full'
         }`}
         style={{ zIndex: 101 }}
@@ -241,8 +239,8 @@ const ViewSettingsModal = ({ isOpen, onClose, settingId, onSettingDeleted }) => 
                   <div className="relative z-10 p-8">
                     {timeLeft.isPast ? (
                       <div className="text-center">
-                        <h3 className="text-2xl font-bold text-white mb-2 drop-shadow-lg">Election Closed</h3>
-                        <p className="text-white/90 drop-shadow-md">
+                        <h3 className="text-2xl font-bold text-white mb-2">Election Closed</h3>
+                        <p className="text-white/90">
                           This election concluded on {new Date(setting.date).toLocaleDateString('en-GB', {
                             day: '2-digit',
                             month: 'long',
@@ -252,28 +250,28 @@ const ViewSettingsModal = ({ isOpen, onClose, settingId, onSettingDeleted }) => 
                       </div>
                     ) : (
                       <>
-                        <h3 className="text-xl font-semibold text-white mb-6 drop-shadow-lg">Time Until Election</h3>
+                        <h3 className="text-xl font-semibold text-white mb-6">Time Until Election</h3>
                         <div className="grid grid-cols-4 gap-4">
                           <div className="text-center bg-white/10 backdrop-blur-sm rounded-lg p-4">
-                            <div className="text-4xl font-bold text-white drop-shadow-lg">
+                            <div className="text-4xl font-bold text-white">
                               {timeLeft.days}
                             </div>
                             <div className="text-sm text-white/90 mt-1">Days</div>
                           </div>
                           <div className="text-center bg-white/10 backdrop-blur-sm rounded-lg p-4">
-                            <div className="text-4xl font-bold text-white drop-shadow-lg">
+                            <div className="text-4xl font-bold text-white">
                               {timeLeft.hours}
                             </div>
                             <div className="text-sm text-white/90 mt-1">Hours</div>
                           </div>
                           <div className="text-center bg-white/10 backdrop-blur-sm rounded-lg p-4">
-                            <div className="text-4xl font-bold text-white drop-shadow-lg">
+                            <div className="text-4xl font-bold text-white">
                               {timeLeft.minutes}
                             </div>
                             <div className="text-sm text-white/90 mt-1">Minutes</div>
                           </div>
                           <div className="text-center bg-white/10 backdrop-blur-sm rounded-lg p-4">
-                            <div className="text-4xl font-bold text-white drop-shadow-lg">
+                            <div className="text-4xl font-bold text-white">
                               {timeLeft.seconds}
                             </div>
                             <div className="text-sm text-white/90 mt-1">Seconds</div>
@@ -344,7 +342,7 @@ const ViewSettingsModal = ({ isOpen, onClose, settingId, onSettingDeleted }) => 
       {/* Delete Confirmation Modal */}
       {showDeleteConfirmation && (
         <div className="fixed inset-0 z-[1000] flex items-center justify-center" style={{ backgroundColor: 'rgba(0, 0, 0, 0.5)' }}>
-          <div className="bg-white rounded-lg shadow-xl w-full max-w-md mx-4 overflow-hidden" style={{ pointerEvents: 'auto' }}>
+          <div className="bg-white rounded-lg w-full max-w-md mx-4 overflow-hidden" style={{ pointerEvents: 'auto' }}>
             {/* Header */}
             <div className="bg-white px-4 pt-5 pb-4 sm:p-6">
               <div className="sm:flex sm:items-start">
@@ -373,7 +371,7 @@ const ViewSettingsModal = ({ isOpen, onClose, settingId, onSettingDeleted }) => 
             <div className="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
               <button 
                 type="button" 
-                className="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full inline-flex justify-center rounded-md border border-transparent px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed"
                 onClick={confirmDelete}
                 disabled={isDeleting}
               >
@@ -389,7 +387,7 @@ const ViewSettingsModal = ({ isOpen, onClose, settingId, onSettingDeleted }) => 
               </button>
               <button 
                 type="button" 
-                className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed"
                 onClick={cancelDelete}
                 disabled={isDeleting}
               >

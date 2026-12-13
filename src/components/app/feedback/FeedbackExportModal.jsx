@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
 import jsPDF from 'jspdf';
-import html2canvas from 'html2canvas';
 import apiService from '../../../services/apiService';
 
 const FeedbackExportModal = ({ isOpen, onClose, feedbacks, pagination }) => {
@@ -21,7 +20,6 @@ const FeedbackExportModal = ({ isOpen, onClose, feedbacks, pagination }) => {
   // Generate preview data when modal opens
   useEffect(() => {
     if (isOpen) {
-      console.log('Modal opened, feedbacks:', feedbacks.length, 'pagination:', pagination);
       if (feedbacks.length > 0) {
         generatePreviewData();
       } else {
@@ -42,7 +40,6 @@ const FeedbackExportModal = ({ isOpen, onClose, feedbacks, pagination }) => {
   }, [isOpen, feedbacks, pagination]);
 
   const generatePreviewData = async () => {
-    console.log('Generating preview data...');
     const currentDate = new Date().toLocaleDateString('en-GB', {
       day: '2-digit',
       month: 'long',
@@ -51,11 +48,9 @@ const FeedbackExportModal = ({ isOpen, onClose, feedbacks, pagination }) => {
 
     // Fetch ALL feedback data for the PDF
     let allFeedbacks = [...feedbacks];
-    console.log('Initial feedbacks:', allFeedbacks.length);
     
     // If we have pagination and there are more pages, fetch all data
     if (pagination.pages > 1) {
-      console.log('Fetching all pages:', pagination.pages);
       try {
         const allPagesData = [];
         for (let page = 1; page <= pagination.pages; page++) {
@@ -65,7 +60,6 @@ const FeedbackExportModal = ({ isOpen, onClose, feedbacks, pagination }) => {
           }
         }
         allFeedbacks = allPagesData;
-        console.log('All pages data:', allFeedbacks.length);
       } catch (error) {
         console.error('Error fetching all feedback data:', error);
         // Fallback to current feedbacks if API fails
@@ -93,7 +87,6 @@ const FeedbackExportModal = ({ isOpen, onClose, feedbacks, pagination }) => {
       previewFeedbacks: allFeedbacks.slice(0, 10) // Show first 10 for preview only
     };
     
-    console.log('Setting preview data:', previewData);
     setPreviewData(previewData);
   };
 
@@ -126,7 +119,6 @@ const FeedbackExportModal = ({ isOpen, onClose, feedbacks, pagination }) => {
 
     setIsGenerating(true);
     try {
-      console.log('Starting PDF generation...');
       
       // Create a new PDF document
       const pdf = new jsPDF('p', 'mm', 'a4');
@@ -136,7 +128,6 @@ const FeedbackExportModal = ({ isOpen, onClose, feedbacks, pagination }) => {
       const margin = 20;
       const contentWidth = pageWidth - (margin * 2);
 
-      console.log('PDF document created, starting content generation...');
 
       // Helper function to add text with word wrap
       const addText = (text, fontSize = 12, isBold = false, color = '#000000', x = margin) => {
@@ -178,7 +169,6 @@ const FeedbackExportModal = ({ isOpen, onClose, feedbacks, pagination }) => {
 
       // Add logo at the top (simplified approach)
       try {
-        console.log('Attempting to add logo...');
         const logoUrl = '/images/logo(2).png';
         
         // Try to load logo with a timeout
@@ -187,7 +177,6 @@ const FeedbackExportModal = ({ isOpen, onClose, feedbacks, pagination }) => {
           img.crossOrigin = 'anonymous';
           
           const timeout = setTimeout(() => {
-            console.log('Logo loading timeout, continuing without logo');
             resolve();
           }, 3000);
           
@@ -198,17 +187,14 @@ const FeedbackExportModal = ({ isOpen, onClose, feedbacks, pagination }) => {
               const logoHeight = (img.height * logoWidth) / img.width;
               pdf.addImage(img, 'PNG', margin, yPosition, logoWidth, logoHeight);
               yPosition += logoHeight + 5;
-              console.log('Logo added successfully');
               resolve();
             } catch (error) {
-              console.log('Error adding logo to PDF:', error);
               resolve();
             }
           };
           
           img.onerror = () => {
             clearTimeout(timeout);
-            console.log('Logo failed to load, continuing without logo');
             resolve();
           };
           
@@ -217,10 +203,8 @@ const FeedbackExportModal = ({ isOpen, onClose, feedbacks, pagination }) => {
         
         await logoPromise;
       } catch (error) {
-        console.log('Logo loading failed, continuing without logo:', error);
       }
 
-      console.log('Adding header section...');
       
       // Professional Header
       try {
@@ -257,7 +241,6 @@ const FeedbackExportModal = ({ isOpen, onClose, feedbacks, pagination }) => {
         addLine();
       }
 
-      console.log('Adding statistics section...');
       
       // Detailed Statistics Section
       try {
@@ -283,7 +266,6 @@ const FeedbackExportModal = ({ isOpen, onClose, feedbacks, pagination }) => {
         addLine();
       }
 
-      console.log('Adding feedback data section...');
       
       // All Feedback Data with simplified formatting
       try {
@@ -373,7 +355,6 @@ const FeedbackExportModal = ({ isOpen, onClose, feedbacks, pagination }) => {
         addText('Feedback data could not be generated', 12, true);
       }
 
-      console.log('Adding footer and saving PDF...');
       
       // Simple Footer
       try {
@@ -395,7 +376,6 @@ const FeedbackExportModal = ({ isOpen, onClose, feedbacks, pagination }) => {
       try {
         const fileName = `VOTE-CAM-Feedback-Report-${new Date().toISOString().split('T')[0]}.pdf`;
         pdf.save(fileName);
-        console.log('PDF saved successfully:', fileName);
         onClose();
       } catch (error) {
         console.error('Error saving PDF:', error);
@@ -406,7 +386,6 @@ const FeedbackExportModal = ({ isOpen, onClose, feedbacks, pagination }) => {
       
       // Try a simplified fallback PDF generation
       try {
-        console.log('Attempting fallback PDF generation...');
         const pdf = new jsPDF('p', 'mm', 'a4');
         
         // Simple header
@@ -455,7 +434,6 @@ const FeedbackExportModal = ({ isOpen, onClose, feedbacks, pagination }) => {
         // Save fallback PDF
         const fileName = `VOTE-CAM-Feedback-Report-${new Date().toISOString().split('T')[0]}.pdf`;
         pdf.save(fileName);
-        console.log('Fallback PDF saved successfully');
         onClose();
         
       } catch (fallbackError) {
@@ -484,7 +462,7 @@ const FeedbackExportModal = ({ isOpen, onClose, feedbacks, pagination }) => {
 
       {/* Modal container - slide from right */}
       <div 
-        className={`fixed top-0 right-0 h-full w-full max-w-4xl bg-white shadow-xl transform transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 right-0 h-full w-full max-w-4xl bg-white transform transition-transform duration-300 ease-in-out ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
         style={{ zIndex: 201 }}
@@ -536,7 +514,7 @@ const FeedbackExportModal = ({ isOpen, onClose, feedbacks, pagination }) => {
         {/* Content */}
         <div className="p-6 overflow-y-auto h-[calc(100vh-80px)]">
           {previewData && (
-            <div ref={pdfRef} className="bg-white p-6 border border-gray-200 rounded-lg" style={{ fontFamily: 'Arial, sans-serif' }}>
+            <div ref={pdfRef} className="bg-white p-6 border border-gray-200 rounded-lg" style={{ fontFamily: '"Google Sans", system-ui, sans-serif' }}>
               {/* Header */}
               <div className="text-center mb-6">
                 <h1 className="text-2xl font-bold text-gray-900 mb-2">User Feedback Report</h1>

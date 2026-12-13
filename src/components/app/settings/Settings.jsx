@@ -126,12 +126,6 @@ const Settings = () => {
       };
       
       // Log the data being sent for debugging
-      console.log('Sending settings data:', {
-        year: data.year,
-        election_category: data.election_category,
-        date: data.date,
-        background_picture: data.background_picture.name
-      });
       
       const response = await apiService.settings.addSetting(data);
       
@@ -227,7 +221,7 @@ const Settings = () => {
       >
         <span
           aria-hidden="true"
-          className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+          className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white ring-0 transition duration-200 ease-in-out ${
             enabled ? 'translate-x-5' : 'translate-x-0'
           }`}
         />
@@ -248,7 +242,6 @@ const Settings = () => {
     top: 'calc(100% + 5px)',  // Add a small gap
     left: 0,
     width: '100%',
-    boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
     border: '1px solid #e5e7eb',
     borderRadius: '0.375rem',
     backgroundColor: 'white',
@@ -347,7 +340,7 @@ const Settings = () => {
           </div>
           <Link
             to="/app/settings/manage"
-            className="w-full sm:w-auto px-4 sm:px-6 py-2.5 border border-transparent text-sm font-medium rounded-none shadow-sm text-white focus:outline-none focus:ring-1 focus:ring-offset-1 transition-all duration-300 text-center"
+            className="w-full sm:w-auto px-4 sm:px-6 py-2.5 border border-transparent text-sm font-medium rounded-none text-white focus:outline-none focus:ring-1 focus:ring-offset-1 transition-all duration-300 text-center"
             style={{ 
               background: "linear-gradient(to right, #00694B, #005941)",
               "--tw-ring-color": "#00694B" 
@@ -391,7 +384,7 @@ const Settings = () => {
                 <input
                   id="election-date"
                   type="date"
-                  className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 transition-shadow duration-300 text-base font-medium bg-white"
+                  className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 duration-300 text-base font-medium bg-white"
                   style={{ 
                     "--tw-ring-color": "#00694B",
                     "--tw-border-opacity": 1,
@@ -648,7 +641,7 @@ const Settings = () => {
           <button
             type="button"
             onClick={addSettings}
-            className="px-6 py-2.5 border border-transparent text-sm font-medium rounded-none shadow-sm text-white focus:outline-none focus:ring-1 focus:ring-offset-1 transition-all duration-300"
+            className="px-6 py-2.5 border border-transparent text-sm font-medium rounded-none text-white focus:outline-none focus:ring-1 focus:ring-offset-1 transition-all duration-300"
             style={{ 
               background: "linear-gradient(to right, #00694B, #005941)",
               "--tw-ring-color": "#00694B" 

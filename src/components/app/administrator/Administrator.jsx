@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import apiService from '../../../services/apiService';
 
@@ -294,7 +294,7 @@ const Administrator = () => {
                     required
                     value={formData.name}
                     onChange={handleChange}
-                    className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 transition-shadow duration-300 text-base font-medium bg-white"
+                    className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 duration-300 text-base font-medium bg-white"
                     style={{ 
                       "--tw-ring-color": "#00694B",
                       "--tw-border-opacity": 1,
@@ -327,7 +327,7 @@ const Administrator = () => {
                     required
                     value={formData.email}
                     onChange={handleChange}
-                    className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 transition-shadow duration-300 text-base font-medium bg-white"
+                    className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 duration-300 text-base font-medium bg-white"
                     style={{ 
                       "--tw-ring-color": "#00694B",
                       "--tw-border-opacity": 1,
@@ -359,7 +359,7 @@ const Administrator = () => {
                     required
                     value={formData.role}
                     onChange={handleChange}
-                    className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 transition-shadow duration-300 text-base font-medium bg-white appearance-none"
+                    className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 duration-300 text-base font-medium bg-white appearance-none"
                     style={{ 
                       "--tw-ring-color": "#00694B",
                       "--tw-border-opacity": 1,
@@ -403,7 +403,7 @@ const Administrator = () => {
                     required
                     value={formData.password}
                     onChange={handleChange}
-                    className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 transition-shadow duration-300 text-base font-medium bg-white"
+                    className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 duration-300 text-base font-medium bg-white"
                     style={{ 
                       "--tw-ring-color": "#00694B",
                       "--tw-border-opacity": 1,
@@ -494,7 +494,7 @@ const Administrator = () => {
                     required
                     value={formData.confirmPassword}
                     onChange={handleChange}
-                    className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 transition-shadow duration-300 text-base font-medium bg-white"
+                    className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 duration-300 text-base font-medium bg-white"
                     style={{ 
                       "--tw-ring-color": "#00694B",
                       "--tw-border-opacity": 1,
@@ -529,7 +529,7 @@ const Administrator = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className={`px-6 py-2.5 border border-transparent text-sm font-medium rounded-none shadow-sm text-white focus:outline-none focus:ring-1 focus:ring-offset-1 transition-all duration-300 ${
+                className={`px-6 py-2.5 border border-transparent text-sm font-medium rounded-none text-white focus:outline-none focus:ring-1 focus:ring-offset-1 transition-all duration-300 ${
                   loading 
                     ? 'bg-gray-400 cursor-not-allowed' 
                     : 'bg-emerald-600 hover:bg-emerald-700 focus:ring-emerald-500'

@@ -69,7 +69,7 @@ const PasswordResetSuccess = () => {
           </div>
           
           <div className={`transform transition-all duration-500 ease-out ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'}`}>
-            <div className="bg-white p-8 rounded-none shadow-lg border border-gray-200">
+            <div className="bg-white p-8 rounded-none border border-gray-200">
               <div className="flex flex-col items-center">
                 <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-4">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8 text-emerald-600">

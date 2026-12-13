@@ -1,8 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { XMarkIcon, ChevronDownIcon } from '@heroicons/react/24/outline';
+import { XMarkIcon } from '@heroicons/react/24/outline';
 import axios from 'axios';
 import { Transition } from '@headlessui/react';
-import apiService from '../../../services/apiService';
 
 // Create an axios instance with the correct base URL
 const api = axios.create({
@@ -124,11 +123,9 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
       const response = await api.get('/party/get-parties');
       
       // Log the response for debugging
-      console.log('Party API response:', response);
       
       if (response.data && response.data.status === 'success' && Array.isArray(response.data.data)) {
         // Debug log for party data including logos
-        console.log('Party data with logos:', response.data.data);
         
         // Set parties from the response
         setParties(response.data.data);
@@ -350,7 +347,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
 
       {/* Modal container - slide from right with more width */}
       <div 
-        className={`fixed top-0 right-0 h-full w-full max-w-3xl bg-white shadow-xl transform transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 right-0 h-full w-full max-w-3xl bg-white transform transition-transform duration-300 ease-in-out ${
           isVisible ? 'translate-x-0' : 'translate-x-full'
         }`}
         style={{ zIndex: 201 }}
@@ -446,7 +443,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
                 
                 <div className="flex-1">
                   <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2">
-                    <label className="inline-flex items-center px-4 py-2 border border-gray-300 rounded-lg shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none cursor-pointer">
+                    <label className="inline-flex items-center px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none cursor-pointer">
                       <svg className="h-5 w-5 mr-2 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                       </svg>
@@ -463,7 +460,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
                       <button
                         type="button"
                         onClick={handleRemovePhoto}
-                        className="inline-flex items-center px-4 py-2 border border-red-300 rounded-lg shadow-sm text-sm font-medium text-red-600 bg-white hover:bg-red-50 focus:outline-none"
+                        className="inline-flex items-center px-4 py-2 border border-red-300 rounded-lg text-sm font-medium text-red-600 bg-white hover:bg-red-50 focus:outline-none"
                       >
                         <svg className="h-5 w-5 mr-2 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -663,7 +660,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
                             el.style.marginTop = '0';
                           }
                         }}
-                        className="absolute z-10 w-full bg-white shadow-lg max-h-60 rounded-md py-1 text-base ring-1 ring-black ring-opacity-5 overflow-auto focus:outline-none sm:text-sm"
+                        className="absolute z-10 w-full bg-white max-h-60 rounded-md py-1 text-base ring-1 ring-black ring-opacity-5 overflow-auto focus:outline-none sm:text-sm"
                         style={{ maxHeight: '250px' }}
                       >
                         {parties.length > 0 ? (
@@ -793,7 +790,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
                     {isElectionTypeDropdownOpen && (
                       <div 
                         ref={electionTypeDropdownRef}
-                        className="absolute z-10 w-full bg-white shadow-lg rounded-md py-1 text-base ring-1 ring-black ring-opacity-5 overflow-auto focus:outline-none sm:text-sm"
+                        className="absolute z-10 w-full bg-white rounded-md py-1 text-base ring-1 ring-black ring-opacity-5 overflow-auto focus:outline-none sm:text-sm"
                         style={{
                           bottom: '100%',
                           top: 'auto',

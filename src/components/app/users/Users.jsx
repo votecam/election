@@ -24,14 +24,12 @@ const Users = () => {
       setLoading(true);
       setError(null);
       try {
-        console.log('Fetching users from API...'); // Debug log
         
         const response = await apiService.users.getAllCitizens(
           pagination.page,
           pagination.limit
         );
         
-        console.log('API Response:', response); // Debug log
         
         if (response?.data?.users) {
           setUsers(response.data.users);

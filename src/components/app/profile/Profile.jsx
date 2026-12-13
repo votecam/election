@@ -159,7 +159,7 @@ const Profile = () => {
             <p className="text-gray-500 mb-4">{error}</p>
             <button 
               onClick={() => window.location.reload()}
-              className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none"
+              className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none"
             >
               Try Again
             </button>
@@ -230,7 +230,7 @@ const Profile = () => {
                     <input
                       id="name"
                       type="text"
-                      className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 transition-shadow duration-300 text-base font-medium bg-white bg-gray-50"
+                      className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 duration-300 text-base font-medium bg-white bg-gray-50"
                       style={{ 
                         "--tw-ring-color": "#00694B",
                         "--tw-border-opacity": 1,
@@ -256,7 +256,7 @@ const Profile = () => {
                     <input
                       id="email"
                       type="email"
-                      className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 transition-shadow duration-300 text-base font-medium bg-white bg-gray-50"
+                      className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 duration-300 text-base font-medium bg-white bg-gray-50"
                       style={{ 
                         "--tw-ring-color": "#00694B",
                         "--tw-border-opacity": 1,
@@ -283,7 +283,7 @@ const Profile = () => {
                   <input
                     id="role"
                     type="text"
-                    className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 transition-shadow duration-300 text-base font-medium bg-white bg-gray-50"
+                    className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 duration-300 text-base font-medium bg-white bg-gray-50"
                     style={{ 
                       "--tw-ring-color": "#00694B",
                       "--tw-border-opacity": 1,
@@ -305,7 +305,7 @@ const Profile = () => {
             <div className="p-6">
               <button
                 type="button"
-                className="inline-flex items-center px-5 py-2.5 border border-transparent text-sm font-medium rounded-none shadow-sm text-white focus:outline-none focus:ring-1 focus:ring-offset-1 transition-all duration-300"
+                className="inline-flex items-center px-5 py-2.5 border border-transparent text-sm font-medium rounded-none text-white focus:outline-none focus:ring-1 focus:ring-offset-1 transition-all duration-300"
                 style={{ 
                   background: "linear-gradient(to right, #00694B, #005941)",
                   "--tw-ring-color": "#00694B" 

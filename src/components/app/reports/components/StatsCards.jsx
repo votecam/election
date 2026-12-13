@@ -4,7 +4,7 @@ import React from 'react';
 const StatsCard = ({ title, value, icon, iconBg, iconColor, loading }) => {
   return (
     <div 
-      className="bg-white rounded-md border border-gray-200 shadow-sm hover:border-emerald-100 transition-all duration-300 focus-within:ring-2 focus-within:ring-emerald-500 relative overflow-hidden"
+      className="bg-white rounded-md border border-gray-200 hover:border-emerald-100 transition-all duration-300 focus-within:ring-2 focus-within:ring-emerald-500 relative overflow-hidden"
       tabIndex="0"
       role="region"
       aria-label={`${title} statistics card showing ${value}`}
@@ -20,7 +20,7 @@ const StatsCard = ({ title, value, icon, iconBg, iconColor, loading }) => {
         <div className="flex flex-col items-center text-center">
           {/* Icon */}
           <div 
-            className={`w-10 h-10 rounded-md flex items-center justify-center ${iconBg} shadow-sm mb-3`}
+            className={`w-10 h-10 rounded-md flex items-center justify-center ${iconBg} mb-3`}
             aria-hidden="true"
           >
             {icon}

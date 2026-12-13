@@ -325,7 +325,7 @@ const OTPVerification = () => {
                       onChange={(e) => handleChange(e, index)}
                       onKeyDown={(e) => handleKeyDown(e, index)}
                       onPaste={index === 0 ? handlePaste : null}
-                      className={`w-full aspect-square text-center px-0 py-3 border ${errors.otp ? 'border-red-500' : 'border-gray-300'} rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 transition-shadow duration-300 text-xl font-bold bg-white`}
+                      className={`w-full aspect-square text-center px-0 py-3 border ${errors.otp ? 'border-red-500' : 'border-gray-300'} rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 duration-300 text-xl font-bold bg-white`}
                       style={{ 
                         "--tw-ring-color": "#00694B",
                         "--tw-border-opacity": 1,

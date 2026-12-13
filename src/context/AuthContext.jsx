@@ -90,7 +90,6 @@ export const AuthProvider = ({ children }) => {
         try {
           // Call the logout API endpoint
           await apiService.auth.logout();
-          console.log('Logout API call successful');
         } catch (error) {
           console.error('Error calling logout API:', error);
           // Continue with local logout even if API call fails

@@ -192,7 +192,7 @@ const Feedback = () => {
         </div>
       </header>
       
-      <div className="bg-white border-t border-b border-gray-200 md:border md:shadow-sm">
+      <div className="bg-white border-t border-b border-gray-200 md:border">
         <div className="px-6 py-4 bg-gray-50 border-b border-gray-200 flex justify-between items-center flex-wrap gap-4">
           <h2 className="text-xl font-semibold text-gray-800">Feedback</h2>
           

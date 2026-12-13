@@ -140,7 +140,6 @@ const ManageGuide = () => {
     // Instead of using an anchor tag, use the Fetch API
     if (guide.file_path) {
       // Log the download attempt
-      console.log('Downloading guide:', guide.title);
       alert(`Download functionality for "${guide.title}" will be implemented in a future update.`);
       
       // In a real implementation, you would use fetch to get the file and save it
@@ -291,7 +290,7 @@ const ManageGuide = () => {
             <p className="text-gray-500 mb-4">{error}</p>
             <button 
               onClick={fetchGuides}
-              className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none"
+              className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none"
             >
               Try Again
             </button>
@@ -313,7 +312,7 @@ const ManageGuide = () => {
         <div className="mt-4 md:mt-0">
           <Link
             to="/app/guides/upload"
-            className="inline-flex items-center px-6 py-2.5 border border-transparent text-sm font-medium rounded-none shadow-sm text-white focus:outline-none focus:ring-1 focus:ring-offset-1 transition-all duration-300"
+            className="inline-flex items-center px-6 py-2.5 border border-transparent text-sm font-medium rounded-none text-white focus:outline-none focus:ring-1 focus:ring-offset-1 transition-all duration-300"
             style={{ 
               background: "linear-gradient(to right, #00694B, #005941)",
               "--tw-ring-color": "#00694B" 
@@ -340,7 +339,7 @@ const ManageGuide = () => {
           <div className="absolute inset-y-2 left-12 w-px bg-gray-300"></div>
           <input
             type="text"
-            className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 transition-shadow duration-300 text-base font-medium bg-white"
+            className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 duration-300 text-base font-medium bg-white"
             style={{ 
               "--tw-ring-color": "#00694B",
               "--tw-border-opacity": 1,
@@ -428,7 +427,7 @@ const ManageGuide = () => {
                       {activeMenu === guide.id && (
                         <div
                           ref={menuRef}
-                          className="fixed bg-white border border-gray-200 rounded-md shadow-md z-50"
+                          className="fixed bg-white border border-gray-200 rounded-md z-50"
                           style={getDropdownPosition(guide.id)}
                         >
                           <div className="py-1">
@@ -497,7 +496,7 @@ const ManageGuide = () => {
                       {!searchTerm && (
                         <Link 
                           to="/app/guides/upload"
-                          className="mt-3 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none"
+                          className="mt-3 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none"
                         >
                           Upload Your First Guide
                         </Link>
@@ -556,7 +555,7 @@ const ManageGuide = () => {
 
       {showDeleteConfirmation && guideToDelete && (
         <div className="fixed inset-0 z-[1000] flex items-center justify-center" style={{ backgroundColor: 'rgba(0, 0, 0, 0.5)' }}>
-          <div className="bg-white rounded-lg shadow-xl w-full max-w-md mx-4 overflow-hidden" style={{ pointerEvents: 'auto' }}>
+          <div className="bg-white rounded-lg w-full max-w-md mx-4 overflow-hidden" style={{ pointerEvents: 'auto' }}>
             {/* Header */}
             <div className="bg-white px-4 pt-5 pb-4 sm:p-6">
               <div className="sm:flex sm:items-start">
@@ -584,14 +583,14 @@ const ManageGuide = () => {
             <div className="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
               <button 
                 type="button" 
-                className="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm"
+                className="w-full inline-flex justify-center rounded-md border border-transparent px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm"
                 onClick={confirmDeleteGuide}
               >
                 Delete
               </button>
               <button 
                 type="button" 
-                className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
+                className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
                 onClick={cancelDeleteGuide}
               >
                 Cancel

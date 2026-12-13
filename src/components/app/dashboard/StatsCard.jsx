@@ -4,7 +4,7 @@ import apiService from '../../../services/apiService';
 const StatCard = ({ title, value, icon, iconBg, iconColor, loading }) => {
   return (
     <div 
-      className="bg-white rounded-md border border-gray-200 shadow-sm hover:border-emerald-100 transition-all duration-300 focus-within:ring-2 focus-within:ring-emerald-500 relative overflow-hidden"
+      className="bg-white rounded-md border border-gray-200 hover:border-emerald-100 transition-all duration-300 focus-within:ring-2 focus-within:ring-emerald-500 relative overflow-hidden"
       tabIndex="0"
       role="region"
       aria-label={`${title} statistics card showing ${value}`}
@@ -21,7 +21,7 @@ const StatCard = ({ title, value, icon, iconBg, iconColor, loading }) => {
           {/* Left side - Icon with title */}
           <div className="flex items-center">
             <div 
-              className={`w-14 h-14 rounded-md flex items-center justify-center ${iconBg} shadow-sm`}
+              className={`w-14 h-14 rounded-md flex items-center justify-center ${iconBg}`}
               aria-hidden="true"
             >
             {icon}
@@ -108,7 +108,6 @@ const AdvancedStatsCard = () => {
         // Fetch citizens count - get total count from pagination
         try {
           const citizensResponse = await apiService.users.getAllCitizens(1, 1); // Just get 1 item to get pagination info
-          console.log('Citizens API Response:', citizensResponse); // Debug log
           
           if (citizensResponse && citizensResponse.data && citizensResponse.data.pagination && citizensResponse.data.pagination.total) {
             setStats(prev => ({ ...prev, users: citizensResponse.data.pagination.total }));
@@ -126,7 +125,6 @@ const AdvancedStatsCard = () => {
         // Fetch reports count - get total count from pagination
         try {
           const reportsResponse = await apiService.incidents.getAll(1, 1); // Just get 1 item to get pagination info
-          console.log('Reports API Response:', reportsResponse); // Debug log
           
           if (reportsResponse && reportsResponse.data && reportsResponse.data.pagination && reportsResponse.data.pagination.total) {
             setStats(prev => ({ ...prev, reports: reportsResponse.data.pagination.total }));

@@ -7,7 +7,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Darker Grotesque', 'sans-serif'],
+        sans: ['"Google Sans"', 'system-ui', 'sans-serif'],
       },
       animation: {
         'spin-slow': 'spin 3s linear infinite',

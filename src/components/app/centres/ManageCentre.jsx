@@ -177,7 +177,6 @@ const ManageCentre = () => {
 
   // Handle opening/closing menu
   const toggleMenu = (id) => {
-    console.log('Toggling menu for id:', id);
     setOpenMenuId(openMenuId === id ? null : id);
   };
 
@@ -202,14 +201,12 @@ const ManageCentre = () => {
 
   // Handle closing the view modal
   const handleCloseViewModal = () => {
-    console.log('Closing modal');
     setIsViewModalOpen(false);
     setTimeout(() => setSelectedCentre(null), 300); // Clear data after animation
   };
 
   // Handle opening the edit modal
   const handleEditCentre = (centre) => {
-    console.log('Opening edit modal for centre:', centre);
     setCentreToEdit(centre);
     setIsEditModalOpen(true);
     setOpenMenuId(null); // Close the action menu
@@ -217,7 +214,6 @@ const ManageCentre = () => {
   
   // Handle closing the edit modal
   const handleCloseEditModal = () => {
-    console.log('Closing edit modal');
     setIsEditModalOpen(false);
     setTimeout(() => setCentreToEdit(null), 300); // Clear data after animation
   };
@@ -422,7 +418,7 @@ const ManageCentre = () => {
             type="text"
             name="search"
             id="search"
-            className="block w-full pl-10 py-3 text-base border border-gray-300 rounded-md focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 shadow-sm"
+            className="block w-full pl-10 py-3 text-base border border-gray-300 rounded-md focus:outline-none focus:ring-emerald-500 focus:border-emerald-500"
             placeholder="Search centres by name, region, municipality or location"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
@@ -432,7 +428,7 @@ const ManageCentre = () => {
         <div className="w-full md:w-auto flex shrink-0">
           <a 
             href="/app/centres/register" 
-            className="ml-auto hidden md:inline-flex items-center px-4 py-3 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500"
+            className="ml-auto hidden md:inline-flex items-center px-4 py-3 border border-transparent rounded-md text-base font-medium text-white bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500"
           >
             <svg className="-ml-1 mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
               <path fillRule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clipRule="evenodd" />
@@ -446,7 +442,7 @@ const ManageCentre = () => {
       <div className="md:hidden mb-4 overflow-x-auto -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8">
         <a 
           href="/app/centres/register" 
-          className="w-full flex items-center justify-center px-4 py-3 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500"
+          className="w-full flex items-center justify-center px-4 py-3 border border-transparent rounded-md text-base font-medium text-white bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500"
         >
           <svg className="-ml-1 mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
             <path fillRule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clipRule="evenodd" />
@@ -508,7 +504,7 @@ const ManageCentre = () => {
       {initialLoading && (
         <div className="overflow-x-auto -mx-4 sm:-mx-6 lg:-mx-8 w-auto">
           <div className="w-full max-w-none align-middle">
-            <div className="overflow-hidden border border-gray-200 rounded-lg shadow">
+            <div className="overflow-hidden border border-gray-200 rounded-lg">
               <table className="w-full table-fixed divide-y divide-gray-200">
                 <thead className="bg-gray-50">
                   <tr>
@@ -571,7 +567,7 @@ const ManageCentre = () => {
       {!initialLoading && (
         <div className="overflow-x-auto -mx-4 sm:-mx-6 lg:-mx-8 w-auto relative">
           <div className="w-full max-w-none align-middle">
-            <div className="overflow-hidden border border-gray-200 rounded-lg shadow">
+            <div className="overflow-hidden border border-gray-200 rounded-lg">
               {/* Semi-transparent overlay only when actively loading */}
               {tableLoading && (
                 <div className="absolute inset-0 bg-gray-50 bg-opacity-40 z-10 pointer-events-none">
@@ -821,7 +817,7 @@ const ManageCentre = () => {
       {/* Delete Confirmation Modal */}
       {showDeleteConfirmation && (
         <div className="fixed inset-0 z-[1000] flex items-center justify-center" style={{ backgroundColor: 'rgba(0, 0, 0, 0.5)' }}>
-          <div className="bg-white rounded-lg shadow-xl w-full max-w-md mx-4 overflow-hidden" style={{ pointerEvents: 'auto' }}>
+          <div className="bg-white rounded-lg w-full max-w-md mx-4 overflow-hidden" style={{ pointerEvents: 'auto' }}>
             {/* Header */}
             <div className="bg-white px-4 pt-5 pb-4 sm:p-6">
               <div className="sm:flex sm:items-start">
@@ -845,14 +841,14 @@ const ManageCentre = () => {
             <div className="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
               <button 
                 type="button" 
-                className="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm"
+                className="w-full inline-flex justify-center rounded-md border border-transparent px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm"
                 onClick={confirmDeleteCentre}
               >
                 Delete
               </button>
               <button 
                 type="button" 
-                className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
+                className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
                 onClick={cancelDeleteCentre}
               >
                 Cancel

@@ -154,7 +154,7 @@ export const translationConfig = {
         background: rgba(255, 255, 255, 0.98);
         padding: 1.5rem 2rem;
         border-radius: 0.75rem;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        border: 1px solid #e5e7eb;
         min-width: 200px;
         justify-content: center;
       `;

@@ -147,7 +147,7 @@ const ManageSettings = () => {
           </div>
           <Link
             to="/app/settings"
-            className="w-full sm:w-auto px-4 sm:px-6 py-2.5 border border-transparent text-sm font-medium rounded-none shadow-sm text-white focus:outline-none focus:ring-1 focus:ring-offset-1 transition-all duration-300 text-center"
+            className="w-full sm:w-auto px-4 sm:px-6 py-2.5 border border-transparent text-sm font-medium rounded-none text-white focus:outline-none focus:ring-1 focus:ring-offset-1 transition-all duration-300 text-center"
             style={{ 
               background: "linear-gradient(to right, #00694B, #005941)",
               "--tw-ring-color": "#00694B" 
@@ -297,7 +297,7 @@ const ManageSettings = () => {
                 </span> of{' '}
                 <span className="font-medium">{filteredSettings.length}</span> results
               </div>
-              <nav className="relative z-0 inline-flex rounded-md shadow-sm -space-x-px">
+              <nav className="relative z-0 inline-flex rounded-md -space-x-px">
                 <button
                   onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                   disabled={currentPage === 1}

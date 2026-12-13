@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { XMarkIcon, DocumentTextIcon, UserIcon, CalendarIcon, TagIcon, PaperClipIcon } from '@heroicons/react/24/outline';
+import { XMarkIcon, DocumentTextIcon } from '@heroicons/react/24/outline';
 
 
 // Video Player Component
@@ -334,7 +334,7 @@ const ViewReportModal = ({ isOpen, onClose, report }) => {
 
       {/* Modal container - slide from right */}
       <div 
-        className={`fixed top-0 right-0 h-full w-full max-w-2xl bg-white shadow-xl transform transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 right-0 h-full w-full max-w-2xl bg-white transform transition-transform duration-300 ease-in-out ${
           isVisible ? 'translate-x-0' : 'translate-x-full'
         }`}
         style={{ zIndex: 101 }}
@@ -485,7 +485,7 @@ const ViewReportModal = ({ isOpen, onClose, report }) => {
                             <div className="w-2 h-2 bg-emerald-500 rounded-full"></div>
                             <span className="text-sm text-gray-500">Latitude</span>
                           </div>
-                          <span className="text-sm font-mono font-semibold text-gray-800">
+                          <span className="text-sm font-semibold text-gray-800">
                             {report.coordinates.lat}
                           </span>
                         </div>
@@ -494,7 +494,7 @@ const ViewReportModal = ({ isOpen, onClose, report }) => {
                             <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
                             <span className="text-sm text-gray-500">Longitude</span>
                           </div>
-                          <span className="text-sm font-mono font-semibold text-gray-800">
+                          <span className="text-sm font-semibold text-gray-800">
                             {report.coordinates.lng}
                           </span>
                         </div>
@@ -602,7 +602,7 @@ const ViewReportModal = ({ isOpen, onClose, report }) => {
                           {report.media.filter(media => media.type === 'image').map((media, index) => (
                             <div 
                               key={index} 
-                              className={`bg-white rounded-lg border overflow-hidden hover:shadow-lg transition-all duration-200 cursor-pointer ${
+                              className={`bg-white rounded-lg border overflow-hidden transition-all duration-200 cursor-pointer ${
                                 expandedImageIndex === index ? 'ring-2 ring-blue-500 border-blue-500' : 'border-gray-200'
                               }`}
                             >

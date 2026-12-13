@@ -27,7 +27,7 @@ const SkeletonLoader = () => (
     </div>
     
     {/* Filters skeleton */}
-    <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
+    <div className="bg-white rounded-xl border border-gray-200 p-6">
       <div className="flex items-center space-x-4">
         {[...Array(4)].map((_, i) => (
           <div key={i} className="h-12 bg-gray-200 animate-pulse rounded-lg w-40"></div>
@@ -36,7 +36,7 @@ const SkeletonLoader = () => (
       </div>
       
     {/* Cards skeleton */}
-    <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+    <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
       <div className="px-6 py-4 bg-gray-50 border-b border-gray-200">
         <div className="h-6 bg-gray-200 animate-pulse rounded-lg w-48"></div>
       </div>
@@ -125,7 +125,6 @@ const ManageReports = () => {
       );
       
       if (response?.data) {
-        console.log('API Response:', response.data); // Debug log
         
         // Store all reports for client-side pagination
         const allIncidents = response.data.incidents || [];
@@ -133,7 +132,6 @@ const ManageReports = () => {
         
         // Handle pagination data - check if it exists and has the right structure
         const paginationData = response.data.pagination || response.data.meta || {};
-        console.log('Pagination Data:', paginationData); // Debug log
         
         // Calculate pagination for client-side display
         const totalReports = paginationData.total || paginationData.totalCount || allIncidents.length;
@@ -199,7 +197,6 @@ const ManageReports = () => {
   const handleStatusUpdate = async (reportId, newStatus) => {
     try {
       setTableLoading(true);
-      console.log('Updating report status:', { reportId, newStatus }); // Debug log
       
       const currentReport = reports.find(report => 
         (report.id === reportId || report._id === reportId)
@@ -211,7 +208,6 @@ const ManageReports = () => {
       
       // Use the specific status update endpoint
       const description = `Status updated to ${newStatus}`;
-      console.log('Sending status update:', { reportId, newStatus, description }); // Debug log
       await apiService.incidents.updateStatus(reportId, newStatus, description);
       
       setReports(prevReports => 
@@ -256,7 +252,6 @@ const ManageReports = () => {
 
   // Handle export
   const handleExport = () => {
-    console.log('Exporting reports...');
     // TODO: Implement export functionality
   };
 
@@ -343,7 +338,7 @@ const ManageReports = () => {
     <div className="w-full max-w-7xl mx-auto space-y-6">
       {/* Alert Messages */}
       {successMessage && (
-        <div className="bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded-r-lg shadow-sm">
+        <div className="bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded-r-lg">
           <div className="flex items-center">
             <CheckCircleIcon className="h-5 w-5 text-emerald-500 mr-3" />
             <p className="text-emerald-700 font-medium">{successMessage}</p>
@@ -352,7 +347,7 @@ const ManageReports = () => {
       )}
 
       {error && (
-        <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg shadow-sm">
+        <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg">
           <div className="flex items-center">
             <ExclamationTriangleIcon className="h-5 w-5 text-red-500 mr-3" />
             <p className="text-red-700 font-medium">{error}</p>
@@ -372,7 +367,7 @@ const ManageReports = () => {
           
           <button
           onClick={handleExport}
-          className="inline-flex items-center px-6 py-3 border border-transparent text-base font-semibold rounded-lg text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-all duration-200 shadow-sm hover:shadow-md"
+          className="inline-flex items-center px-6 py-3 border border-transparent text-base font-semibold rounded-lg text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-all duration-200"
         >
           <ArrowDownTrayIcon className="w-5 h-5 mr-3" />
             Export Reports
@@ -392,7 +387,7 @@ const ManageReports = () => {
       />
       
       {/* Reports Grid */}
-      <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div className="px-6 py-4 bg-gray-50 border-b border-gray-200">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-bold text-gray-900">Incident Reports</h2>
@@ -446,7 +441,7 @@ const ManageReports = () => {
               {reports.map((report) => (
                   <div 
                     key={report.id || report._id} 
-                    className="border border-gray-200 rounded-lg p-5 hover:shadow-lg transition-all duration-200 bg-white hover:border-emerald-200"
+                    className="border border-gray-200 rounded-lg p-5 transition-all duration-200 bg-white hover:border-emerald-200"
                   >
                   {/* Card Header */}
                   <div className="flex items-start justify-between mb-4">
@@ -523,21 +518,21 @@ const ManageReports = () => {
                       <>
                         <button
                           onClick={() => handleStatusUpdate(report.id || report._id, 'investigating')}
-                          className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-bold rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors shadow-sm"
+                          className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-bold rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors"
                         >
                           <ExclamationTriangleIcon className="w-3 h-3 mr-1" />
                           Investigate
                         </button>
                         <button
                           onClick={() => handleStatusUpdate(report.id || report._id, 'resolved')}
-                          className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-bold rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors shadow-sm"
+                          className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-bold rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors"
                         >
                           <CheckCircleIcon className="w-3 h-3 mr-1" />
                           Resolve
                         </button>
                         <button
                           onClick={() => handleStatusUpdate(report.id || report._id, 'dismissed')}
-                          className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-bold rounded-md text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors shadow-sm"
+                          className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-bold rounded-md text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors"
                         >
                           <XMarkIcon className="w-3 h-3 mr-1" />
                           Dismiss
@@ -549,14 +544,14 @@ const ManageReports = () => {
                       <>
                         <button
                           onClick={() => handleStatusUpdate(report.id || report._id, 'resolved')}
-                          className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-bold rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors shadow-sm"
+                          className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-bold rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors"
                         >
                           <CheckCircleIcon className="w-3 h-3 mr-1" />
                           Resolve
                         </button>
                         <button
                           onClick={() => handleStatusUpdate(report.id || report._id, 'dismissed')}
-                          className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-bold rounded-md text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors shadow-sm"
+                          className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-bold rounded-md text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors"
                         >
                           <XMarkIcon className="w-3 h-3 mr-1" />
                           Dismiss
@@ -567,7 +562,7 @@ const ManageReports = () => {
                     {/* Management and View Buttons */}
                     <button
                       onClick={() => handleManageReport(report)}
-                      className="inline-flex items-center px-4 py-2 border border-emerald-300 text-sm font-bold rounded-md text-emerald-700 bg-emerald-50 hover:bg-emerald-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-colors shadow-sm"
+                      className="inline-flex items-center px-4 py-2 border border-emerald-300 text-sm font-bold rounded-md text-emerald-700 bg-emerald-50 hover:bg-emerald-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-colors"
                     >
                       <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
@@ -578,7 +573,7 @@ const ManageReports = () => {
                     
                     <button
                       onClick={() => handleViewReport(report)}
-                      className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-bold rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-colors shadow-sm"
+                      className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-bold rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-colors"
                     >
                       <EyeIcon className="w-4 h-4 mr-2" />
                       View

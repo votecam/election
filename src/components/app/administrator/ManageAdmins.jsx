@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import apiService from '../../../services/apiService';
 
 const ManageAdmins = () => {
   const [admins, setAdmins] = useState([]);
@@ -119,7 +118,6 @@ const ManageAdmins = () => {
   // Handle view admin details
   const handleViewAdmin = (admin) => {
     // This would open a view modal or navigate to a details page
-    console.log('View admin:', admin);
     // For now, we'll show an alert with admin details
     alert(`Administrator Details:\n\nName: ${admin.name}\nEmail: ${admin.email}\nRole: ${admin.role}\nStatus: ${admin.status}\nCreated: ${formatDate(admin.createdAt)}\nLast Login: ${formatDate(admin.lastLogin)}`);
   };
@@ -127,7 +125,6 @@ const ManageAdmins = () => {
   // Handle edit admin
   const handleEditAdmin = (admin) => {
     // This would open an edit modal or navigate to an edit page
-    console.log('Edit admin:', admin);
     // For now, we'll show an alert
     alert(`Edit functionality for ${admin.name} would be implemented here.`);
   };
@@ -357,7 +354,7 @@ const ManageAdmins = () => {
       {/* Delete Confirmation Modal */}
       {showDeleteConfirmation && (
         <div className="fixed inset-0 z-[1000] flex items-center justify-center" style={{ backgroundColor: 'rgba(0, 0, 0, 0.5)' }}>
-          <div className="bg-white rounded-lg shadow-xl w-full max-w-md mx-4 overflow-hidden" style={{ pointerEvents: 'auto' }}>
+          <div className="bg-white rounded-lg w-full max-w-md mx-4 overflow-hidden" style={{ pointerEvents: 'auto' }}>
             {/* Header */}
             <div className="bg-white px-4 pt-5 pb-4 sm:p-6">
               <div className="sm:flex sm:items-start">
@@ -381,14 +378,14 @@ const ManageAdmins = () => {
             <div className="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
               <button 
                 type="button" 
-                className="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm"
+                className="w-full inline-flex justify-center rounded-md border border-transparent px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm"
                 onClick={confirmDeleteAdmin}
               >
                 Delete
               </button>
               <button 
                 type="button" 
-                className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
+                className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
                 onClick={cancelDeleteAdmin}
               >
                 Cancel

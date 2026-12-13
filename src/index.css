@@ -1,12 +1,16 @@
 @import "tailwindcss";
 
-@layer base {
-  html {
-    font-family: 'Darker Grotesque', sans-serif;
-  }
-  
-  body {
-    font-family: 'Darker Grotesque', sans-serif;
-  }
+@theme {
+  --font-sans: "Google Sans", system-ui, sans-serif;
 }
 
+@layer base {
+  html,
+  body,
+  button,
+  input,
+  select,
+  textarea {
+    font-family: "Google Sans", system-ui, sans-serif;
+  }
+}
