@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import apiService from '../../../services/apiService';
 import FeedbackExportModal from './FeedbackExportModal';
 import Icon from '../../common/Icon';
+import Pagination from '../../common/Pagination';
 import SearchInput from '../../common/SearchInput';
 
 // Skeleton feedback item component
@@ -269,87 +270,18 @@ const Feedback = () => {
         ) : null}
         
         {/* Pagination */}
-        {!loading && !error && pagination.pages > 1 && (
-          <div className="mt-3 bg-gray-50 px-5 py-3 border border-gray-100 rounded-sm flex items-center justify-between">
-            <div className="flex-1 flex justify-between sm:hidden">
-              <button
-                onClick={() => handlePageChange(pagination.page - 1)}
-                disabled={pagination.page === 1}
-                className={`relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium ${
-                  pagination.page === 1 ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'bg-white text-gray-700 hover:bg-gray-50'
-                }`}
-              >
-                Previous
-              </button>
-              <button
-                onClick={() => handlePageChange(pagination.page + 1)}
-                disabled={pagination.page === pagination.pages}
-                className={`ml-3 relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium ${
-                  pagination.page === pagination.pages ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'bg-white text-gray-700 hover:bg-gray-50'
-                }`}
-              >
-                Next
-              </button>
-            </div>
-            <div className="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
-              <div>
-                <p className="text-sm text-gray-700">
-                  Showing <span className="font-medium">{(pagination.page - 1) * pagination.limit + 1}</span> to{' '}
-                  <span className="font-medium">
-                    {Math.min(pagination.page * pagination.limit, pagination.total)}
-                  </span> of{' '}
-                  <span className="font-medium">{pagination.total}</span> results
-                </p>
-              </div>
-              <div>
-                <nav className="relative z-0 inline-flex -space-x-px" aria-label="Pagination">
-                  <button
-                    onClick={() => handlePageChange(pagination.page - 1)}
-                    disabled={pagination.page === 1}
-                    className={`relative inline-flex items-center px-2 py-2 border border-gray-300 bg-white text-sm font-medium ${
-                      pagination.page === 1 ? 'text-gray-300 cursor-not-allowed' : 'text-gray-500 hover:bg-gray-50'
-                    }`}
-                  >
-                    <span className="sr-only">Previous</span>
-                    <Icon name="chevron-left" className="h-5 w-5" />
-                  </button>
-                  
-                  {/* Page numbers */}
-                  {[...Array(pagination.pages).keys()].map(page => (
-                    <button
-                      key={page + 1}
-                      onClick={() => handlePageChange(page + 1)}
-                      className={`relative inline-flex items-center px-4 py-2 border ${
-                        pagination.page === page + 1
-                          ? 'z-10 bg-emerald-50 border-emerald-500 text-emerald-600'
-                          : 'bg-white border-gray-300 text-gray-500 hover:bg-gray-50'
-                      } text-sm font-medium`}
-                    >
-                      {page + 1}
-                    </button>
-                  ))}
-                  
-                  <button
-                    onClick={() => handlePageChange(pagination.page + 1)}
-                    disabled={pagination.page === pagination.pages}
-                    className={`relative inline-flex items-center px-2 py-2 border border-gray-300 bg-white text-sm font-medium ${
-                      pagination.page === pagination.pages ? 'text-gray-300 cursor-not-allowed' : 'text-gray-500 hover:bg-gray-50'
-                    }`}
-                  >
-                    <span className="sr-only">Next</span>
-                    <Icon name="chevron-right" className="h-5 w-5" />
-                  </button>
-                </nav>
-              </div>
-            </div>
-          </div>
+        {!loading && !error && filteredFeedback.length > 0 && (
+          <Pagination
+            page={pagination.page}
+            totalPages={pagination.pages}
+            totalItems={pagination.total}
+            pageSize={pagination.limit}
+            onPageChange={handlePageChange}
+            variant="standalone"
+          />
         )}
         
-        {!loading && !error && filteredFeedback.length > 0 && pagination.pages <= 1 && (
-          <div className="mt-3 bg-gray-50 px-5 py-3 border border-gray-100 rounded-sm text-sm text-gray-500">
-            Showing {filteredFeedback.length} of {pagination.total} feedback items
-          </div>
-        )}
+
       </div>
 
       {/* Export Modal */}

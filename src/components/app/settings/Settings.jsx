@@ -71,7 +71,7 @@ const Settings = () => {
           ...prev,
           electionDate: new Date(setting.date).toISOString().split('T')[0],
           displayYear: setting.year.toString(),
-          electionCategory: setting.election_category.toLowerCase(),
+          electionCategory: String(setting.election_category || setting.electionCategory || '').toLowerCase(),
           countdownEnabled: true
         }));
       }
@@ -287,12 +287,11 @@ const Settings = () => {
 
   if (loading) {
     return (
-      <div className="w-full">
+      <div className="w-full max-w-5xl mx-auto">
         <header className="mb-6">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
               <div className="h-8 w-48 bg-gray-200 rounded animate-pulse"></div>
-              <div className="h-0.5 w-32 bg-gray-200 rounded-sm mt-2 animate-pulse"></div>
               <div className="h-4 w-64 bg-gray-200 rounded mt-1 animate-pulse"></div>
             </div>
             <div className="h-10 w-32 bg-gray-200 rounded animate-pulse"></div>
@@ -300,11 +299,8 @@ const Settings = () => {
         </header>
 
         <div className="grid grid-cols-1 gap-6">
-          <div className="bg-white rounded-md border border-gray-200">
-            <div className="px-6 py-4 bg-gray-50 border-b border-gray-200">
-              <div className="h-6 w-32 bg-gray-200 rounded animate-pulse"></div>
-            </div>
-            <div className="p-6 space-y-4">
+          <div className="bg-white rounded-sm border border-gray-200">
+            <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <div className="h-4 w-24 bg-gray-200 rounded animate-pulse mb-1"></div>
                 <div className="h-10 w-full bg-gray-200 rounded animate-pulse"></div>
@@ -328,54 +324,49 @@ const Settings = () => {
   }
 
   return (
-    <div className="w-full">
+    <div className="w-full max-w-5xl mx-auto">
       {/* Include the animation keyframes */}
       <style>{dropdownAnimationStyle}</style>
       
       <header className="mb-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-gray-800">System Settings</h1>
-            <p className="text-gray-600 text-base sm:text-lg mt-1">Manage application preferences and configurations</p>
+            <h1 className="text-3xl font-bold text-gray-900">System Settings</h1>
+            <p className="text-base text-gray-600 mt-3">Set the election date, category, display year and logo shown in the app</p>
           </div>
           <Link
             to="/app/settings/manage"
-            className="w-full sm:w-auto px-4 sm:px-6 py-2.5 border border-transparent text-sm font-medium rounded-none text-white focus:outline-none focus:ring-1 focus:ring-offset-1 transition-all duration-300 text-center"
-            style={{ 
-              background: "linear-gradient(to right, #00694B, #005941)",
-              "--tw-ring-color": "#00694B" 
-            }}
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 h-10 px-4 rounded-lg border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50"
           >
+            <Icon name="settings" className="h-4 w-4" />
             Manage Settings
           </Link>
         </div>
       </header>
 
       {error && (
-        <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-md">
+        <div className="mb-4 flex items-center gap-2 rounded-sm border border-red-200 bg-white px-4 py-3 text-sm">
           <p className="text-red-600">{error}</p>
         </div>
       )}
 
       {successMessage && (
-        <div className="mb-4 p-4 bg-green-50 border border-green-200 rounded-md">
-          <p className="text-green-600">{successMessage}</p>
+        <div className="mb-4 flex items-center gap-2 rounded-sm border border-emerald-200 bg-white px-4 py-3 text-sm">
+          <img src="/images/check.png" alt="" className="h-4 w-4" />
+          <p className="text-emerald-700">{successMessage}</p>
         </div>
       )}
       
       <div className="grid grid-cols-1 gap-6">
         {/* Election Settings - New Section */}
-        <div className="bg-white rounded-md border border-gray-200 mb-16" style={{ overflow: 'visible' }}>
-          <div className="px-6 py-4 bg-gray-50 border-b border-gray-200">
-            <h2 className="text-xl font-semibold text-gray-800">Election Settings</h2>
-          </div>
-          <div className="p-6 space-y-4" style={{ overflow: 'visible' }}> 
+        <div className="bg-white rounded-sm border border-gray-200" style={{ overflow: 'visible' }}>
+          <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6" style={{ overflow: 'visible' }}>
             <div>
-              <label htmlFor="election-date" className="block text-base font-semibold text-gray-700 mb-1">
+              <label htmlFor="election-date" className="block text-base font-semibold text-gray-700 mb-2">
                 Election Date
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                   <Icon name="calendar" className="h-5 w-5 text-gray-600" />
                 </div>
                 <div className="absolute inset-y-2 left-12 w-px bg-gray-300"></div>
@@ -397,11 +388,11 @@ const Settings = () => {
             
             {/* Election Category - Custom Dropdown */}
             <div>
-              <label htmlFor="election-category" className="block text-base font-semibold text-gray-700 mb-1">
+              <label htmlFor="election-category" className="block text-base font-semibold text-gray-700 mb-2">
                 Election Category
               </label>
               <div className="relative" ref={categoryRef}>
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                   <Icon name="scale" className="h-5 w-5 text-gray-600" />
                 </div>
                 
@@ -435,7 +426,7 @@ const Settings = () => {
                      settings.electionCategory === 'parliamentary' ? 'parliamentary' : 
                      'Select Category'}
                   </span>
-                  <Icon name="chevron-down" />
+                  <Icon name="chevron-down" className="h-4 w-4 text-gray-500" />
                 </div>
                 
                 {categoryOpen && (
@@ -488,12 +479,12 @@ const Settings = () => {
             </div>
             
             {/* Display Year - Custom Dropdown */}
-            <div className="mb-10">
-              <label htmlFor="display-year" id="display-year-label" className="block text-base font-semibold text-gray-700 mb-1">
+            <div>
+              <label htmlFor="display-year" id="display-year-label" className="block text-base font-semibold text-gray-700 mb-2">
                 Display Year
               </label>
               <div className="relative" ref={yearRef}>
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                   <Icon name="clipboard" className="h-5 w-5 text-gray-600" />
                 </div>
                 
@@ -520,7 +511,7 @@ const Settings = () => {
                   <span className={settings.displayYear ? "text-gray-900 font-medium" : "text-gray-500"}>
                     {settings.displayYear || "Select Year"}
                   </span>
-                  <Icon name="chevron-down" />
+                  <Icon name="chevron-down" className="h-4 w-4 text-gray-500" />
                 </div>
                 
                 {yearOpen && (
@@ -569,12 +560,12 @@ const Settings = () => {
             </div>
 
             {/* File Upload */}
-            <div className="mb-10">
-              <label htmlFor="file_upload" className="block text-base font-semibold text-gray-700 mb-1">
+            <div>
+              <label htmlFor="file_upload" className="block text-base font-semibold text-gray-700 mb-2">
                 Upload Logo <span className="text-red-500">*</span>
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                   <Icon name="image" className="h-6 w-6 text-gray-600" />
                 </div>
                 
@@ -601,11 +592,7 @@ const Settings = () => {
             </div>
           
           </div>
-        </div>
-     
-       
-        {/* Save Settings Button */}
-        <div className="flex justify-end">
+          <div className="flex justify-end border-t border-gray-200 px-6 py-4">
           <button
             type="button"
             onClick={addSettings}
@@ -617,6 +604,7 @@ const Settings = () => {
           >
             Add Settings
           </button>
+          </div>
         </div>
       </div>
     </div>

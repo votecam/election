@@ -1,24 +1,13 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import ViewReportModal from './ViewReportModal';
 import Icon from '../../../common/Icon';
+import Pagination from '../../../common/Pagination';
 import StatusBadge from '../../../common/StatusBadge';
 import PriorityBadge from '../../../common/PriorityBadge';
 import t from '../../../common/tableStyles';
 
 const ITEMS_PER_PAGE = 10;
 
-// Page numbers with gaps: 1 … 4 5 6 … 12
-const pageList = (current, total) => {
-  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
-  const pages = [1];
-  const from = Math.max(2, current - 1);
-  const to = Math.min(total - 1, current + 1);
-  if (from > 2) pages.push('…');
-  for (let i = from; i <= to; i++) pages.push(i);
-  if (to < total - 1) pages.push('…');
-  pages.push(total);
-  return pages;
-};
 
 const formatDate = (dateString) => {
   if (!dateString) return '—';
@@ -64,15 +53,6 @@ const ReportsTable = ({ filteredReports, loading, error, renderActions, showRepo
     setSelectedReport(report);
     setIsViewModalOpen(true);
   };
-
-  const pageButton = (active, disabled) =>
-    `inline-flex h-8 min-w-[2rem] items-center justify-center px-2.5 text-sm font-medium rounded-sm border transition-colors ${
-      active
-        ? 'text-white bg-emerald-600 border-emerald-600'
-        : disabled
-          ? 'text-gray-300 bg-white border-gray-200 cursor-not-allowed'
-          : 'text-gray-700 bg-white border-gray-200 hover:bg-gray-50'
-    }`;
 
   return (
     <>
@@ -185,61 +165,14 @@ const ReportsTable = ({ filteredReports, loading, error, renderActions, showRepo
         )}
 
         {/* Pagination footer, always shown */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-200 px-4 py-3 text-sm text-gray-600">
-          <div className="flex items-center gap-3">
-            <span>
-              {filteredReports.length === 0
-                ? 'No reports'
-                : `Showing ${startIndex + 1}–${Math.min(endIndex, filteredReports.length)} of ${filteredReports.length}`}
-            </span>
-            <label className="flex items-center gap-2 text-gray-500">
-              <span className="hidden sm:inline">Rows per page</span>
-              <span className="relative">
-                <select
-                  value={pageSize}
-                  onChange={(e) => { setPageSize(Number(e.target.value)); setCurrentPage(1); }}
-                  className="appearance-none rounded-sm border border-gray-200 bg-white py-1 pl-2.5 pr-7 text-sm text-gray-700 cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                >
-                  {[10, 25, 50].map(n => <option key={n} value={n}>{n}</option>)}
-                </select>
-                <Icon name="chevron-down" className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-500" />
-              </span>
-            </label>
-          </div>
-
-          <nav className="flex items-center gap-1" aria-label="Pagination">
-            <button
-              onClick={() => setCurrentPage(Math.max(1, activePage - 1))}
-              disabled={activePage === 1}
-              className={pageButton(false, activePage === 1)}
-              aria-label="Previous page"
-            >
-              <Icon name="chevron-left" className="h-4 w-4" />
-            </button>
-            {pageList(activePage, totalPages).map((page, i) =>
-              page === '…' ? (
-                <span key={`gap-${i}`} className="px-1.5 text-gray-400">…</span>
-              ) : (
-                <button
-                  key={page}
-                  onClick={() => setCurrentPage(page)}
-                  className={pageButton(page === activePage, false)}
-                  aria-current={page === activePage ? 'page' : undefined}
-                >
-                  {page}
-                </button>
-              )
-            )}
-            <button
-              onClick={() => setCurrentPage(Math.min(totalPages, activePage + 1))}
-              disabled={activePage === totalPages}
-              className={pageButton(false, activePage === totalPages)}
-              aria-label="Next page"
-            >
-              <Icon name="chevron-right" className="h-4 w-4" />
-            </button>
-          </nav>
-        </div>
+        <Pagination
+          page={activePage}
+          totalPages={totalPages}
+          totalItems={filteredReports.length}
+          pageSize={pageSize}
+          onPageChange={setCurrentPage}
+          onPageSizeChange={(n) => { setPageSize(n); setCurrentPage(1); }}
+        />
       </div>
 
       <ViewReportModal

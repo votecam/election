@@ -152,7 +152,7 @@ const UploadGuide = () => {
               Guide Title <span className="text-red-600">*</span>
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                 <Icon name="type" className="h-6 w-6 text-gray-600" />
               </div>
               {/* Vertical separator line */}

@@ -484,7 +484,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
                 Candidate Name <span className="text-red-600">*</span>
               </label>
                     <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                         <Icon name="user" className="h-6 w-6 text-gray-600" />
                       </div>
                       
@@ -515,7 +515,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
                 Position <span className="text-red-600">*</span>
               </label>
                     <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                         <Icon name="briefcase" className="h-6 w-6 text-gray-600" />
                       </div>
                       
@@ -556,7 +556,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
                     Party
                   </label>
                   <div className="relative" ref={partyDropdownRef}>
-                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                       <Icon name="flag" className="h-6 w-6 text-gray-600" />
                     </div>
                     
@@ -734,7 +734,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
                     Election Type <span className="text-red-600">*</span>
                   </label>
                   <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                       <Icon name="calendar-check" className="h-6 w-6 text-gray-600" />
                     </div>
                     

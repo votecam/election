@@ -4,6 +4,7 @@ import EditCentreModal from './EditCentreModal';
 import apiService from '../../../services/apiService';
 import axios from 'axios';
 import Icon from '../../common/Icon';
+import Pagination from '../../common/Pagination';
 import SearchInput from '../../common/SearchInput';
 
 // Create an axios instance with the correct base URL
@@ -630,121 +631,13 @@ const ManageCentre = () => {
               </table>
             
               {/* Pagination */}
-              <div className="bg-gray-50 px-3 sm:px-6 py-3 sm:py-4 flex items-center justify-between border-t border-gray-200">
-                <div className="flex-1 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-0">
-                  <div>
-                    <p className="text-xs sm:text-sm text-gray-700">
-                      Showing <span className="font-medium">{(pagination.page - 1) * pagination.limit + 1}</span> to{' '}
-                      <span className="font-medium">
-                        {Math.min(pagination.page * pagination.limit, pagination.total)}
-                      </span> of{' '}
-                      <span className="font-medium">{pagination.total}</span> results
-                    </p>
-                  </div>
-                  <div>
-                    <nav className="relative z-0 inline-flex" aria-label="Pagination">
-                      <button 
-                        disabled={pagination.page === 1}
-                        onClick={() => handlePageChange(pagination.page - 1)}
-                        className={`relative inline-flex items-center px-2 sm:px-3 py-1.5 sm:py-2 rounded-l-md border border-gray-300 bg-white text-xs sm:text-sm font-medium ${
-                          pagination.page === 1 
-                            ? 'text-gray-500 opacity-50 cursor-not-allowed' 
-                            : 'text-gray-700 hover:bg-gray-50'
-                        }`}
-                      >
-                        <span className="sr-only">Previous</span>
-                        <Icon name="chevron-left" className="h-4 w-4 sm:h-5 sm:w-5" />
-                      </button>
-                      
-                      {/* Generate page buttons with ellipsis for large ranges */}
-                      {(() => {
-                        // Function to generate page number buttons
-                        const renderPageButton = (pageNum) => (
-                          <button
-                            key={pageNum}
-                            onClick={() => handlePageChange(pageNum)}
-                            className={`relative inline-flex items-center px-3 sm:px-4 py-1.5 sm:py-2 border ${
-                              pagination.page === pageNum
-                                ? 'border-emerald-500 bg-emerald-50 text-emerald-600'
-                                : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50'
-                            } text-xs sm:text-sm font-medium`}
-                          >
-                            {pageNum}
-                          </button>
-                        );
-                        
-                        // Calculate which page buttons to show
-                        const pageButtons = [];
-                        
-                        if (pagination.pages <= 7) {
-                          // If 7 or fewer pages, show all
-                          for (let i = 1; i <= pagination.pages; i++) {
-                            pageButtons.push(renderPageButton(i));
-                          }
-                        } else {
-                          // Always show first page
-                          pageButtons.push(renderPageButton(1));
-                          
-                          // Show dots if current page is > 3
-                          if (pagination.page > 3) {
-                            pageButtons.push(
-                              <span key="ellipsis1" className="relative inline-flex items-center px-3 sm:px-4 py-1.5 sm:py-2 border border-gray-300 bg-white">
-                                ...
-                              </span>
-                            );
-                          }
-                          
-                          // Calculate start and end of middle pages
-                          let startPage = Math.max(2, pagination.page - 1);
-                          let endPage = Math.min(pagination.pages - 1, pagination.page + 1);
-                          
-                          // Adjust if at the beginning
-                          if (pagination.page <= 3) {
-                            endPage = Math.min(5, pagination.pages - 1);
-                          }
-                          
-                          // Adjust if at the end
-                          if (pagination.page >= pagination.pages - 2) {
-                            startPage = Math.max(2, pagination.pages - 4);
-                          }
-                          
-                          // Add middle page buttons
-                          for (let i = startPage; i <= endPage; i++) {
-                            pageButtons.push(renderPageButton(i));
-                          }
-                          
-                          // Show dots if current page is < (pages - 2)
-                          if (pagination.page < pagination.pages - 2) {
-                            pageButtons.push(
-                              <span key="ellipsis2" className="relative inline-flex items-center px-3 sm:px-4 py-1.5 sm:py-2 border border-gray-300 bg-white">
-                                ...
-                              </span>
-                            );
-                          }
-                          
-                          // Always show last page
-                          pageButtons.push(renderPageButton(pagination.pages));
-                        }
-                        
-                        return pageButtons;
-                      })()}
-                      
-                      <button 
-                        disabled={pagination.page === pagination.pages}
-                        onClick={() => handlePageChange(pagination.page + 1)}
-                        className={`relative inline-flex items-center px-2 sm:px-3 py-1.5 sm:py-2 rounded-r-md border border-gray-300 bg-white text-xs sm:text-sm font-medium ${
-                          pagination.page === pagination.pages 
-                            ? 'text-gray-500 opacity-50 cursor-not-allowed' 
-                            : 'text-gray-700 hover:bg-gray-50'
-                        }`}
-                      >
-                        <span className="sr-only">Next</span>
-                        <Icon name="chevron-right" className="h-4 w-4 sm:h-5 sm:w-5" />
-                      </button>
-                    </nav>
-                  </div>
-                </div>
-              </div>
+              <Pagination
+                page={pagination.page}
+                totalPages={pagination.pages}
+                totalItems={pagination.total}
+                pageSize={pagination.limit}
+                onPageChange={handlePageChange}
+              />
             </div>
           </div>
         </div>

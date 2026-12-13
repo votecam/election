@@ -323,7 +323,7 @@ const RegisterCentre = () => {
                 Region
               </label>
               <div className="relative" ref={regionRef}>
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                   <Icon name="map" className="h-6 w-6 text-gray-600" />
                 </div>
                 
@@ -392,7 +392,7 @@ const RegisterCentre = () => {
                 Municipalities
               </label>
               <div className="relative" ref={municipalitiesRef}>
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                   <Icon name="landmark" className="h-6 w-6 text-gray-600" />
                 </div>
                 
@@ -461,7 +461,7 @@ const RegisterCentre = () => {
                 Subdivision
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                   <Icon name="building" className="h-6 w-6 text-gray-600" />
                 </div>
                 
@@ -486,7 +486,7 @@ const RegisterCentre = () => {
                 Department
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                   <Icon name="briefcase" className="h-6 w-6 text-gray-600" />
                 </div>
                 
@@ -511,7 +511,7 @@ const RegisterCentre = () => {
                 Contact Number
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                   <Icon name="phone" className="h-6 w-6 text-gray-600" />
                 </div>
                 
@@ -542,7 +542,7 @@ const RegisterCentre = () => {
                 Wait Time
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                   <Icon name="clock" className="h-6 w-6 text-gray-600" />
                 </div>
                 
@@ -567,7 +567,7 @@ const RegisterCentre = () => {
                 Responsible Person
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                   <Icon name="user" className="h-6 w-6 text-gray-600" />
                 </div>
                 
@@ -642,7 +642,7 @@ const RegisterCentre = () => {
                   From
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                     <Icon name="clock" className="h-6 w-6 text-gray-600" />
                   </div>
                   
@@ -666,7 +666,7 @@ const RegisterCentre = () => {
                   To
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                     <Icon name="clock" className="h-6 w-6 text-gray-600" />
                   </div>
                   

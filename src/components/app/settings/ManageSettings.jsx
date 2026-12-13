@@ -4,6 +4,7 @@ import apiService from '../../../services/apiService';
 import ViewSettingsModal from './ViewSettingsModal';
 import EditSettingsModal from './EditSettingsModal';
 import Icon from '../../common/Icon';
+import Pagination from '../../common/Pagination';
 import SearchInput from '../../common/SearchInput';
 
 const ManageSettings = () => {
@@ -17,6 +18,7 @@ const ManageSettings = () => {
   const [activeMenu, setActiveMenu] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
+  const [totalItems, setTotalItems] = useState(0);
   const itemsPerPage = 10;
   const [selectedSetting, setSelectedSetting] = useState(null);
   const [isViewModalOpen, setIsViewModalOpen] = useState(false);
@@ -49,6 +51,7 @@ const ManageSettings = () => {
       if (response.status === 'success') {
         setSettings(response.data.settings);
         setTotalPages(Math.ceil(response.data.total / itemsPerPage));
+        setTotalItems(response.data.total || 0);
         setError(null);
       } else {
         setError('Failed to fetch settings');
@@ -67,7 +70,7 @@ const ManageSettings = () => {
   };
 
   const filteredSettings = settings.filter(setting =>
-    setting.election_category.toLowerCase().includes(searchTerm.toLowerCase())
+    String(setting.election_category || '').toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const handleMenuClick = (id, event) => {
@@ -143,17 +146,14 @@ const ManageSettings = () => {
       <header className="mb-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-gray-800">Manage Settings</h1>
-            <p className="text-gray-600 text-base sm:text-lg mt-1">View and manage all election settings</p>
+            <h1 className="text-3xl font-bold text-gray-900">Manage Settings</h1>
+            <p className="text-base text-gray-600 mt-3">View and manage all election settings</p>
           </div>
           <Link
             to="/app/settings"
-            className="w-full sm:w-auto px-4 sm:px-6 py-2.5 border border-transparent text-sm font-medium rounded-none text-white focus:outline-none focus:ring-1 focus:ring-offset-1 transition-all duration-300 text-center"
-            style={{ 
-              background: "linear-gradient(to right, #00694B, #005941)",
-              "--tw-ring-color": "#00694B" 
-            }}
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 h-10 px-4 rounded-lg border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50"
           >
+            <Icon name="chevron-left" className="h-4 w-4" />
             Back to Settings
           </Link>
         </div>
@@ -263,47 +263,14 @@ const ManageSettings = () => {
             </table>
           </div>
 
-          {totalPages > 1 && (
-            <div className="mt-4 flex justify-between items-center">
-              <div className="text-sm text-gray-700">
-                Showing <span className="font-medium">{(currentPage - 1) * itemsPerPage + 1}</span> to{' '}
-                <span className="font-medium">
-                  {Math.min(currentPage * itemsPerPage, filteredSettings.length)}
-                </span> of{' '}
-                <span className="font-medium">{filteredSettings.length}</span> results
-              </div>
-              <nav className="relative z-0 inline-flex rounded-md -space-x-px">
-                <button
-                  onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
-                  disabled={currentPage === 1}
-                  className="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  <span className="sr-only">Previous</span>
-                  <Icon name="chevron-left" className="h-5 w-5" />
-                </button>
-                {[...Array(totalPages)].map((_, i) => (
-                  <button
-                    key={i + 1}
-                    onClick={() => setCurrentPage(i + 1)}
-                    className={`relative inline-flex items-center px-4 py-2 border text-sm font-medium ${
-                      currentPage === i + 1
-                        ? 'z-10 bg-emerald-50 border-emerald-500 text-emerald-600'
-                        : 'bg-white border-gray-300 text-gray-500 hover:bg-gray-50'
-                    }`}
-                  >
-                    {i + 1}
-                  </button>
-                ))}
-                <button
-                  onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
-                  disabled={currentPage === totalPages}
-                  className="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  <span className="sr-only">Next</span>
-                  <Icon name="chevron-right" className="h-5 w-5" />
-                </button>
-              </nav>
-            </div>
+          {settings.length > 0 && (
+            <Pagination
+              page={currentPage}
+              totalPages={totalPages}
+              totalItems={totalItems}
+              pageSize={itemsPerPage}
+              onPageChange={setCurrentPage}
+            />
           )}
         </div>
       </div>

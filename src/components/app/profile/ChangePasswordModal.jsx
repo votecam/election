@@ -187,7 +187,7 @@ const ChangePasswordModal = ({ isOpen, onClose }) => {
                       Current Password
                     </label>
                     <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                         <Icon name="lock" className="h-5 w-5 text-gray-600" />
                       </div>
                       <div className="absolute inset-y-2 left-12 w-px bg-gray-300"></div>
@@ -224,7 +224,7 @@ const ChangePasswordModal = ({ isOpen, onClose }) => {
                       New Password
                     </label>
                     <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                         <Icon name="lock" className="h-5 w-5 text-gray-600" />
                       </div>
                       <div className="absolute inset-y-2 left-12 w-px bg-gray-300"></div>
@@ -263,7 +263,7 @@ const ChangePasswordModal = ({ isOpen, onClose }) => {
                       Confirm New Password
                     </label>
                     <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                         <Icon name="shield-check" className="h-5 w-5 text-gray-600" />
                       </div>
                       <div className="absolute inset-y-2 left-12 w-px bg-gray-300"></div>

@@ -183,7 +183,7 @@ const EditCentreModal = ({ isOpen, onClose, centre, onSave }) => {
                       Region*
                     </label>
                     <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                         <Icon name="building" className="h-6 w-6 text-gray-600" />
                       </div>
                       
@@ -208,7 +208,7 @@ const EditCentreModal = ({ isOpen, onClose, centre, onSave }) => {
                       Municipality*
                     </label>
                     <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                         <Icon name="landmark" className="h-6 w-6 text-gray-600" />
                       </div>
                       
@@ -241,7 +241,7 @@ const EditCentreModal = ({ isOpen, onClose, centre, onSave }) => {
                       Subdivision*
                     </label>
                     <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                         <Icon name="building" className="h-6 w-6 text-gray-600" />
                       </div>
                       
@@ -266,7 +266,7 @@ const EditCentreModal = ({ isOpen, onClose, centre, onSave }) => {
                       Department*
                     </label>
                     <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                         <Icon name="briefcase" className="h-6 w-6 text-gray-600" />
                       </div>
                       
@@ -291,7 +291,7 @@ const EditCentreModal = ({ isOpen, onClose, centre, onSave }) => {
                       Description/Address*
                     </label>
                     <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                         <Icon name="map-pin" className="h-6 w-6 text-gray-600" />
                       </div>
                       
@@ -324,7 +324,7 @@ const EditCentreModal = ({ isOpen, onClose, centre, onSave }) => {
                       Wait Time
                     </label>
                     <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                         <Icon name="clock" className="h-6 w-6 text-gray-600" />
                       </div>
                       
@@ -348,7 +348,7 @@ const EditCentreModal = ({ isOpen, onClose, centre, onSave }) => {
                       Contact Number
                     </label>
                     <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                         <Icon name="phone" className="h-6 w-6 text-gray-600" />
                       </div>
                       
@@ -372,7 +372,7 @@ const EditCentreModal = ({ isOpen, onClose, centre, onSave }) => {
                       Responsible Person*
                     </label>
                     <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                         <Icon name="user" className="h-6 w-6 text-gray-600" />
                       </div>
                       
@@ -402,7 +402,7 @@ const EditCentreModal = ({ isOpen, onClose, centre, onSave }) => {
                           From
                         </label>
                         <div className="relative">
-                          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                          <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                             <Icon name="clock" className="h-6 w-6 text-gray-600" />
                           </div>
                           
@@ -424,7 +424,7 @@ const EditCentreModal = ({ isOpen, onClose, centre, onSave }) => {
                           To
                         </label>
                         <div className="relative">
-                          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                          <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
                             <Icon name="clock" className="h-6 w-6 text-gray-600" />
                           </div>
                           

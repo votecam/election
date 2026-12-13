@@ -400,7 +400,7 @@ const RegisterCandidate = () => {
           Full Name <span className="text-red-600">*</span>
         </label>
         <div className="relative">
-          <div className="absolute inset-y-0 left-0 pl-3 pt-1 flex items-center pointer-events-none">
+          <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
             <Icon name="user" className="h-6 w-6 text-gray-600" />
           </div>
           {/* Vertical separator line */}
@@ -430,11 +430,11 @@ const RegisterCandidate = () => {
           Region <span className="text-red-600">*</span>
         </label>
         <div className="relative">
-          <div className="absolute inset-y-0 left-0 pl-3 pt-1 flex items-center pointer-events-none">
+          <div className="absolute inset-y-0 left-0 flex w-12 items-center justify-center pointer-events-none">
             <Icon name="map-pin" className="h-6 w-6 text-gray-600" />
           </div>
           {/* Vertical separator line */}
-          <div className="absolute inset-y-4 left-12 w-px bg-gray-300"></div>
+          <div className="absolute inset-y-2 left-12 w-px bg-gray-300"></div>
           <input
             type="text"
             name="region"

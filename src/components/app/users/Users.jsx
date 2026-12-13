@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import apiService from '../../../services/apiService';
 import jsPDF from 'jspdf';
 import Icon from '../../common/Icon';
+import Pagination from '../../common/Pagination';
 import StatusBadge from '../../common/StatusBadge';
 import SearchInput from '../../common/SearchInput';
 
@@ -446,17 +447,17 @@ const Users = () => {
         </div>
 
         {/* Users Table */}
-        <div className="bg-white rounded-sm border border-gray-200 overflow-hidden">
+        <div className="bg-white rounded-sm border border-gray-200">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
+            <table className="w-full min-w-[860px] divide-y divide-gray-200">
               <thead>
                 <tr>
-                  <th scope="col" className="px-3 py-3 text-left w-16 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                  <th scope="col" className="px-4 py-3 text-left w-12 text-xs font-semibold uppercase tracking-wide text-gray-500">
                     #
                   </th>
                   <th 
                     scope="col" 
-                    className="px-6 py-3 text-left cursor-pointer hover:bg-gray-200 transition-colors text-xs font-semibold uppercase tracking-wide text-gray-500"
+                    className="px-4 py-3 text-left cursor-pointer hover:text-gray-700 transition-colors text-xs font-semibold uppercase tracking-wide text-gray-500"
                     onClick={() => handleSort('name')}
                   >
                     <div className="flex items-center space-x-2">
@@ -466,7 +467,7 @@ const Users = () => {
                   </th>
                   <th 
                     scope="col" 
-                    className="px-6 py-3 text-left cursor-pointer hover:bg-gray-200 transition-colors text-xs font-semibold uppercase tracking-wide text-gray-500"
+                    className="px-4 py-3 text-left cursor-pointer hover:text-gray-700 transition-colors text-xs font-semibold uppercase tracking-wide text-gray-500"
                     onClick={() => handleSort('email')}
                   >
                     <div className="flex items-center space-x-2">
@@ -474,12 +475,12 @@ const Users = () => {
                       <SortIcon field="email" />
                     </div>
                   </th>
-                  <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                  <th scope="col" className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
                     Phone
                   </th>
                   <th 
                     scope="col" 
-                    className="px-6 py-3 text-left cursor-pointer hover:bg-gray-200 transition-colors text-xs font-semibold uppercase tracking-wide text-gray-500"
+                    className="px-4 py-3 text-left cursor-pointer hover:text-gray-700 transition-colors text-xs font-semibold uppercase tracking-wide text-gray-500"
                     onClick={() => handleSort('createdAt')}
                   >
                     <div className="flex items-center space-x-2">
@@ -487,7 +488,7 @@ const Users = () => {
                       <SortIcon field="createdAt" />
                     </div>
                   </th>
-                  <th scope="col" className="px-3 py-3 text-center w-20 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                  <th scope="col" className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
                     Status
                   </th>
                 </tr>
@@ -496,22 +497,22 @@ const Users = () => {
                 {filteredAndSortedUsers.length > 0 ? (
                   filteredAndSortedUsers.map((user, index) => (
                     <tr key={user.id} className="hover:bg-gray-50">
-                      <td className="px-3 py-3 whitespace-nowrap text-sm font-semibold text-gray-800 text-center">
+                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-400">
                         {(pagination.page - 1) * pagination.limit + index + 1}
                       </td>
-                      <td className="px-6 py-3 whitespace-nowrap">
+                      <td className="px-4 py-3 whitespace-nowrap">
                         <div className="text-sm font-semibold text-gray-900">{user.name}</div>
                       </td>
-                      <td className="px-6 py-3 whitespace-nowrap">
-                        <div className="text-sm text-gray-700 font-medium">{user.email}</div>
+                      <td className="px-4 py-3">
+                        <div className="max-w-[260px] truncate text-sm text-gray-700" title={user.email}>{user.email}</div>
                       </td>
-                      <td className="px-6 py-3 whitespace-nowrap text-sm text-gray-700 font-medium">
+                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700 font-medium">
                         {user.phone}
                       </td>
-                      <td className="px-6 py-3 whitespace-nowrap text-sm text-gray-700 font-medium">
+                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700 font-medium">
                         {formatDate(user.createdAt)}
                       </td>
-                      <td className="px-3 py-3 whitespace-nowrap text-center">
+                      <td className="px-4 py-3 whitespace-nowrap">
                         <StatusBadge status={user.isActive ? 'active' : 'inactive'} />
                       </td>
                     </tr>
@@ -536,65 +537,14 @@ const Users = () => {
           </div>
 
           {/* Pagination */}
-          {!loading && !error && users.length > 0 && pagination.pages > 1 && (
-            <div className="bg-white px-6 py-4 border-t border-gray-200">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center text-sm text-gray-700">
-                  <span>
-                    Showing <span className="font-medium">{(pagination.page - 1) * pagination.limit + 1}</span> to{' '}
-                    <span className="font-medium">
-                      {Math.min(pagination.page * pagination.limit, pagination.total)}
-                    </span>{' '}
-                    of <span className="font-medium">{pagination.total}</span> results
-                  </span>
-                </div>
-                
-                <div className="flex items-center space-x-2">
-                  <button
-                    onClick={() => handlePageChange(pagination.page - 1)}
-                    disabled={pagination.page === 1}
-                    className={`relative inline-flex items-center px-3 py-2 rounded-lg text-sm font-medium ${
-                      pagination.page === 1 
-                        ? 'bg-gray-100 text-gray-400 cursor-not-allowed' 
-                        : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
-                    }`}
-                  >
-                    Previous
-                  </button>
-                  
-                  <div className="flex space-x-1">
-                    {Array.from({ length: Math.min(5, pagination.pages) }, (_, i) => {
-                      const page = i + 1;
-                      return (
-                        <button
-                          key={page}
-                          onClick={() => handlePageChange(page)}
-                          className={`relative inline-flex items-center px-3 py-2 rounded-lg text-sm font-medium ${
-                            pagination.page === page
-                              ? 'bg-emerald-600 text-white'
-                              : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
-                          }`}
-                        >
-                          {page}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  
-                  <button
-                    onClick={() => handlePageChange(pagination.page + 1)}
-                    disabled={pagination.page === pagination.pages}
-                    className={`relative inline-flex items-center px-3 py-2 rounded-lg text-sm font-medium ${
-                      pagination.page === pagination.pages 
-                        ? 'bg-gray-100 text-gray-400 cursor-not-allowed' 
-                        : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
-                    }`}
-                  >
-                    Next
-                  </button>
-                </div>
-              </div>
-            </div>
+          {!loading && !error && users.length > 0 && (
+            <Pagination
+              page={pagination.page}
+              totalPages={pagination.pages}
+              totalItems={pagination.total}
+              pageSize={pagination.limit}
+              onPageChange={handlePageChange}
+            />
           )}
         </div>
     </div>

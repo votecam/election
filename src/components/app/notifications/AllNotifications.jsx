@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import apiService from '../../../services/apiService';
 import Icon from '../../common/Icon';
+import Pagination from '../../common/Pagination';
 import SearchInput from '../../common/SearchInput';
 
 const formatDate = (dateString) => {
@@ -315,46 +316,15 @@ const AllNotifications = () => {
       )}
 
       {/* Pagination */}
-      {!loading && !error && notifications.length > 0 && pagination.pages > 1 && (
-        <div className="mt-4 flex justify-center">
-          <nav className="relative z-0 inline-flex -space-x-px" aria-label="Pagination">
-            <button
-              onClick={() => setPagination(prev => ({ ...prev, page: Math.max(1, prev.page - 1) }))}
-              disabled={pagination.page === 1}
-              className={`relative inline-flex items-center px-2 py-2 rounded-l-md border ${
-                pagination.page === 1 ? 'border-gray-300 bg-gray-100 text-gray-400 cursor-not-allowed' : 'border-gray-300 bg-white text-gray-500 hover:bg-gray-50'
-              }`}
-            >
-              <span className="sr-only">Previous</span>
-              <Icon name="chevron-left" className="h-5 w-5" />
-            </button>
-
-            {Array.from({ length: pagination.pages }, (_, i) => i + 1).map(page => (
-              <button
-                key={page}
-                onClick={() => setPagination(prev => ({ ...prev, page }))}
-                className={`relative inline-flex items-center px-4 py-2 border ${
-                  pagination.page === page
-                    ? 'z-10 bg-emerald-50 border-emerald-500 text-emerald-600'
-                    : 'bg-white border-gray-300 text-gray-500 hover:bg-gray-50'
-                }`}
-              >
-                {page}
-              </button>
-            ))}
-
-            <button
-              onClick={() => setPagination(prev => ({ ...prev, page: Math.min(prev.pages, prev.page + 1) }))}
-              disabled={pagination.page === pagination.pages}
-              className={`relative inline-flex items-center px-2 py-2 rounded-r-md border ${
-                pagination.page === pagination.pages ? 'border-gray-300 bg-gray-100 text-gray-400 cursor-not-allowed' : 'border-gray-300 bg-white text-gray-500 hover:bg-gray-50'
-              }`}
-            >
-              <span className="sr-only">Next</span>
-              <Icon name="chevron-right" className="h-5 w-5" />
-            </button>
-          </nav>
-        </div>
+      {!loading && !error && notifications.length > 0 && (
+        <Pagination
+          page={pagination.page}
+          totalPages={pagination.pages}
+          totalItems={pagination.total}
+          pageSize={pagination.limit}
+          onPageChange={(p) => setPagination((prev) => ({ ...prev, page: p }))}
+          variant="standalone"
+        />
       )}
     </div>
   );
