@@ -143,8 +143,8 @@ const Profile = () => {
     return (
       <div className="w-full">
         <header className="mb-6">
-          <h1 className="text-3xl font-bold text-gray-800">Your Profile</h1>
-          <p className="text-gray-600 text-lg mt-1">Manage your account information</p>
+          <h1 className="text-3xl font-bold text-gray-900">Your Profile</h1>
+          <p className="mt-2 text-base text-gray-600">Manage your account information</p>
         </header>
         
         <div className="bg-white p-8 rounded-md border border-gray-200">
@@ -169,8 +169,8 @@ const Profile = () => {
   return (
     <div className="w-full">
       <header className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-800">Your Profile</h1>
-        <p className="text-gray-600 text-lg mt-1">Manage your account information</p>
+        <h1 className="text-3xl font-bold text-gray-900">Your Profile</h1>
+        <p className="mt-2 text-base text-gray-600">Manage your account information</p>
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

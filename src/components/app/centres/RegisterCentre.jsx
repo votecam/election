@@ -278,9 +278,9 @@ const RegisterCentre = () => {
   return (
     <div className="w-full">
       <header className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-800">Register Electoral Centre</h1>
+        <h1 className="text-3xl font-bold text-gray-900">Register Electoral Centre</h1>
         <div className="flex items-center mt-2">
-          <p className="text-gray-600 text-lg">Add a new electoral centre to the system</p>
+          <p className="mt-2 text-base text-gray-600">Add a new electoral centre to the system</p>
         </div>
       </header>
       

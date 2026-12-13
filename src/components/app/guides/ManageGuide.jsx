@@ -4,6 +4,8 @@ import apiService from '../../../services/apiService';
 import { FileTypeIcon, fileTypeFromPath } from '../../common/Icon';
 import Icon from '../../common/Icon';
 import SearchInput from '../../common/SearchInput';
+import DataTable, { RowAction } from '../../common/DataTable';
+import PageHeader, { HeaderButton } from '../../common/PageHeader';
 
 const ManageGuide = () => {
   const [guides, setGuides] = useState([]);
@@ -230,14 +232,13 @@ const ManageGuide = () => {
   if (error && guides.length === 0) {
     return (
       <div className="w-full">
-        <div className="flex flex-col md:flex-row md:justify-between md:items-center mb-6">
-          <header>
-            <h1 className="text-3xl font-bold text-gray-800">Manage Guides</h1>
-            <p className="text-sm text-gray-600 mt-2">View and manage guide documents</p>
-          </header>
-        </div>
+        <PageHeader
+          title="Manage Guides"
+          description="View and manage guide documents"
+          actions={<HeaderButton to="/app/guides/upload" icon="upload">Upload New Guide</HeaderButton>}
+        />
         
-        <div className="bg-white p-8 rounded-md border border-gray-200">
+        <div className="bg-white p-8 rounded-sm border border-gray-200">
           <div className="text-center">
             <div className="rounded-full h-12 w-12 bg-red-100 flex items-center justify-center mx-auto mb-4">
               <Icon name="alert-circle" className="h-6 w-6 text-red-600" />
@@ -256,224 +257,84 @@ const ManageGuide = () => {
     );
   }
 
+  const downloadGuide = async (guide) => {
+    if (!guide.file_path) return;
+    try {
+      const response = await fetch(`https://api.votecam.org/uploads/guides/${guide.file_path.split('/').pop()}`, {
+        method: 'GET',
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
+      });
+      if (!response.ok) throw new Error('Failed to download file');
+      const blob = await response.blob();
+      const filename = guide.file_path.split('/').pop() || guide.title || 'guide';
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.style.display = 'none';
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    } catch (err) {
+      console.error('Download error:', err);
+      alert('Failed to download file.');
+    }
+  };
+
   return (
     <div className="w-full">
-      <div className="flex flex-col md:flex-row md:justify-between md:items-center mb-6">
-        <header>
-          <h1 className="text-3xl font-bold text-gray-800">Manage Guides</h1>
-          <p className="text-sm text-gray-600 mt-2">View and manage guide documents</p>
-        </header>
-        
-        <div className="mt-4 md:mt-0">
-          <Link
-            to="/app/guides/upload"
-            className="inline-flex items-center px-6 py-2.5 border border-transparent text-sm font-medium rounded-none text-white focus:outline-none focus:ring-1 focus:ring-offset-1 transition-all duration-300"
-            style={{ 
-              background: "linear-gradient(to right, #00694B, #005941)",
-              "--tw-ring-color": "#00694B" 
-            }}
-          >
-            <Icon name="upload" className="h-5 w-5 mr-2" />
-            Upload New Guide
-          </Link>
-        </div>
+      <PageHeader
+        title="Manage Guides"
+        description="View and manage guide documents"
+        actions={<HeaderButton to="/app/guides/upload" icon="upload">Upload New Guide</HeaderButton>}
+      />
+
+      <div className="mb-4">
+        <SearchInput value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} onClear={() => setSearchTerm('')} placeholder="Search guides by title" />
       </div>
-      
-      {/* Search */}
-      <div className="mb-6">
-        <SearchInput value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search guides by title" />
-      </div>
-      
+
       {successAlert.show && (
-        <div className="mb-6 p-4 bg-emerald-50 border-l-4 border-emerald-500">
-          <div className="flex">
-            <div className="flex-shrink-0">
-              <Icon name="check-circle" className="h-5 w-5 text-emerald-500" />
-            </div>
-            <div className="ml-3">
-              <p className="text-base font-medium text-emerald-800">
-                {successAlert.message}
-              </p>
-            </div>
-          </div>
+        <div className="mb-4 flex items-center gap-2 rounded-sm border border-emerald-200 bg-white px-4 py-3 text-sm text-emerald-700">
+          <img src="/images/check.png" alt="" className="h-4 w-4 shrink-0" />
+          {successAlert.message}
         </div>
       )}
-      
-      {/* Guides Table */}
-      <div className="bg-white rounded-sm border border-gray-200 overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead>
-              <tr>
-                <th scope="col" className="px-3 py-3 text-left w-16 text-xs font-semibold uppercase tracking-wide text-gray-500">
-                  #
-                </th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
-                  Guide Title
-                </th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
-                  Upload Date
-                </th>
-                <th scope="col" className="px-3 py-3 text-center w-20 text-xs font-semibold uppercase tracking-wide text-gray-500">
-                  Actions
-                </th>
-              </tr>
-            </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
-              {loading && guides.length === 0 ? (
-                <GuideSkeleton />
-              ) : filteredGuides.length > 0 ? (
-                filteredGuides.map((guide, index) => (
-                  <tr key={guide.id} className="hover:bg-gray-50">
-                    <td className="px-3 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
-                      {index + 1}
-                    </td>
-                    <td className="px-6 py-4 min-w-64">
-                      <div className="flex items-center">
-                        <div className="flex-shrink-0 h-8 w-8 flex items-center justify-center">
-                          {getFileIcon(guide.file_path)}
-                        </div>
-                        <div className="ml-3">
-                          <div className="text-sm font-semibold text-gray-900">
-                            {guide.title}
-                          </div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      {formatDate(guide.createdAt)}
-                    </td>
-                    <td className="px-3 py-4 whitespace-nowrap text-center relative">
-                      <button
-                        ref={el => menuButtonRefs.current[guide.id] = el}
-                        onClick={() => setActiveMenu(activeMenu === guide.id ? null : guide.id)}
-                        className="text-gray-500 hover:text-emerald-600 focus:outline-none"
-                      >
-                        <Icon name="more-vertical" className="h-5 w-5" />
-                      </button>
-                      
-                      {activeMenu === guide.id && (
-                        <div
-                          ref={menuRef}
-                          className="fixed bg-white border border-gray-200 rounded-md z-50"
-                          style={getDropdownPosition(guide.id)}
-                        >
-                          <div className="py-1">
-                            <button
-                              className="flex items-center w-full text-left px-4 py-2.5 text-sm text-emerald-600 hover:bg-gray-100"
-                              onClick={async () => {
-                                if (guide.file_path) {
-                                  try {
-                                    const response = await fetch(`https://api.votecam.org/uploads/guides/${guide.file_path.split('/').pop()}`, { 
-                                      method: 'GET',
-                                      headers: {
-                                        'Authorization': `Bearer ${localStorage.getItem('token')}`
-                                      }
-                                    });
-                                    if (!response.ok) throw new Error('Failed to download file');
-                                    const blob = await response.blob();
-                                    let filename = guide.file_path.split('/').pop() || guide.title || 'guide';
-                                    const url = window.URL.createObjectURL(blob);
-                                    const a = document.createElement('a');
-                                    a.style.display = 'none';
-                                    a.href = url;
-                                    a.download = filename;
-                                    document.body.appendChild(a);
-                                    a.click();
-                                    window.URL.revokeObjectURL(url);
-                                    document.body.removeChild(a);
-                                  } catch (err) {
-                                    console.error('Download error:', err);
-                                    alert('Failed to download file.');
-                                  }
-                                }
-                              }}
-                            >
-                              <Icon name="download" className="mr-2 h-4 w-4 text-emerald-600" />
-                              Download
-                            </button>
-                            <button
-                              className="flex items-center w-full text-left px-4 py-2.5 text-sm text-red-600 hover:bg-gray-100"
-                              onClick={() => {
-                                setGuideToDelete(guide);
-                                setShowDeleteConfirmation(true);
-                                setActiveMenu(null);
-                              }}
-                            >
-                              <Icon name="trash" className="mr-2 h-4 w-4 text-red-600" />
-                              Delete
-                            </button>
-                          </div>
-                        </div>
-                      )}
-                    </td>
-                  </tr>
-                ))
-              ) : (
-                <tr>
-                  <td colSpan="4" className="px-6 py-10 text-center text-sm text-gray-500">
-                    <div className="flex flex-col items-center justify-center">
-                      <Icon name="file-text" className="h-10 w-10 text-gray-400 mb-3" />
-                      <p>No guides found matching your search criteria.</p>
-                      {!searchTerm && (
-                        <Link 
-                          to="/app/guides/upload"
-                          className="mt-3 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none"
-                        >
-                          Upload Your First Guide
-                        </Link>
-                      )}
-                    </div>
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
-      
-      {/* Pagination would go here */}
-      {pagination.pages > 1 && (
-        <div className="mt-4 flex justify-center">
-          <nav className="flex items-center">
-            <button
-              onClick={() => setPagination({...pagination, page: Math.max(1, pagination.page - 1)})}
-              disabled={pagination.page === 1}
-              className={`px-3 py-1 rounded-l-md border ${
-                pagination.page === 1 
-                  ? 'bg-gray-100 text-gray-400 cursor-not-allowed' 
-                  : 'bg-white text-gray-700 hover:bg-gray-50'
-              }`}
-            >
-              Previous
-            </button>
-            {Array.from({length: pagination.pages}, (_, i) => i + 1).map(page => (
-              <button
-                key={page}
-                onClick={() => setPagination({...pagination, page})}
-                className={`px-3 py-1 border-t border-b ${
-                  pagination.page === page
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-white text-gray-700 hover:bg-gray-50'
-                }`}
-              >
-                {page}
-              </button>
-            ))}
-            <button
-              onClick={() => setPagination({...pagination, page: Math.min(pagination.pages, pagination.page + 1)})}
-              disabled={pagination.page === pagination.pages}
-              className={`px-3 py-1 rounded-r-md border ${
-                pagination.page === pagination.pages
-                  ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                  : 'bg-white text-gray-700 hover:bg-gray-50'
-              }`}
-            >
-              Next
-            </button>
-          </nav>
-        </div>
-      )}
+
+      <DataTable
+        loading={loading && guides.length === 0}
+        rows={filteredGuides}
+        empty={{ icon: 'file-text', title: 'No guides found', text: searchTerm ? 'No guides match your search.' : 'Upload a guide to get started.' }}
+        pagination={{
+          page: pagination.page,
+          totalPages: pagination.pages,
+          totalItems: pagination.total || filteredGuides.length,
+          pageSize: pagination.limit,
+          onPageChange: (page) => setPagination({ ...pagination, page }),
+        }}
+        columns={[
+          { key: 'n', header: '#', headerClassName: 'w-12', render: (_, i) => <span className="text-gray-400">{(pagination.page - 1) * pagination.limit + i + 1}</span> },
+          {
+            key: 'title', header: 'Guide title',
+            render: (g) => (
+              <div className="flex items-center gap-3">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center">{getFileIcon(g.file_path)}</div>
+                <span className="font-medium text-gray-900">{g.title}</span>
+              </div>
+            ),
+          },
+          { key: 'createdAt', header: 'Upload date', className: 'whitespace-nowrap', render: (g) => formatDate(g.createdAt) },
+          {
+            key: 'actions', header: 'Actions', align: 'right',
+            render: (g) => (
+              <div className="flex justify-end gap-1.5">
+                <RowAction icon="download" label="Download guide" onClick={() => downloadGuide(g)} />
+                <RowAction icon="trash" label="Delete guide" tone="danger" onClick={() => { setGuideToDelete(g); setShowDeleteConfirmation(true); }} />
+              </div>
+            ),
+          },
+        ]}
+      />
 
       {showDeleteConfirmation && guideToDelete && (
         <div className="fixed inset-0 z-[1000] flex items-center justify-center" style={{ backgroundColor: 'rgba(0, 0, 0, 0.5)' }}>

@@ -332,7 +332,7 @@ const Settings = () => {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <h1 className="text-3xl font-bold text-gray-900">System Settings</h1>
-            <p className="text-base text-gray-600 mt-3">Set the election date, category, display year and logo shown in the app</p>
+            <p className="mt-2 text-base text-gray-600">Set the election date, category, display year and logo shown in the app</p>
           </div>
           <Link
             to="/app/settings/manage"

@@ -234,8 +234,8 @@ const Administrator = () => {
   return (
     <div className="w-full max-w-7xl mx-auto">
       <header className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-800">Administrator Management</h1>
-        <p className="text-gray-600 text-lg mt-2">Create and manage administrator accounts</p>
+        <h1 className="text-3xl font-bold text-gray-900">Administrator Management</h1>
+        <p className="mt-2 text-base text-gray-600">Create and manage administrator accounts</p>
       </header>
 
       {/* Alert Message */}

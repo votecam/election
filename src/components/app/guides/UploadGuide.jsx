@@ -106,8 +106,8 @@ const UploadGuide = () => {
     <div className="w-full">
       <div className="flex flex-col md:flex-row md:justify-between md:items-center mb-6 gap-4">
         <header>
-          <h1 className="text-3xl font-bold text-gray-800">Upload Guide</h1>
-          <p className="text-gray-600 text-lg mt-1">Upload guide documents to the electoral system</p>
+          <h1 className="text-3xl font-bold text-gray-900">Upload Guide</h1>
+          <p className="mt-2 text-base text-gray-600">Upload guide documents to the electoral system</p>
         </header>
       </div>
       

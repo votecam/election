@@ -4,7 +4,10 @@ import apiService from '../../../services/apiService';
 import Icon from '../../common/Icon';
 import SearchInput from '../../common/SearchInput';
 import StatusBadge from '../../common/StatusBadge';
-import t from '../../common/tableStyles';
+import DataTable from '../../common/DataTable';
+import PageHeader, { HeaderButton } from '../../common/PageHeader';
+
+const PAGE_SIZE = 10;
 
 const roleLabel = (role) => {
   const r = String(role || '').toUpperCase();
@@ -29,6 +32,7 @@ const ManageAdmins = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
+  const [page, setPage] = useState(1);
   const [message, setMessage] = useState(null);
   const [busyId, setBusyId] = useState(null);
   const [confirm, setConfirm] = useState(null); // admin to disable
@@ -54,6 +58,7 @@ const ManageAdmins = () => {
   const filteredAdmins = admins.filter(a =>
     !q || (a.name || '').toLowerCase().includes(q) || (a.email || '').toLowerCase().includes(q)
   );
+  const pagedAdmins = filteredAdmins.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   const flash = (type, text) => {
     setMessage({ type, text });
@@ -76,22 +81,19 @@ const ManageAdmins = () => {
 
   return (
     <div className="w-full max-w-7xl mx-auto">
-      {/* Toolbar */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <PageHeader
+        title="Administrators"
+        description="Dashboard accounts and who can sign in"
+        actions={<HeaderButton to="/app/administrator" icon="plus">Add Admin</HeaderButton>}
+      />
+
+      <div className="mb-4">
         <SearchInput
           value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          onClear={() => setSearchTerm('')}
+          onChange={(e) => { setSearchTerm(e.target.value); setPage(1); }}
+          onClear={() => { setSearchTerm(''); setPage(1); }}
           placeholder="Search administrators..."
-          className="w-full sm:w-72"
         />
-        <Link
-          to="/app/administrator"
-          className="inline-flex items-center px-5 py-2 border border-transparent text-sm font-semibold rounded-lg text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
-        >
-          <Icon name="plus" className="w-5 h-5 mr-2" />
-          Add Admin
-        </Link>
       </div>
 
       {message && (
@@ -114,91 +116,58 @@ const ManageAdmins = () => {
           </button>
         </div>
       ) : (
-        <>
-          <div className={t.wrap}>
-            <table className={t.table}>
-              <thead>
-                <tr>
-                  <th className={`${t.th} w-12`}>#</th>
-                  <th className={t.th}>Administrator</th>
-                  <th className={t.th}>Role</th>
-                  <th className={t.th}>Status</th>
-                  <th className={t.th}>Created</th>
-                  <th className={`${t.th} text-right`}>Actions</th>
-                </tr>
-              </thead>
-              <tbody className={t.tbody}>
-                {loading
-                  ? [...Array(5)].map((_, i) => (
-                      <tr key={i} className="animate-pulse">
-                        <td className={t.td}><div className="h-4 w-4 rounded bg-gray-200" /></td>
-                        <td className={t.td}><div className="h-4 w-48 rounded bg-gray-200" /></td>
-                        <td className={t.td}><div className="h-4 w-16 rounded bg-gray-200" /></td>
-                        <td className={t.td}><div className="h-5 w-16 rounded-full bg-gray-200" /></td>
-                        <td className={t.td}><div className="h-4 w-20 rounded bg-gray-200" /></td>
-                        <td className={t.td}><div className="ml-auto h-7 w-20 rounded-sm bg-gray-200" /></td>
-                      </tr>
-                    ))
-                  : filteredAdmins.map((admin, index) => (
-                      <tr key={admin.id} className={t.tr}>
-                        <td className={`${t.td} text-gray-400`}>{index + 1}</td>
-                        <td className={t.td}>
-                          <div className="flex items-center gap-3">
-                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-xs font-semibold text-emerald-700">
-                              {initials(admin.name)}
-                            </span>
-                            <div className="min-w-0">
-                              <div className="font-medium text-gray-900">{admin.name}</div>
-                              <div className="text-gray-500">{admin.email}</div>
-                            </div>
-                          </div>
-                        </td>
-                        <td className={`${t.td} whitespace-nowrap`}>{roleLabel(admin.role)}</td>
-                        <td className={t.td}>
-                          <StatusBadge status={admin.isEnabled === false ? 'disabled' : 'active'} />
-                        </td>
-                        <td className={`${t.td} whitespace-nowrap`}>{formatDate(admin.createdAt)}</td>
-                        <td className={`${t.td} text-right`}>
-                          {admin.isEnabled === false ? (
-                            <button
-                              onClick={() => setEnabled(admin, true)}
-                              disabled={busyId === admin.id}
-                              className="rounded-sm border border-emerald-200 bg-white px-2.5 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-50 disabled:opacity-50"
-                            >
-                              Enable
-                            </button>
-                          ) : (
-                            <button
-                              onClick={() => setConfirm(admin)}
-                              disabled={busyId === admin.id}
-                              className="rounded-sm border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
-                            >
-                              Disable
-                            </button>
-                          )}
-                        </td>
-                      </tr>
-                    ))}
-              </tbody>
-            </table>
-
-            {!loading && filteredAdmins.length === 0 && (
-              <div className="py-12 text-center">
-                <Icon name="users" className="mx-auto h-10 w-10 text-gray-300" />
-                <p className="mt-2 text-sm font-medium text-gray-900">No administrators found</p>
-                <p className="mt-1 text-sm text-gray-500">
-                  {searchTerm ? 'Try a different search.' : 'Create the first administrator to get started.'}
-                </p>
-              </div>
-            )}
-          </div>
-
-          {!loading && filteredAdmins.length > 0 && (
-            <p className="mt-3 text-sm text-gray-500">
-              {filteredAdmins.length} of {admins.length} administrator{admins.length === 1 ? '' : 's'}
-            </p>
-          )}
-        </>
+        <DataTable
+          loading={loading}
+          rows={loading ? [] : pagedAdmins}
+          empty={{ icon: 'users', title: 'No administrators found', text: searchTerm ? 'Try a different search.' : 'Create the first administrator to get started.' }}
+          pagination={{
+            page,
+            totalPages: Math.max(1, Math.ceil(filteredAdmins.length / PAGE_SIZE)),
+            totalItems: filteredAdmins.length,
+            pageSize: PAGE_SIZE,
+            onPageChange: setPage,
+          }}
+          columns={[
+            { key: 'n', header: '#', headerClassName: 'w-12', render: (_, i) => <span className="text-gray-400">{(page - 1) * PAGE_SIZE + i + 1}</span> },
+            {
+              key: 'name', header: 'Administrator',
+              render: (admin) => (
+                <div className="flex items-center gap-3">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-xs font-semibold text-emerald-700">
+                    {initials(admin.name)}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="font-medium text-gray-900">{admin.name}</div>
+                    <div className="text-gray-500">{admin.email}</div>
+                  </div>
+                </div>
+              ),
+            },
+            { key: 'role', header: 'Role', className: 'whitespace-nowrap', render: (admin) => roleLabel(admin.role) },
+            { key: 'status', header: 'Status', render: (admin) => <StatusBadge status={admin.isEnabled === false ? 'disabled' : 'active'} /> },
+            { key: 'createdAt', header: 'Created', hideBelow: 'md', className: 'whitespace-nowrap', render: (admin) => formatDate(admin.createdAt) },
+            {
+              key: 'actions', header: 'Actions', align: 'right',
+              render: (admin) => admin.isEnabled === false ? (
+                <button
+                  onClick={() => setEnabled(admin, true)}
+                  disabled={busyId === admin.id}
+                  className="h-8 rounded-sm border border-emerald-200 bg-white px-2.5 text-xs font-medium text-emerald-700 hover:bg-emerald-50 disabled:opacity-50"
+                >
+                  Enable
+                </button>
+              ) : (
+                <button
+                  onClick={() => setConfirm(admin)}
+                  disabled={busyId === admin.id}
+                  className="h-8 rounded-sm border border-gray-200 bg-white px-2.5 text-xs font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+                >
+                  Disable
+                </button>
+              ),
+            },
+          ]}
+        />
       )}
 
       {/* Disable confirmation */}

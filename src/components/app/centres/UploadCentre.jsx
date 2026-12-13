@@ -151,8 +151,8 @@ const UploadCentre = () => {
     <div className="w-full">
       <div className="flex flex-col md:flex-row md:justify-between md:items-center mb-6 gap-4">
         <header>
-          <h1 className="text-3xl font-bold text-gray-800">Upload Centres</h1>
-          <p className="text-gray-600 text-lg mt-1">Upload multiple polling centres with an Excel file</p>
+          <h1 className="text-3xl font-bold text-gray-900">Upload Centres</h1>
+          <p className="mt-2 text-base text-gray-600">Upload multiple polling centres with an Excel file</p>
         </header>
         
         <button 

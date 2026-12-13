@@ -4,7 +4,8 @@ import axios from 'axios';
 import ViewCandidateModal from './ViewCandidateModal';
 import EditCandidateModal from './EditCandidateModal';
 import Icon from '../../common/Icon';
-import Pagination from '../../common/Pagination';
+import DataTable, { RowAction } from '../../common/DataTable';
+import PageHeader, { HeaderButton } from '../../common/PageHeader';
 import SearchInput from '../../common/SearchInput';
 
 // Create axios instance with base URL from env
@@ -399,26 +400,16 @@ const ManageCandidate = () => {
 
   return (
     <div className="w-full">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Manage Candidates</h1>
-        <p className="text-base text-gray-600 mt-3">View and manage election candidates across all parties</p>
+      <PageHeader
+        title="Manage Candidates"
+        description="View and manage election candidates across all parties"
+        actions={<HeaderButton href="/app/candidates/register" icon="plus">Add Candidate</HeaderButton>}
+      />
+
+      <div className="mb-4">
+        <SearchInput value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} onClear={() => setSearchTerm('')} placeholder="Search candidates by name, party or position" />
       </div>
-      
-      {/* Search and filters */}
-      <div className="flex flex-col md:flex-row justify-between gap-4 mb-6">
-        <SearchInput value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search candidates by name, party or position" className="w-full md:w-3/4" />
-        
-        <div className="w-full md:w-auto flex">
-          <a 
-            href="/app/candidates/register" 
-            className="w-full md:inline-flex items-center px-4 py-2 border border-transparent rounded-md text-base font-medium text-white bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500"
-          >
-            <Icon name="plus" className="-ml-1 mr-2 h-5 w-5" />
-            Add Candidate
-          </a>
-        </div>
-      </div>
-      
+
       {/* Success Message */}
       {successMessage && (
         <div className="mb-6 p-4 bg-emerald-50 border-l-4 border-emerald-500 text-emerald-700 relative">
@@ -459,198 +450,69 @@ const ManageCandidate = () => {
       </div>
       )}
       
-      {/* Skeleton Table */}
-      {loading && (
-        <div className="overflow-hidden border border-gray-200 rounded-lg">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead>
-              <tr>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">#</th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Photo</th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Candidate Name</th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Party</th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Position</th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Election Type</th>
-                <th scope="col" className="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wide text-gray-500">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
-              {[...Array(5)].map((_, index) => (
-                <SkeletonTableRow key={index} />
-              ))}
-            </tbody>
-          </table>
-          <SkeletonPagination />
-        </div>
-      )}
-      
-      {/* Error state */}
       {error && !loading && (
-        <div className="bg-red-50 border-l-4 border-red-500 p-4 my-6">
-          <div className="flex">
-            <div className="flex-shrink-0">
-              <Icon name="x-circle" className="h-5 w-5 text-red-500" />
-            </div>
-            <div className="ml-3">
-              <p className="text-sm text-red-700">{error}</p>
-            </div>
-          </div>
+        <div className="mb-4 flex items-center gap-2 rounded-sm border border-red-200 bg-white px-4 py-3 text-sm text-red-700">
+          <Icon name="x-circle" className="h-4 w-4 shrink-0" />
+          {error}
         </div>
       )}
-      
-      {/* Candidates Table */}
-      {!loading && !error && (
-        <div className="overflow-hidden border border-gray-200 rounded-lg">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead>
-              <tr>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">#</th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Photo</th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Candidate Name</th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Party</th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Position</th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Election Type</th>
-                <th scope="col" className="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wide text-gray-500">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
-              {filteredCandidates.length > 0 ? (
-                filteredCandidates.map((candidate, index) => (
-                  <tr key={candidate.id} className="hover:bg-gray-50 transition-colors">
-                    <td className="px-6 py-5 whitespace-nowrap text-base text-gray-500">
-                      {(pagination.page - 1) * pagination.limit + index + 1}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="h-12 w-12 rounded-full overflow-hidden bg-gray-100">
-                        {candidate.candidate_image ? (
-                          <img 
-                            src={getImageUrl(candidate.candidate_image)}
-                            alt={candidate.name}
-                            className="h-full w-full object-cover"
-                            onError={(e) => {
-                              e.target.onerror = null;
-                              e.target.src = "https://via.placeholder.com/100?text=Photo";
-                            }}
-                          />
-                        ) : (
-                          <div className="h-full w-full flex items-center justify-center bg-gray-200 text-gray-500">
-                            <Icon name="user" className="h-6 w-6" />
-                          </div>
-                        )}
+
+      {!error && (
+        <DataTable
+          loading={loading}
+          rows={loading ? [] : filteredCandidates}
+          empty={{ title: 'No candidates found', text: "Try adjusting your search to find what you're looking for." }}
+          pagination={{
+            page: pagination.page,
+            totalPages: pagination.pages,
+            totalItems: pagination.total,
+            pageSize: pagination.limit,
+            onPageChange: handlePageChange,
+          }}
+          columns={[
+            {
+              key: 'n', header: '#', headerClassName: 'w-12',
+              render: (_, i) => <span className="text-gray-400">{(pagination.page - 1) * pagination.limit + i + 1}</span>,
+            },
+            {
+              key: 'name', header: 'Candidate',
+              render: (c) => (
+                <div className="flex items-center gap-3">
+                  <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-gray-100">
+                    {c.candidate_image ? (
+                      <img
+                        src={getImageUrl(c.candidate_image)}
+                        alt={c.name}
+                        className="h-full w-full object-cover"
+                        onError={(e) => { e.target.onerror = null; e.target.style.display = 'none'; }}
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center text-gray-400">
+                        <Icon name="user" className="h-5 w-5" />
                       </div>
-                    </td>
-                    <td className="px-6 py-5">
-                      <div className="text-base font-medium text-gray-900">{candidate.name}</div>
-                    </td>
-                    <td className="px-6 py-5 whitespace-nowrap">
-                      {getPartyBadge(candidate.party_id)}
-                    </td>
-                    <td className="px-6 py-5">
-                      <div className="text-base text-gray-900">{candidate.position}</div>
-                    </td>
-                    <td className="px-6 py-5">
-                      <div className="text-base text-gray-900">{candidate.election_type ? 
-                        candidate.election_type.charAt(0).toUpperCase() + candidate.election_type.slice(1) : 
-                        'N/A'}
-                      </div>
-                    </td>
-                    <td className="px-6 py-5 whitespace-nowrap text-right">
-                      <div className="flex justify-end">
-                        <div className="relative">
-                          <button
-                            type="button"
-                            className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white hover:bg-gray-100 focus:outline-none"
-                            ref={el => menuButtonRefs.current[candidate.id] = el}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              // Toggle the active menu
-                              const newActiveMenu = activeMenu === candidate.id ? null : candidate.id;
-                              setActiveMenu(newActiveMenu);
-                            }}
-                          >
-                            <Icon name="more-vertical" className="h-5 w-5 text-gray-500" />
-                          </button>
-                          
-                          {activeMenu === candidate.id && (
-                            <div 
-                              ref={menuRef} 
-                              className="origin-top-right absolute w-48 rounded-md bg-white focus:outline-none z-50"
-                              style={{
-                                position: 'fixed',
-                                top: menuButtonRefs.current[candidate.id]?.getBoundingClientRect().top - 120,
-                                right: window.innerWidth - menuButtonRefs.current[candidate.id]?.getBoundingClientRect().right
-                              }}
-                            >
-                              <div className="py-1 border border-gray-200 rounded-md" role="menu" aria-orientation="vertical">
-                                <button
-                                  type="button"
-                                  className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center"
-                                  role="menuitem"
-                                  onClick={() => {
-                                    setActiveMenu(null);
-                                    handleViewCandidate(candidate);
-                                  }}
-                                >
-                                  <Icon name="eye" className="h-4 w-4 mr-3 text-gray-500" />
-                                  View Details
-                                </button>
-                                <button
-                                  type="button"
-                                  className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center"
-                                  role="menuitem"
-                                  onClick={() => {
-                                    setActiveMenu(null);
-                                    handleEditCandidate(candidate);
-                                  }}
-                                >
-                                  <Icon name="edit" className="h-4 w-4 mr-3 text-gray-500" />
-                                  Edit Candidate
-                                </button>
-                                <button
-                                  type="button"
-                                  className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-50 flex items-center"
-                                  role="menuitem"
-                                  onClick={() => {
-                                    setActiveMenu(null);
-                                    handleDirectDelete(candidate.id, candidate.name);
-                                  }}
-                                >
-                                  <Icon name="trash" className="h-4 w-4 mr-3 text-red-500" />
-                                  Delete
-                                </button>
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                ))
-              ) : (
-                <tr>
-                  <td colSpan="6" className="px-6 py-10 text-center">
-                    <div className="flex flex-col items-center justify-center">
-                      <Icon name="empty" className="w-12 h-12 text-gray-300 mb-4" />
-                      <p className="text-lg text-gray-500 font-medium">No candidates found</p>
-                      <p className="text-base text-gray-400 mt-1">Try adjusting your search or filter to find what you're looking for.</p>
-                    </div>
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      )}
-      
-      {/* Pagination */}
-      {!loading && !error && filteredCandidates.length > 0 && (
-        <Pagination
-          page={pagination.page}
-          totalPages={pagination.pages}
-          totalItems={pagination.total}
-          pageSize={pagination.limit}
-          onPageChange={handlePageChange}
-          variant="standalone"
+                    )}
+                  </div>
+                  <span className="font-medium text-gray-900">{c.name}</span>
+                </div>
+              ),
+            },
+            { key: 'party', header: 'Party', className: 'whitespace-nowrap', render: (c) => getPartyBadge(c.party_id) },
+            { key: 'position', header: 'Position', hideBelow: 'md' },
+            {
+              key: 'election_type', header: 'Election type', hideBelow: 'lg',
+              render: (c) => (c.election_type ? c.election_type.charAt(0).toUpperCase() + c.election_type.slice(1) : 'N/A'),
+            },
+            {
+              key: 'actions', header: 'Actions', align: 'right',
+              render: (c) => (
+                <div className="flex justify-end gap-1.5">
+                  <RowAction icon="eye" label="View candidate" onClick={() => handleViewCandidate(c)} />
+                  <RowAction icon="edit" label="Edit candidate" onClick={() => handleEditCandidate(c)} />
+                  <RowAction icon="trash" label="Delete candidate" tone="danger" onClick={() => handleDirectDelete(c.id, c.name)} />
+                </div>
+              ),
+            },
+          ]}
         />
       )}
 

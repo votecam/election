@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import apiService from '../../../services/apiService';
 import jsPDF from 'jspdf';
 import Icon from '../../common/Icon';
-import Pagination from '../../common/Pagination';
+import DataTable from '../../common/DataTable';
+import PageHeader, { HeaderButton } from '../../common/PageHeader';
 import StatusBadge from '../../common/StatusBadge';
 import SearchInput from '../../common/SearchInput';
 
@@ -363,41 +364,18 @@ const Users = () => {
     </div>
   );
 
-  if (loading) {
-    return <SkeletonLoader />;
-  }
-
   return (
     <div className="w-full max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="w-full">
-          <div className="flex flex-col md:flex-row md:justify-between md:items-center mb-6">
-            <header>
-              <h1 className="text-4xl font-bold text-gray-800">Users</h1>
-              <p className="text-base text-gray-600 mt-2">Manage and view all system users</p>
-            </header>
-            <div className="flex items-center space-x-3 mt-4 md:mt-0">
-              <button
-                onClick={exportToPDF}
-                className="inline-flex items-center px-6 py-3 border border-transparent text-base font-semibold rounded-md text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 transition-colors"
-              >
-                <Icon name="export" className="w-5 h-5 mr-3" />
-                Export Users
-              </button>
-            </div>
-          </div>
-        </div>
+        <PageHeader
+          title="Users"
+          description="Manage and view all system users"
+          actions={<HeaderButton onClick={exportToPDF} icon="export">Export Users</HeaderButton>}
+        />
 
         {error && (
-          <div className="mb-6 bg-red-50 border border-red-200 rounded-lg p-4">
-            <div className="flex">
-              <div className="flex-shrink-0">
-                <Icon name="x-circle" className="h-5 w-5 text-red-400" />
-              </div>
-              <div className="ml-3">
-                <p className="text-sm font-medium text-red-800">{error}</p>
-              </div>
-            </div>
+          <div className="mb-4 flex items-center gap-2 rounded-sm border border-red-200 bg-white px-4 py-3 text-sm text-red-700">
+            <Icon name="x-circle" className="h-4 w-4 shrink-0" />
+            {error}
           </div>
         )}
 
@@ -447,106 +425,39 @@ const Users = () => {
         </div>
 
         {/* Users Table */}
-        <div className="bg-white rounded-sm border border-gray-200">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[860px] divide-y divide-gray-200">
-              <thead>
-                <tr>
-                  <th scope="col" className="px-4 py-3 text-left w-12 text-xs font-semibold uppercase tracking-wide text-gray-500">
-                    #
-                  </th>
-                  <th 
-                    scope="col" 
-                    className="px-4 py-3 text-left cursor-pointer hover:text-gray-700 transition-colors text-xs font-semibold uppercase tracking-wide text-gray-500"
-                    onClick={() => handleSort('name')}
-                  >
-                    <div className="flex items-center space-x-2">
-                      <span>User</span>
-                      <SortIcon field="name" />
-                    </div>
-                  </th>
-                  <th 
-                    scope="col" 
-                    className="px-4 py-3 text-left cursor-pointer hover:text-gray-700 transition-colors text-xs font-semibold uppercase tracking-wide text-gray-500"
-                    onClick={() => handleSort('email')}
-                  >
-                    <div className="flex items-center space-x-2">
-                      <span>Email</span>
-                      <SortIcon field="email" />
-                    </div>
-                  </th>
-                  <th scope="col" className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
-                    Phone
-                  </th>
-                  <th 
-                    scope="col" 
-                    className="px-4 py-3 text-left cursor-pointer hover:text-gray-700 transition-colors text-xs font-semibold uppercase tracking-wide text-gray-500"
-                    onClick={() => handleSort('createdAt')}
-                  >
-                    <div className="flex items-center space-x-2">
-                      <span>Joined Date</span>
-                      <SortIcon field="createdAt" />
-                    </div>
-                  </th>
-                  <th scope="col" className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
-                    Status
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
-                {filteredAndSortedUsers.length > 0 ? (
-                  filteredAndSortedUsers.map((user, index) => (
-                    <tr key={user.id} className="hover:bg-gray-50">
-                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-400">
-                        {(pagination.page - 1) * pagination.limit + index + 1}
-                      </td>
-                      <td className="px-4 py-3 whitespace-nowrap">
-                        <div className="text-sm font-semibold text-gray-900">{user.name}</div>
-                      </td>
-                      <td className="px-4 py-3">
-                        <div className="max-w-[260px] truncate text-sm text-gray-700" title={user.email}>{user.email}</div>
-                      </td>
-                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700 font-medium">
-                        {user.phone}
-                      </td>
-                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700 font-medium">
-                        {formatDate(user.createdAt)}
-                      </td>
-                      <td className="px-4 py-3 whitespace-nowrap">
-                        <StatusBadge status={user.isActive ? 'active' : 'inactive'} />
-                      </td>
-                    </tr>
-                  ))
-                ) : (
-                  <tr>
-                    <td colSpan="6" className="px-6 py-12 text-center">
-                      <div className="flex flex-col items-center">
-                        <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-gray-100">
-                          <Icon name="users" className="h-8 w-8 text-gray-400" />
-                        </div>
-                        <h3 className="mt-3 text-sm font-medium text-gray-900">No Users Found</h3>
-                        <p className="mt-2 text-gray-500 max-w-md mx-auto">
-                          {searchTerm ? 'No users match your search criteria.' : 'No users have been registered yet.'}
-                        </p>
-                      </div>
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Pagination */}
-          {!loading && !error && users.length > 0 && (
-            <Pagination
-              page={pagination.page}
-              totalPages={pagination.pages}
-              totalItems={pagination.total}
-              pageSize={pagination.limit}
-              onPageChange={handlePageChange}
-            />
-          )}
-        </div>
+        <DataTable
+          loading={loading}
+          rows={loading ? [] : filteredAndSortedUsers}
+          minWidth="860px"
+          empty={{ icon: 'users', title: 'No users found', text: searchTerm ? 'No users match your search criteria.' : 'No users have been registered yet.' }}
+          pagination={{
+            page: pagination.page,
+            totalPages: pagination.pages,
+            totalItems: pagination.total,
+            pageSize: pagination.limit,
+            onPageChange: handlePageChange,
+          }}
+          columns={[
+            { key: 'n', header: '#', headerClassName: 'w-12', render: (_, i) => <span className="text-gray-400">{(pagination.page - 1) * pagination.limit + i + 1}</span> },
+            { key: 'name', header: (
+                <button type="button" onClick={() => handleSort('name')} className="inline-flex items-center gap-1.5 uppercase hover:text-gray-700">
+                  User <SortIcon field="name" />
+                </button>
+              ), className: 'whitespace-nowrap', render: (u) => <span className="font-medium text-gray-900">{u.name}</span> },
+            { key: 'email', header: (
+                <button type="button" onClick={() => handleSort('email')} className="inline-flex items-center gap-1.5 uppercase hover:text-gray-700">
+                  Email <SortIcon field="email" />
+                </button>
+              ), render: (u) => <div className="max-w-[260px] truncate" title={u.email}>{u.email}</div> },
+            { key: 'phone', header: 'Phone', className: 'whitespace-nowrap', render: (u) => u.phone || '–' },
+            { key: 'createdAt', header: (
+                <button type="button" onClick={() => handleSort('createdAt')} className="inline-flex items-center gap-1.5 uppercase hover:text-gray-700">
+                  Joined date <SortIcon field="createdAt" />
+                </button>
+              ), className: 'whitespace-nowrap', render: (u) => formatDate(u.createdAt) },
+            { key: 'status', header: 'Status', className: 'whitespace-nowrap', render: (u) => <StatusBadge status={u.isActive ? 'active' : 'inactive'} /> },
+          ]}
+        />
     </div>
   );
 };

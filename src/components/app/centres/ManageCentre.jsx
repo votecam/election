@@ -4,7 +4,8 @@ import EditCentreModal from './EditCentreModal';
 import apiService from '../../../services/apiService';
 import axios from 'axios';
 import Icon from '../../common/Icon';
-import Pagination from '../../common/Pagination';
+import DataTable, { RowAction } from '../../common/DataTable';
+import PageHeader, { HeaderButton } from '../../common/PageHeader';
 import SearchInput from '../../common/SearchInput';
 
 // Create an axios instance with the correct base URL
@@ -401,247 +402,78 @@ const ManageCentre = () => {
     setCentreToDelete(null);
   };
 
+  const notice = (tone, text, onClose) => (
+    <div className={`mb-4 flex items-center gap-2 rounded-sm border bg-white px-4 py-3 text-sm ${tone === 'error' ? 'border-red-200 text-red-700' : 'border-emerald-200 text-emerald-700'}`}>
+      {tone === 'error'
+        ? <Icon name="x-circle" className="h-4 w-4 shrink-0" />
+        : <img src="/images/check.png" alt="" className="h-4 w-4 shrink-0" />}
+      <span className="flex-1">{text}</span>
+      {onClose && (
+        <button onClick={onClose} aria-label="Dismiss" className="text-gray-400 hover:text-gray-600">
+          <Icon name="close" className="h-4 w-4" />
+        </button>
+      )}
+    </div>
+  );
+
+  const columns = [
+    {
+      key: 'n', header: '#', headerClassName: 'w-12',
+      render: (_, i) => <span className="text-gray-400">{(pagination.page - 1) * pagination.limit + i + 1}</span>,
+    },
+    {
+      key: 'region', header: 'Region / Description',
+      render: (c) => (
+        <div className="max-w-md">
+          <div className="font-medium text-gray-900">{c.region}</div>
+          {c.description && <div className="mt-0.5 line-clamp-2 text-gray-500">{c.description}</div>}
+          <div className="mt-0.5 text-gray-500 md:hidden">{c.municipalities}</div>
+        </div>
+      ),
+    },
+    { key: 'municipalities', header: 'Municipality', hideBelow: 'md' },
+    { key: 'subdivision', header: 'Subdivision', hideBelow: 'lg', render: (c) => c.subdivision || '–' },
+    { key: 'wait_time', header: 'Wait time', hideBelow: 'xl', className: 'whitespace-nowrap', render: (c) => c.wait_time || '–' },
+    {
+      key: 'actions', header: 'Actions', align: 'right',
+      render: (c) => (
+        <div className="flex justify-end gap-1.5">
+          <RowAction icon="eye" label="View centre" onClick={() => handleViewCentre(c)} />
+          <RowAction icon="edit" label="Edit centre" onClick={() => handleEditCentre(c)} />
+          <RowAction icon="trash" label="Delete centre" tone="danger" onClick={() => handleDirectDelete(c.id, c.name)} />
+        </div>
+      ),
+    },
+  ];
+
   return (
-    <div className="py-6 px-4 sm:px-6 lg:px-8 bg-gray-50">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Manage Centres</h1>
-        <p className="text-base text-gray-600 mt-3">View and manage polling centres across all regions</p>
+    <div className="w-full">
+      <PageHeader
+        title="Manage Centres"
+        description="View and manage polling centres across all regions"
+        actions={<HeaderButton href="/app/centres/register" icon="plus">Add New Centre</HeaderButton>}
+      />
+
+      <div className="mb-4">
+        <SearchInput value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} onClear={() => setSearchTerm('')} placeholder="Search centres by name, region, municipality or location" />
       </div>
-      
-      {/* Search and filters */}
-      <div className="flex flex-col md:flex-row justify-between items-center gap-4 mb-6 overflow-x-auto -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8">
-        <SearchInput value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search centres by name, region, municipality or location" className="w-full md:w-10/12 lg:w-11/12" />
-        
-        <div className="w-full md:w-auto flex shrink-0">
-          <a 
-            href="/app/centres/register" 
-            className="ml-auto hidden md:inline-flex items-center px-4 py-3 border border-transparent rounded-md text-base font-medium text-white bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500"
-          >
-            <Icon name="plus" className="-ml-1 mr-2 h-5 w-5" />
-            Add New Centre
-          </a>
-        </div>
-      </div>
-      
-      {/* Mobile Add Button */}
-      <div className="md:hidden mb-4 overflow-x-auto -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8">
-        <a 
-          href="/app/centres/register" 
-          className="w-full flex items-center justify-center px-4 py-3 border border-transparent rounded-md text-base font-medium text-white bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500"
-        >
-          <Icon name="plus" className="-ml-1 mr-2 h-5 w-5" />
-          Add New Centre
-        </a>
-      </div>
-      
-      {/* Error display */}
-      {error && (
-        <div className="mb-6 mx-0 sm:mx-0 overflow-x-auto -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8">
-          <div className="p-4 bg-red-50 border-l-4 border-red-500 text-red-700">
-            <div className="flex">
-              <div className="flex-shrink-0">
-                <Icon name="x-circle" className="h-5 w-5 text-red-400" />
-              </div>
-              <div className="ml-3">
-                <p className="text-sm font-medium">{error}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-      
-      {/* Success message display */}
-      {successMessage && (
-        <div className="mb-6 mx-0 sm:mx-0 overflow-x-auto -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8">
-          <div className="p-4 bg-green-50 border-l-4 border-green-500 text-green-700">
-            <div className="flex">
-              <div className="flex-shrink-0">
-                <Icon name="check-circle" className="h-5 w-5 text-green-400" />
-              </div>
-              <div className="ml-3">
-                <p className="text-sm font-medium">{successMessage}</p>
-              </div>
-              <div className="ml-auto pl-3">
-                <div className="-mx-1.5 -my-1.5">
-                  <button
-                    onClick={() => setSuccessMessage(null)}
-                    className="inline-flex bg-green-50 rounded-md p-1.5 text-green-500 hover:bg-green-100 focus:outline-none"
-                  >
-                    <span className="sr-only">Dismiss</span>
-                    <Icon name="close" className="h-5 w-5" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-      
-      {/* Table Skeleton Loader - shown during initial load */}
-      {initialLoading && (
-        <div className="overflow-x-auto -mx-4 sm:-mx-6 lg:-mx-8 w-auto">
-          <div className="w-full max-w-none align-middle">
-            <div className="overflow-hidden border border-gray-200 rounded-lg">
-              <table className="w-full table-fixed divide-y divide-gray-200">
-                <thead>
-                  <tr>
-                    <th scope="col" className="pl-4 sm:pl-5 pr-2 sm:pr-3 py-3 text-center w-10 text-xs font-semibold uppercase tracking-wide text-gray-500">#</th>
-                    <th scope="col" className="pl-5 sm:pl-6 pr-3 sm:pr-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Region/Description</th>
-                    <th scope="col" className="hidden md:table-cell px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Municipality</th>
-                    <th scope="col" className="hidden lg:table-cell px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Subdivision</th>
-                    <th scope="col" className="hidden xl:table-cell px-6 py-3 text-center text-xs font-semibold uppercase tracking-wide text-gray-500">Wait Time</th>
-                    <th scope="col" className="px-2 sm:px-6 py-3 text-right text-xs font-semibold uppercase tracking-wide text-gray-500">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
-                  {/* Skeleton rows */}
-                  {[...Array(5)].map((_, index) => (
-                    <tr key={index} className="animate-pulse">
-                      <td className="pl-4 sm:pl-5 pr-2 sm:pr-3 py-4 text-center w-10">
-                        <div className="h-4 w-4 bg-gray-200 rounded mx-auto"></div>
-                      </td>
-                      <td className="pl-5 sm:pl-6 pr-3 sm:pr-4 py-4">
-                        <div className="h-4 bg-gray-200 rounded w-24 mb-2"></div>
-                        <div className="h-3 bg-gray-200 rounded w-32"></div>
-                      </td>
-                      <td className="hidden md:table-cell px-6 py-4">
-                        <div className="h-4 bg-gray-200 rounded w-24"></div>
-                      </td>
-                      <td className="hidden lg:table-cell px-6 py-4">
-                        <div className="h-4 bg-gray-200 rounded w-28"></div>
-                      </td>
-                      <td className="hidden xl:table-cell px-6 py-4 text-center">
-                        <div className="h-4 bg-gray-200 rounded w-12 mx-auto"></div>
-                      </td>
-                      <td className="px-2 sm:px-6 py-4 text-right">
-                        <div className="flex justify-end space-x-2">
-                          <div className="h-6 w-6 bg-gray-200 rounded-full"></div>
-                          <div className="h-6 w-6 bg-gray-200 rounded-full"></div>
-                          <div className="h-6 w-6 bg-gray-200 rounded-full"></div>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              {/* Skeleton pagination */}
-              <div className="bg-gray-50 px-3 sm:px-6 py-4 flex items-center justify-between border-t border-gray-200">
-                <div className="flex justify-between w-full">
-                  <div className="h-4 bg-gray-200 rounded w-40"></div>
-                  <div className="flex space-x-1">
-                    <div className="h-8 w-8 bg-gray-200 rounded"></div>
-                    <div className="h-8 w-8 bg-gray-200 rounded"></div>
-                    <div className="h-8 w-8 bg-gray-200 rounded"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-      
-      {/* Data table with subtle loading for subsequent loads */}
-      {!initialLoading && (
-        <div className="overflow-x-auto -mx-4 sm:-mx-6 lg:-mx-8 w-auto relative">
-          <div className="w-full max-w-none align-middle">
-            <div className="overflow-hidden border border-gray-200 rounded-lg">
-              {/* Semi-transparent overlay only when actively loading */}
-              {tableLoading && (
-                <div className="absolute inset-0 bg-gray-50 bg-opacity-40 z-10 pointer-events-none">
-                  {/* We don't need any content here, just a subtle overlay */}
-                </div>
-              )}
-              
-              <table className={`w-full table-fixed divide-y divide-gray-200 ${tableLoading ? 'opacity-70' : ''}`}>
-                <thead>
-                  <tr>
-                    <th scope="col" className="pl-4 sm:pl-5 pr-2 sm:pr-3 py-3 text-center w-10 text-xs font-semibold uppercase tracking-wide text-gray-500">#</th>
-                    <th scope="col" className="pl-5 sm:pl-6 pr-3 sm:pr-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Region/Description</th>
-                    <th scope="col" className="hidden md:table-cell px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Municipality</th>
-                    <th scope="col" className="hidden lg:table-cell px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Subdivision</th>
-                    <th scope="col" className="hidden xl:table-cell px-6 py-3 text-center text-xs font-semibold uppercase tracking-wide text-gray-500">Wait Time</th>
-                    <th scope="col" className="px-2 sm:px-6 py-3 text-right text-xs font-semibold uppercase tracking-wide text-gray-500">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
-                  {filteredCentres.length > 0 ? (
-                    filteredCentres.map((centre, index) => (
-                      <tr key={centre.id} className="hover:bg-gray-50 transition-colors">
-                        <td className="pl-4 sm:pl-5 pr-2 sm:pr-3 py-3 sm:py-5 text-center text-sm sm:text-base font-semibold text-gray-700 w-10">
-                          {(pagination.page - 1) * pagination.limit + index + 1}
-                        </td>
-                        <td className="pl-5 sm:pl-6 pr-3 sm:pr-4 py-3 sm:py-5">
-                          <div className="text-xs sm:text-sm font-medium text-gray-900">{centre.region}</div>
-                          <div className="text-xs sm:text-sm text-gray-500 mt-1 line-clamp-2">
-                            {centre.description}
-                          </div>
-                          <div className="text-xs sm:text-sm text-gray-500 mt-1 sm:hidden">
-                            {/* Show important info that's hidden in mobile */}
-                            <span>{centre.municipalities}</span>
-                          </div>
-                        </td>
-                        <td className="hidden md:table-cell px-6 py-3 sm:py-5">
-                          <div className="text-xs sm:text-sm text-gray-900">{centre.municipalities}</div>
-                        </td>
-                        <td className="hidden lg:table-cell px-6 py-3 sm:py-5">
-                          <div className="text-xs sm:text-sm text-gray-900">{centre.subdivision}</div>
-                        </td>
-                        <td className="hidden xl:table-cell px-6 py-3 sm:py-5 whitespace-nowrap text-center">
-                          <span className="text-xs sm:text-sm font-medium text-gray-900">{centre.wait_time}</span>
-                        </td>
-                        <td className="px-2 sm:px-6 py-3 sm:py-5 whitespace-nowrap text-right">
-                          <div className="flex justify-end space-x-2">
-                            <button
-                              onClick={() => handleViewCentre(centre)}
-                              className="p-1.5 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200"
-                              title="View Centre"
-                            >
-                              <Icon name="eye" className="h-4 w-4" />
-                            </button>
-                            <button
-                              onClick={() => handleEditCentre(centre)}
-                              className="p-1.5 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200"
-                              title="Edit Centre"
-                            >
-                              <Icon name="edit" className="h-4 w-4" />
-                            </button>
-                            <button
-                              onClick={() => handleDirectDelete(centre.id, centre.name)}
-                              className="p-1.5 rounded-full bg-gray-100 text-red-600 hover:bg-red-100"
-                              title="Delete Centre"
-                            >
-                              <Icon name="trash" className="h-4 w-4" />
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))
-                  ) : (
-                    <tr>
-                      <td colSpan="7" className="px-6 py-10 text-center">
-                        <div className="flex flex-col items-center justify-center">
-                          <Icon name="empty" className="w-12 h-12 text-gray-400 mb-3" />
-                          <p className="text-lg font-medium text-gray-500">No centres found</p>
-                          <p className="text-base text-gray-400 mt-1">Try adjusting your search or filter criteria</p>
-                        </div>
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            
-              {/* Pagination */}
-              <Pagination
-                page={pagination.page}
-                totalPages={pagination.pages}
-                totalItems={pagination.total}
-                pageSize={pagination.limit}
-                onPageChange={handlePageChange}
-              />
-            </div>
-          </div>
-        </div>
-      )}
+
+      {error && notice('error', error)}
+      {successMessage && notice('success', successMessage, () => setSuccessMessage(null))}
+
+      <DataTable
+        columns={columns}
+        rows={initialLoading ? [] : filteredCentres}
+        loading={initialLoading || tableLoading}
+        empty={{ title: 'No centres found', text: 'Try adjusting your search.' }}
+        pagination={{
+          page: pagination.page,
+          totalPages: pagination.pages,
+          totalItems: pagination.total,
+          pageSize: pagination.limit,
+          onPageChange: handlePageChange,
+        }}
+      />
 
       {/* View Centre Modal */}
       {isViewModalOpen && (

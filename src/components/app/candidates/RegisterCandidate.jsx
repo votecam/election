@@ -342,7 +342,7 @@ const RegisterCandidate = () => {
     <div className="w-full max-w-5xl mx-auto">
       <div ref={topRef} id="top" className="mb-6">
         <h1 className="text-3xl font-bold text-gray-900">Register New Candidate</h1>
-        <p className="text-base text-gray-600 mt-3">Complete the form below to add a candidate to the electoral system</p>
+        <p className="mt-2 text-base text-gray-600">Complete the form below to add a candidate to the electoral system</p>
       </div>
       
       {/* Success Message */}
