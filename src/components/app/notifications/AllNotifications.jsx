@@ -2,74 +2,75 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import apiService from '../../../services/apiService';
 import Icon from '../../common/Icon';
+import SearchInput from '../../common/SearchInput';
 
-// Move formatDate function outside of components
 const formatDate = (dateString) => {
   const options = { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' };
   return new Date(dateString).toLocaleDateString(undefined, options);
 };
 
-// Skeleton loader component for notification cards
-const SkeletonNotificationCard = () => {
-  return (
-    <div className="bg-white rounded-xl border border-gray-200 overflow-hidden animate-pulse">
-      <div className="p-5">
-        <div className="h-6 bg-gray-200 rounded w-3/4 mb-4"></div>
-        <div className="space-y-2 mb-4">
-          <div className="h-4 bg-gray-200 rounded w-full"></div>
-          <div className="h-4 bg-gray-200 rounded w-full"></div>
-          <div className="h-4 bg-gray-200 rounded w-5/6"></div>
-        </div>
-        <div className="pt-3 mt-2 border-t border-gray-50 flex justify-between">
-          <div className="h-4 bg-gray-200 rounded w-1/3"></div>
-          <div className="h-6 bg-gray-200 rounded-full w-6"></div>
-        </div>
-      </div>
+// "2 min ago", "4 hr ago", "Yesterday, 11:42", "3 days ago", then a date
+const timeAgo = (dateString) => {
+  const date = new Date(dateString);
+  if (Number.isNaN(date.getTime())) return '';
+  const diff = (Date.now() - date.getTime()) / 1000;
+  if (diff < 60) return 'Just now';
+  if (diff < 3600) return `${Math.floor(diff / 60)} min ago`;
+
+  const startOfToday = new Date();
+  startOfToday.setHours(0, 0, 0, 0);
+  if (date >= startOfToday) return `${Math.floor(diff / 3600)} hr ago`;
+
+  const startOfYesterday = new Date(startOfToday);
+  startOfYesterday.setDate(startOfYesterday.getDate() - 1);
+  if (date >= startOfYesterday) {
+    const hhmm = date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    return `Yesterday, ${hhmm}`;
+  }
+
+  const days = Math.ceil((startOfToday - date) / 86400000);
+  if (days < 7) return `${days} days ago`;
+  return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+};
+
+const SkeletonNotificationRow = () => (
+  <div className="flex items-start justify-between gap-6 px-5 py-4 animate-pulse">
+    <div className="flex-1">
+      <div className="h-4 bg-gray-200 rounded w-1/3 mb-2"></div>
+      <div className="h-3.5 bg-gray-200 rounded w-2/3"></div>
     </div>
-  );
-};
+    <div className="flex flex-col items-end gap-2">
+      <div className="h-5 bg-gray-200 rounded-full w-16"></div>
+      <div className="h-3 bg-gray-200 rounded w-14"></div>
+    </div>
+  </div>
+);
 
-const NotificationCard = ({ notification, onDelete }) => {
-  return (
-    <article className="group flex flex-col rounded-xl border border-gray-200 bg-white p-5 transition-colors hover:border-emerald-300">
-      <div className="flex items-start gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
-          <Icon name="megaphone" className="h-5 w-5" />
+const NotificationRow = ({ notification, onDelete }) => (
+  <article className="group flex items-start justify-between gap-6 px-5 py-4">
+    <div className="min-w-0 flex-1">
+      <h3 className="text-[15px] font-medium text-gray-900 break-words">{notification.title}</h3>
+      <p className="mt-1 whitespace-pre-line break-words text-sm leading-relaxed text-gray-600">{notification.body}</p>
+    </div>
+    <div className="flex shrink-0 items-start gap-2">
+      <div className="flex flex-col items-end gap-1.5">
+        <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+          All users
         </span>
-        <div className="min-w-0 flex-1">
-          <h3 className="line-clamp-2 text-base font-semibold leading-snug text-gray-900" title={notification.title}>
-            {notification.title}
-          </h3>
-          <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-gray-500">
-            <Icon name="clock" className="h-3.5 w-3.5" />
-            {notification.time || formatDate(notification.createdAt)}
-          </p>
-        </div>
-        <button
-          onClick={() => onDelete(notification.id)}
-          aria-label="Delete notification"
-          className="-mr-1.5 -mt-1.5 rounded-lg p-1.5 text-gray-400 transition-colors hover:bg-red-50 hover:text-red-600 focus:bg-red-50 focus:text-red-600 focus:outline-none"
-        >
-          <Icon name="trash" className="h-[18px] w-[18px]" />
-        </button>
-      </div>
-
-      <p className="mt-4 line-clamp-4 flex-1 whitespace-pre-line text-sm leading-relaxed text-gray-600">
-        {notification.body}
-      </p>
-
-      <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-3">
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-500">
-          <Icon name="users" className="h-4 w-4" />
-          Sent to all app users
-        </span>
-        <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
-          System
+        <span className="whitespace-nowrap text-xs text-gray-500" title={formatDate(notification.createdAt)}>
+          {timeAgo(notification.createdAt)}
         </span>
       </div>
-    </article>
-  );
-};
+      <button
+        onClick={() => onDelete(notification.id)}
+        aria-label="Delete notification"
+        className="rounded-md p-1.5 text-gray-400 opacity-0 transition hover:bg-red-50 hover:text-red-600 focus:opacity-100 focus:outline-none group-hover:opacity-100"
+      >
+        <Icon name="trash" className="h-4 w-4" />
+      </button>
+    </div>
+  </article>
+);
 
 const AllNotifications = () => {
   const [notifications, setNotifications] = useState([]);
@@ -78,21 +79,22 @@ const AllNotifications = () => {
   const [deleteSuccess, setDeleteSuccess] = useState(false);
   const [deleteError, setDeleteError] = useState(null);
   const [confirmDelete, setConfirmDelete] = useState(null);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [sortOption, setSortOption] = useState('newest');
   const [pagination, setPagination] = useState({
     total: 0,
     page: 1,
     limit: 10,
     pages: 1
   });
-  
+
   const fetchNotifications = async () => {
     setLoading(true);
     setError(null);
-    
+
     try {
-      // Using the correct endpoint and response structure
       const response = await apiService.notifications.getAll(pagination.page, pagination.limit);
-      
+
       if (response && response.status === 'success') {
         setNotifications(response.data.notifications || []);
         setPagination(response.data.pagination);
@@ -106,32 +108,27 @@ const AllNotifications = () => {
       setLoading(false);
     }
   };
-  
+
   useEffect(() => {
     fetchNotifications();
   }, [pagination.page]);
-  
+
   const handleDeleteClick = (id) => {
     setConfirmDelete(id);
   };
-  
+
   const handleCancelDelete = () => {
     setConfirmDelete(null);
   };
-  
+
   const handleConfirmDelete = async (id) => {
     try {
-      // Assuming the API service has a notifications.delete method
       const response = await apiService.notifications.delete(id);
-      
+
       if (response && response.status === 'success') {
         setDeleteSuccess(true);
         setConfirmDelete(null);
-        
-        // Remove the deleted notification from the state
         setNotifications(prev => prev.filter(notification => notification.id !== id));
-        
-        // Clear the success message after a few seconds
         setTimeout(() => {
           setDeleteSuccess(false);
         }, 3000);
@@ -141,28 +138,28 @@ const AllNotifications = () => {
     } catch (error) {
       console.error('Error deleting notification:', error);
       setDeleteError(error.message || 'An error occurred while deleting the notification.');
-      
-      // Clear the error message after a few seconds
       setTimeout(() => {
         setDeleteError(null);
       }, 3000);
     }
   };
-  
-  // Update time formatting function to handle API response time format
-  const formatTime = (timeString) => {
-    // If the time is already formatted like "1 minute ago", return as is
-    if (timeString && (timeString.includes('ago') || timeString.includes('at'))) {
-      return timeString;
-    }
-    
-    // Otherwise format as date
-    return formatDate(timeString);
-  };
-  
+
+  // Search and sort the current page
+  const visibleNotifications = notifications
+    .filter((n) => {
+      if (!searchTerm) return true;
+      const q = searchTerm.toLowerCase();
+      return (n.title || '').toLowerCase().includes(q) || (n.body || '').toLowerCase().includes(q);
+    })
+    .sort((a, b) =>
+      sortOption === 'oldest'
+        ? new Date(a.createdAt) - new Date(b.createdAt)
+        : new Date(b.createdAt) - new Date(a.createdAt)
+    );
+
   return (
-    <div className="container mx-auto px-4 py-8">
-      {/* Delete confirmation modal - outside of cards */}
+    <div className="w-full max-w-7xl mx-auto">
+      {/* Delete confirmation modal */}
       {confirmDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/40 p-4">
           <div className="bg-white rounded-xl border border-gray-200 p-6 max-w-md w-full">
@@ -192,25 +189,43 @@ const AllNotifications = () => {
         </div>
       )}
 
-      <header className="mb-6">
-        <div className="flex justify-between items-center">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-800">All Notifications</h1>
-            <p className="text-gray-600 text-lg mt-2">Manage notifications sent to users and staff</p>
+      {/* Toolbar: search and sort on the left, create on the right */}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <SearchInput
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            onClear={() => setSearchTerm('')}
+            placeholder="Search notifications..."
+            className="w-full sm:w-72"
+          />
+          <div className="relative">
+            <select
+              value={sortOption}
+              onChange={(e) => setSortOption(e.target.value)}
+              className="appearance-none py-2 pl-3 pr-10 border border-gray-300 rounded-sm bg-white text-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
+            >
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+            </select>
+            <Icon
+              name="chevron-down"
+              className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"
+            />
           </div>
-          
-          <Link
-            to="/app/notifications/create"
-            className="px-5 py-2.5 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 focus:outline-none focus:ring-4 focus:ring-emerald-200 transition duration-150 flex items-center"
-          >
-            <Icon name="plus" className="w-5 h-5 mr-1.5" />
-            Create Notification
-          </Link>
         </div>
-      </header>
-      
+
+        <Link
+          to="/app/notifications/create"
+          className="inline-flex items-center px-5 py-2 border border-transparent text-sm font-semibold rounded-lg text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-colors duration-200"
+        >
+          <Icon name="plus" className="w-5 h-5 mr-2" />
+          Create Notification
+        </Link>
+      </div>
+
       {deleteSuccess && (
-        <div className="mb-6 bg-green-50 border-l-4 border-green-500 p-4">
+        <div className="mb-4 bg-green-50 border-l-4 border-green-500 p-4">
           <div className="flex">
             <div className="flex-shrink-0">
               <Icon name="check-circle" className="h-5 w-5 text-green-500" />
@@ -223,9 +238,9 @@ const AllNotifications = () => {
           </div>
         </div>
       )}
-      
+
       {deleteError && (
-        <div className="mb-6 bg-red-50 border-l-4 border-red-500 p-4">
+        <div className="mb-4 bg-red-50 border-l-4 border-red-500 p-4">
           <div className="flex">
             <div className="flex-shrink-0">
               <Icon name="x-circle" className="h-5 w-5 text-red-500" />
@@ -238,11 +253,11 @@ const AllNotifications = () => {
           </div>
         </div>
       )}
-      
+
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="bg-white border border-gray-100 rounded-sm divide-y divide-gray-100">
           {[...Array(6)].map((_, index) => (
-            <SkeletonNotificationCard key={index} />
+            <SkeletonNotificationRow key={index} />
           ))}
         </div>
       ) : error ? (
@@ -267,7 +282,7 @@ const AllNotifications = () => {
           </div>
         </div>
       ) : notifications.length === 0 ? (
-        <div className="bg-white rounded-xl border border-gray-200 p-8 text-center">
+        <div className="bg-white border border-gray-100 rounded-sm p-8 text-center">
           <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-gray-100">
             <Icon name="bell" className="h-8 w-8 text-gray-400" />
           </div>
@@ -283,21 +298,25 @@ const AllNotifications = () => {
             </Link>
           </div>
         </div>
+      ) : visibleNotifications.length === 0 ? (
+        <div className="bg-white border border-gray-100 rounded-sm p-8 text-center text-sm text-gray-500">
+          No notifications match your search
+        </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {notifications.map(notification => (
-            <NotificationCard 
-              key={notification.id} 
-              notification={notification} 
+        <div className="bg-white border border-gray-100 rounded-sm divide-y divide-gray-100">
+          {visibleNotifications.map(notification => (
+            <NotificationRow
+              key={notification.id}
+              notification={notification}
               onDelete={handleDeleteClick}
             />
           ))}
         </div>
       )}
 
-      {/* Add pagination controls if there's more than one page */}
+      {/* Pagination */}
       {!loading && !error && notifications.length > 0 && pagination.pages > 1 && (
-        <div className="mt-6 flex justify-center">
+        <div className="mt-4 flex justify-center">
           <nav className="relative z-0 inline-flex -space-x-px" aria-label="Pagination">
             <button
               onClick={() => setPagination(prev => ({ ...prev, page: Math.max(1, prev.page - 1) }))}
@@ -309,8 +328,7 @@ const AllNotifications = () => {
               <span className="sr-only">Previous</span>
               <Icon name="chevron-left" className="h-5 w-5" />
             </button>
-            
-            {/* Page numbers */}
+
             {Array.from({ length: pagination.pages }, (_, i) => i + 1).map(page => (
               <button
                 key={page}
@@ -324,7 +342,7 @@ const AllNotifications = () => {
                 {page}
               </button>
             ))}
-            
+
             <button
               onClick={() => setPagination(prev => ({ ...prev, page: Math.min(prev.pages, prev.page + 1) }))}
               disabled={pagination.page === pagination.pages}
@@ -342,4 +360,4 @@ const AllNotifications = () => {
   );
 };
 
-export default AllNotifications; 
+export default AllNotifications;
