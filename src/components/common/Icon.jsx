@@ -72,6 +72,11 @@ const ICONS = {
 
   // navigation
   'chevron-down': <path d="M6.5 9.5l5.5 5.5 5.5-5.5" />,
+  // incident priority
+  'priority-low': <path d="M7 10l5 5 5-5" />,
+  'priority-medium': <path d="M6.5 9.5h11M6.5 14.5h11" />,
+  'priority-high': <path d="M7 14.5l5-5 5 5" />,
+  'priority-critical': <path d="M7 12l5-5 5 5M7 17.5l5-5 5 5" />,
   // sidebar panel with an arrow: points left to collapse, right to expand
   'sidebar-collapse': (
     <>

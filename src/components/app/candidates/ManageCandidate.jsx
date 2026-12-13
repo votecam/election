@@ -461,19 +461,19 @@ const ManageCandidate = () => {
       {/* Skeleton Table */}
       {loading && (
         <div className="overflow-hidden border border-gray-200 rounded-lg">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+          <table className="min-w-full divide-y divide-gray-100">
+            <thead>
               <tr>
-                <th scope="col" className="px-6 py-4 text-left text-base font-medium text-gray-700">#</th>
-                <th scope="col" className="px-6 py-4 text-left text-base font-medium text-gray-700">Photo</th>
-                <th scope="col" className="px-6 py-4 text-left text-base font-medium text-gray-700">Candidate Name</th>
-                <th scope="col" className="px-6 py-4 text-left text-base font-medium text-gray-700">Party</th>
-                <th scope="col" className="px-6 py-4 text-left text-base font-medium text-gray-700">Position</th>
-                <th scope="col" className="px-6 py-4 text-left text-base font-medium text-gray-700">Election Type</th>
-                <th scope="col" className="px-6 py-4 text-right text-base font-medium text-gray-700">Actions</th>
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">#</th>
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Photo</th>
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Candidate Name</th>
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Party</th>
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Position</th>
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Election Type</th>
+                <th scope="col" className="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wide text-gray-500">Actions</th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
+            <tbody className="bg-white divide-y divide-gray-100">
               {[...Array(5)].map((_, index) => (
                 <SkeletonTableRow key={index} />
               ))}
@@ -500,19 +500,19 @@ const ManageCandidate = () => {
       {/* Candidates Table */}
       {!loading && !error && (
         <div className="overflow-hidden border border-gray-200 rounded-lg">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+          <table className="min-w-full divide-y divide-gray-100">
+            <thead>
               <tr>
-                <th scope="col" className="px-6 py-4 text-left text-base font-medium text-gray-700">#</th>
-                <th scope="col" className="px-6 py-4 text-left text-base font-medium text-gray-700">Photo</th>
-                <th scope="col" className="px-6 py-4 text-left text-base font-medium text-gray-700">Candidate Name</th>
-                <th scope="col" className="px-6 py-4 text-left text-base font-medium text-gray-700">Party</th>
-                <th scope="col" className="px-6 py-4 text-left text-base font-medium text-gray-700">Position</th>
-                <th scope="col" className="px-6 py-4 text-left text-base font-medium text-gray-700">Election Type</th>
-                <th scope="col" className="px-6 py-4 text-right text-base font-medium text-gray-700">Actions</th>
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">#</th>
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Photo</th>
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Candidate Name</th>
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Party</th>
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Position</th>
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Election Type</th>
+                <th scope="col" className="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wide text-gray-500">Actions</th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
+            <tbody className="bg-white divide-y divide-gray-100">
               {filteredCandidates.length > 0 ? (
                 filteredCandidates.map((candidate, index) => (
                   <tr key={candidate.id} className="hover:bg-gray-50 transition-colors">

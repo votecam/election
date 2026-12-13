@@ -1,271 +1,202 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import ViewReportModal from './ViewReportModal';
 import Icon from '../../../common/Icon';
+import StatusBadge from '../../../common/StatusBadge';
+import PriorityBadge from '../../../common/PriorityBadge';
+import t from '../../../common/tableStyles';
 
-const ReportsTable = ({ filteredReports, pagination, onPageChange, loading, error }) => {
+const ITEMS_PER_PAGE = 10;
+
+const formatDate = (dateString) => {
+  if (!dateString) return '—';
+  return new Date(dateString).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+};
+
+const formatTime = (dateString) => {
+  if (!dateString) return '';
+  return new Date(dateString).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+};
+
+const formatIncidentType = (type) => {
+  if (!type) return 'Unknown';
+  return type.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+};
+
+const mediaCount = (report, kind) => (report.media || []).filter(m => m.type === kind).length;
+
+// Incident reports table shared by All Reports and Manage Reports.
+// `renderActions(report, openView)` lets a page add its own buttons.
+const ReportsTable = ({ filteredReports, loading, error, renderActions, showReporter = true }) => {
   const [isViewModalOpen, setIsViewModalOpen] = useState(false);
   const [selectedReport, setSelectedReport] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 10;
 
-  // Get status badge styling
-  const getStatusBadge = (status) => {
-    const styles = {
-      'pending': 'bg-yellow-100 text-yellow-800',
-      'investigating': 'bg-blue-100 text-blue-800',
-      'resolved': 'bg-green-100 text-green-800',
-      'dismissed': 'bg-red-100 text-red-800',
-      'Pending': 'bg-yellow-100 text-yellow-800',
-      'Approved': 'bg-green-100 text-green-800',
-      'Rejected': 'bg-red-100 text-red-800',
-      'Disabled': 'bg-gray-100 text-gray-800'
-    };
-    return styles[status] || 'bg-gray-100 text-gray-800';
-  };
+  const totalPages = Math.max(1, Math.ceil(filteredReports.length / ITEMS_PER_PAGE));
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const endIndex = startIndex + ITEMS_PER_PAGE;
+  const paginatedReports = useMemo(
+    () => filteredReports.slice(startIndex, endIndex),
+    [filteredReports, startIndex, endIndex]
+  );
 
-  // Get priority badge styling
-  const getPriorityBadge = (priority) => {
-    const styles = {
-      'critical': 'bg-red-100 text-red-800',
-      'high': 'bg-orange-100 text-orange-800',
-      'medium': 'bg-yellow-100 text-yellow-800',
-      'low': 'bg-green-100 text-green-800',
-      'High': 'bg-red-100 text-red-800',
-      'Medium': 'bg-yellow-100 text-yellow-800',
-      'Low': 'bg-green-100 text-green-800'
-    };
-    return styles[priority] || 'bg-gray-100 text-gray-800';
-  };
-
-  // Format date for display
-  const formatDate = (dateString) => {
-    if (!dateString) return 'N/A';
-    const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric'
-    });
-  };
-
-  // Format incident type for display
-  const formatIncidentType = (type) => {
-    if (!type) return 'Unknown';
-    return type.split('_').map(word => 
-      word.charAt(0).toUpperCase() + word.slice(1)
-    ).join(' ');
-  };
-
-  // Pagination logic
-  const totalPages = Math.ceil(filteredReports.length / itemsPerPage);
-  const startIndex = (currentPage - 1) * itemsPerPage;
-  const endIndex = startIndex + itemsPerPage;
-  const paginatedReports = useMemo(() => {
-    return filteredReports.slice(startIndex, endIndex);
-  }, [filteredReports, startIndex, endIndex]);
-
-  const handlePageChange = (newPage) => {
-    if (newPage >= 1 && newPage <= totalPages) {
-      setCurrentPage(newPage);
-    }
-  };
-
-  // Reset to first page when filteredReports changes
+  // Back to page 1 when the list changes (filters)
   useEffect(() => {
     setCurrentPage(1);
   }, [filteredReports]);
 
-  const handleViewReport = (report) => {
+  const openView = (report) => {
     setSelectedReport(report);
     setIsViewModalOpen(true);
   };
 
+  const pageButton = (active, disabled) =>
+    `min-w-[2.25rem] px-3 py-1.5 text-sm font-medium rounded-sm border transition-colors ${
+      active
+        ? 'text-white bg-emerald-600 border-emerald-600'
+        : disabled
+          ? 'text-gray-300 bg-white border-gray-100 cursor-not-allowed'
+          : 'text-gray-700 bg-white border-gray-200 hover:bg-gray-50'
+    }`;
+
   return (
     <>
-      <div className="bg-white rounded-xl border border-gray-200">
-        <div className="px-6 py-4 bg-gray-50 border-b border-gray-200">
-          <h2 className="text-xl font-semibold text-gray-800">Incident Reports Overview</h2>
+      {error && (
+        <div className="mb-3 flex items-center gap-2 border border-red-200 bg-white rounded-sm px-4 py-3 text-sm text-red-700">
+          <Icon name="x-circle" className="h-5 w-5 text-red-500" />
+          {error}
         </div>
-        
-        {error && (
-          <div className="p-4 bg-red-50 border-b border-red-200">
-            <div className="flex">
-              <div className="flex-shrink-0">
-                <Icon name="x-circle" className="h-5 w-5 text-red-400" />
-              </div>
-              <div className="ml-3">
-                <p className="text-sm font-medium text-red-800">{error}</p>
-              </div>
-            </div>
-          </div>
-        )}
-        
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-100">
-              <tr>
-                <th className="px-4 py-3 text-left text-base font-semibold text-gray-600 uppercase tracking-wider min-w-[60px]">#</th>
-                <th className="px-4 py-3 text-left text-base font-semibold text-gray-600 uppercase tracking-wider min-w-[300px]">Incident Details</th>
-                <th className="px-4 py-3 text-left text-base font-semibold text-gray-600 uppercase tracking-wider min-w-[120px]">Reporter</th>
-                <th className="px-4 py-3 text-left text-base font-semibold text-gray-600 uppercase tracking-wider min-w-[140px]">Type</th>
-                <th className="px-4 py-3 text-left text-base font-semibold text-gray-600 uppercase tracking-wider min-w-[100px]">Priority</th>
-                <th className="px-4 py-3 text-left text-base font-semibold text-gray-600 uppercase tracking-wider min-w-[100px]">Status</th>
-                <th className="px-4 py-3 text-left text-base font-semibold text-gray-600 uppercase tracking-wider min-w-[120px]">Date & Time</th>
-                <th className="px-4 py-3 text-left text-base font-semibold text-gray-600 uppercase tracking-wider min-w-[100px]">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
-              {paginatedReports.map((report, index) => (
-                <tr key={report._id || report.id} className="hover:bg-gray-50">
-                  <td className="px-4 py-4 whitespace-normal">
-                    <div className="text-lg font-bold text-gray-800 text-center">
-                      {startIndex + index + 1}
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 whitespace-normal">
-                    <div className="space-y-2">
-                      <div className="text-lg font-semibold text-gray-900 leading-tight">{report.title}</div>
-                      <div className="text-base text-gray-600 leading-relaxed max-w-md">{report.description}</div>
-                      <div className="flex flex-wrap items-center gap-2 text-sm">
-                        <span className="bg-gray-100 px-3 py-1.5 rounded-md text-sm">#{report.referenceNumber}</span>
-                        {report.location && (
-                          <span className="flex items-center text-gray-500">
-                            <Icon name="map-pin" className="w-4 h-4 mr-1 flex-shrink-0" />
-                            <span className="truncate max-w-[150px]">{report.location}</span>
-                          </span>
-                        )}
-                        {report.media && report.media.length > 0 && (
-                          <div className="flex items-center space-x-3 text-gray-500">
-                            {report.media.filter(m => m.type === 'image').length > 0 && (
-                              <span className="flex items-center">
-                                <Icon name="image" className="w-4 h-4 mr-1 flex-shrink-0" />
-                                {report.media.filter(m => m.type === 'image').length} image(s)
-                              </span>
-                            )}
-                            {report.media.filter(m => m.type === 'video').length > 0 && (
-                              <span className="flex items-center">
-                                <Icon name="video" className="w-4 h-4 mr-1 flex-shrink-0" />
-                                {report.media.filter(m => m.type === 'video').length} video(s)
-                              </span>
-                            )}
-                            {report.media.filter(m => m.type === 'audio').length > 0 && (
-                              <span className="flex items-center">
-                                <Icon name="mic" className="w-4 h-4 mr-1 flex-shrink-0" />
-                                {report.media.filter(m => m.type === 'audio').length} voice note(s)
-                              </span>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 whitespace-normal">
-                    <div className="text-base font-medium text-gray-900">{report.reporter?.name || 'Anonymous'}</div>
-                    {report.reporter?.isAnonymous && (
-                      <div className="text-sm text-gray-500 mt-1">Anonymous Report</div>
+      )}
+
+      <div className={`${t.wrap} ${loading ? 'opacity-60' : ''}`}>
+        <table className={t.table}>
+          <thead>
+            <tr>
+              <th className={`${t.th} w-12`}>#</th>
+              <th className={`${t.th} min-w-[240px]`}>Incident</th>
+              {showReporter && <th className={t.th}>Reporter</th>}
+              <th className={t.th}>Type</th>
+              <th className={t.th}>Priority</th>
+              <th className={t.th}>Status</th>
+              <th className={t.th}>Date</th>
+              <th className={`${t.th} text-right`}>Actions</th>
+            </tr>
+          </thead>
+          <tbody className={t.tbody}>
+            {paginatedReports.map((report, index) => {
+              const images = mediaCount(report, 'image');
+              const videos = mediaCount(report, 'video');
+              const audio = mediaCount(report, 'audio');
+              return (
+                <tr key={report._id || report.id} className={t.tr}>
+                  <td className={`${t.td} text-gray-400`}>{startIndex + index + 1}</td>
+                  <td className={t.td}>
+                    <div className="font-medium text-gray-900">{report.title}</div>
+                    {report.description && (
+                      <div className="mt-0.5 line-clamp-1 max-w-xs text-gray-500">{report.description}</div>
                     )}
+                    <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500">
+                      {report.referenceNumber && (
+                        <span className="rounded-sm border border-gray-200 px-1.5 py-0.5 font-medium text-gray-600">
+                          #{report.referenceNumber}
+                        </span>
+                      )}
+                      {report.location && report.location !== 'Unknown Location' && (
+                        <span className="inline-flex items-center gap-1">
+                          <Icon name="map-pin" className="h-3.5 w-3.5" />
+                          <span className="max-w-[180px] truncate">{report.location}</span>
+                        </span>
+                      )}
+                      {images > 0 && (
+                        <span className="inline-flex items-center gap-1">
+                          <Icon name="image" className="h-3.5 w-3.5" />{images}
+                        </span>
+                      )}
+                      {videos > 0 && (
+                        <span className="inline-flex items-center gap-1">
+                          <Icon name="video" className="h-3.5 w-3.5" />{videos}
+                        </span>
+                      )}
+                      {audio > 0 && (
+                        <span className="inline-flex items-center gap-1">
+                          <Icon name="mic" className="h-3.5 w-3.5" />{audio}
+                        </span>
+                      )}
+                    </div>
                   </td>
-                  <td className="px-4 py-4 whitespace-normal">
-                    <div className="text-base text-gray-900 leading-tight">{formatIncidentType(report.type)}</div>
+                  {showReporter && (
+                    <td className={`${t.td} whitespace-nowrap`}>
+                    {report.reporter?.name || report.reporter?.fullDetails?.name || 'Anonymous'}
                   </td>
-                  <td className="px-4 py-4 whitespace-normal">
-                    <span className={`inline-flex items-center px-3 py-1.5 rounded-full text-sm font-semibold ${getPriorityBadge(report.priority)}`}>
-                      {report.priority?.charAt(0).toUpperCase() + report.priority?.slice(1)}
-                    </span>
+                  )}
+                  <td className={`${t.td} min-w-[120px]`}>{formatIncidentType(report.type)}</td>
+                  <td className={t.td}><PriorityBadge priority={report.priority} /></td>
+                  <td className={t.td}><StatusBadge status={report.status} /></td>
+                  <td className={`${t.td} whitespace-nowrap`}>
+                    <div>{formatDate(report.createdAt)}</div>
+                    <div className="text-xs text-gray-400">{report.time || formatTime(report.createdAt)}</div>
                   </td>
-                  <td className="px-4 py-4 whitespace-normal">
-                    <span className={`inline-flex items-center px-3 py-1.5 rounded-full text-sm font-semibold ${getStatusBadge(report.status)}`}>
-                      {report.status?.charAt(0).toUpperCase() + report.status?.slice(1)}
-                    </span>
-                  </td>
-                  <td className="px-4 py-4 whitespace-normal">
-                    <div className="text-base font-medium text-gray-900">{formatDate(report.createdAt)}</div>
-                    <div className="text-sm text-gray-500 mt-1">{report.time}</div>
-                  </td>
-                  <td className="px-4 py-4 whitespace-normal">
-                    <button
-                      onClick={() => handleViewReport(report)}
-report fix                      className="inline-flex items-center px-4 py-2.5 border border-emerald-300 text-sm font-semibold rounded-lg text-emerald-700 bg-emerald-50 hover:bg-emerald-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-all duration-200"
-                    >
-                      <Icon name="eye" className="w-4 h-4 mr-2" />
-                      View
-                    </button>
+                  <td className={`${t.td} text-right`}>
+                    <div className="flex items-center justify-end gap-1.5">
+                      {renderActions ? renderActions(report, openView) : null}
+                      <button
+                        onClick={() => openView(report)}
+                        title="View report"
+                        aria-label="View report"
+                        className={`inline-flex items-center gap-1.5 rounded-sm border border-gray-200 bg-white text-xs font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
+                          renderActions ? 'h-8 w-8 justify-center' : 'px-2.5 py-1.5'
+                        }`}
+                      >
+                        <Icon name="eye" className="h-4 w-4" />
+                        {!renderActions && 'View'}
+                      </button>
+                    </div>
                   </td>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      
+              );
+            })}
+          </tbody>
+        </table>
+
         {filteredReports.length === 0 && !loading && (
-          <div className="text-center py-12">
-            <Icon name="file-text" className="mx-auto h-12 w-12 text-gray-400" />
+          <div className="py-12 text-center">
+            <Icon name="file-text" className="mx-auto h-10 w-10 text-gray-300" />
             <h3 className="mt-2 text-sm font-medium text-gray-900">No incidents found</h3>
-            <p className="mt-1 text-sm text-gray-500">Try adjusting your search criteria or filters.</p>
+            <p className="mt-1 text-sm text-gray-500">Try adjusting your filters.</p>
           </div>
         )}
-
-        {/* Pagination Controls */}
-        {filteredReports.length > 0 && totalPages > 1 && (
-          <div className="px-6 py-4 bg-gray-50 border-t border-gray-200">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center text-sm text-gray-700">
-                <span>
-                  Showing {startIndex + 1} to {Math.min(endIndex, filteredReports.length)} of {filteredReports.length} results
-                </span>
-              </div>
-              
-              <div className="flex items-center space-x-2">
-                {/* Previous Button */}
-                <button
-                  onClick={() => handlePageChange(currentPage - 1)}
-                  disabled={currentPage === 1}
-                  className={`px-3 py-2 text-sm font-medium rounded-md border transition-colors ${
-                    currentPage === 1
-                      ? 'text-gray-400 bg-gray-100 border-gray-200 cursor-not-allowed'
-                      : 'text-gray-700 bg-white border-gray-300 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-emerald-500'
-                  }`}
-                >
-                  Previous
-                </button>
-
-                {/* Page Numbers */}
-                <div className="flex items-center space-x-1">
-                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-                    <button
-                      key={page}
-                      onClick={() => handlePageChange(page)}
-                      className={`px-3 py-2 text-sm font-medium rounded-md border transition-colors ${
-                        page === currentPage
-                          ? 'text-white bg-emerald-600 border-emerald-600'
-                          : 'text-gray-700 bg-white border-gray-300 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-emerald-500'
-                      }`}
-                    >
-                      {page}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Next Button */}
-                <button
-                  onClick={() => handlePageChange(currentPage + 1)}
-                  disabled={currentPage === totalPages}
-                  className={`px-3 py-2 text-sm font-medium rounded-md border transition-colors ${
-                    currentPage === totalPages
-                      ? 'text-gray-400 bg-gray-100 border-gray-200 cursor-not-allowed'
-                      : 'text-gray-700 bg-white border-gray-300 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-emerald-500'
-                  }`}
-                >
-                  Next
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
       </div>
 
-      {/* View Report Modal */}
+      {filteredReports.length > 0 && (
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm text-gray-500">
+          <span>
+            Showing {startIndex + 1} to {Math.min(endIndex, filteredReports.length)} of {filteredReports.length} reports
+          </span>
+          {totalPages > 1 && (
+            <div className="flex items-center gap-1">
+              <button
+                onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                disabled={currentPage === 1}
+                className={pageButton(false, currentPage === 1)}
+              >
+                Previous
+              </button>
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                <button key={page} onClick={() => setCurrentPage(page)} className={pageButton(page === currentPage, false)}>
+                  {page}
+                </button>
+              ))}
+              <button
+                onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+                disabled={currentPage === totalPages}
+                className={pageButton(false, currentPage === totalPages)}
+              >
+                Next
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
       <ViewReportModal
         isOpen={isViewModalOpen}
         onClose={() => setIsViewModalOpen(false)}

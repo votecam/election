@@ -1,374 +1,227 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import apiService from '../../../services/apiService';
 import Icon from '../../common/Icon';
 import SearchInput from '../../common/SearchInput';
+import StatusBadge from '../../common/StatusBadge';
+import t from '../../common/tableStyles';
+
+const roleLabel = (role) => {
+  const r = String(role || '').toUpperCase();
+  if (r === 'SUPER_ADMIN' || r === 'SUPERADMIN') return 'Super admin';
+  if (r === 'ADMIN') return 'Admin';
+  return role || '—';
+};
+
+const formatDate = (dateString) => {
+  if (!dateString) return '—';
+  return new Date(dateString).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+};
+
+const initials = (name = '') => {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return '?';
+  return ((parts[0][0] || '') + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
+};
 
 const ManageAdmins = () => {
   const [admins, setAdmins] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
-  const [filteredAdmins, setFilteredAdmins] = useState([]);
-  const [alert, setAlert] = useState({ show: false, type: '', message: '' });
-  
-  // State for delete confirmation
-  const [showDeleteConfirmation, setShowDeleteConfirmation] = useState(false);
-  const [adminToDelete, setAdminToDelete] = useState(null);
-
-  useEffect(() => {
-    fetchAdmins();
-  }, []);
-
-  useEffect(() => {
-    // Filter admins based on search term
-    const filtered = admins.filter(admin =>
-      admin.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      admin.email.toLowerCase().includes(searchTerm.toLowerCase())
-    );
-    setFilteredAdmins(filtered);
-  }, [admins, searchTerm]);
+  const [message, setMessage] = useState(null);
+  const [busyId, setBusyId] = useState(null);
+  const [confirm, setConfirm] = useState(null); // admin to disable
 
   const fetchAdmins = async () => {
     try {
       setLoading(true);
-      // This would be replaced with actual API call
-      // const response = await apiService.users.getAllAdministrators();
-      
-      // Mock data for now - replace with actual API call
-      const mockAdmins = [
-        {
-          id: 1,
-          name: 'John Doe',
-          email: 'john.doe@example.com',
-          role: 'Super Admin',
-          status: 'Active',
-          createdAt: '2024-01-15',
-          lastLogin: '2024-01-20'
-        },
-        {
-          id: 2,
-          name: 'Jane Smith',
-          email: 'jane.smith@example.com',
-          role: 'Admin',
-          status: 'Active',
-          createdAt: '2024-01-10',
-          lastLogin: '2024-01-19'
-        },
-        {
-          id: 3,
-          name: 'Mike Johnson',
-          email: 'mike.johnson@example.com',
-          role: 'Admin',
-          status: 'Inactive',
-          createdAt: '2024-01-05',
-          lastLogin: '2024-01-15'
-        }
-      ];
-      
-      setAdmins(mockAdmins);
-    } catch (error) {
-      setAlert({
-        show: true,
-        type: 'error',
-        message: 'Failed to fetch administrators'
-      });
+      setError(null);
+      const result = await apiService.users.getAdmins(1, 100);
+      setAdmins(result.data);
+    } catch (err) {
+      setError(err.message);
     } finally {
       setLoading(false);
     }
   };
 
-  const handleDeleteAdmin = (admin) => {
-    setAdminToDelete(admin);
-    setShowDeleteConfirmation(true);
+  useEffect(() => {
+    fetchAdmins();
+  }, []);
+
+  const q = searchTerm.trim().toLowerCase();
+  const filteredAdmins = admins.filter(a =>
+    !q || (a.name || '').toLowerCase().includes(q) || (a.email || '').toLowerCase().includes(q)
+  );
+
+  const flash = (type, text) => {
+    setMessage({ type, text });
+    setTimeout(() => setMessage(null), 3500);
   };
 
-  // Confirm delete admin
-  const confirmDeleteAdmin = async () => {
+  const setEnabled = async (admin, isEnabled) => {
     try {
-      // This would be replaced with actual API call
-      // await apiService.users.deleteAdministrator(adminToDelete.id);
-      
-      setAdmins(admins.filter(admin => admin.id !== adminToDelete.id));
-      
-      // Close the delete confirmation
-      setShowDeleteConfirmation(false);
-      setAdminToDelete(null);
-      
-      setAlert({
-        show: true,
-        type: 'success',
-        message: `${adminToDelete.name} has been deleted successfully`
-      });
-      
-      // Auto-hide success alert after 3 seconds
-      setTimeout(() => {
-        setAlert({ show: false, type: '', message: '' });
-      }, 3000);
-    } catch (error) {
-      setAlert({
-        show: true,
-        type: 'error',
-        message: 'Failed to delete administrator'
-      });
+      setBusyId(admin.id);
+      await apiService.users.setAdminEnabled(admin.id, isEnabled);
+      setAdmins(prev => prev.map(a => (a.id === admin.id ? { ...a, isEnabled } : a)));
+      flash('success', `${admin.name} is now ${isEnabled ? 'active' : 'disabled'}.`);
+    } catch (err) {
+      flash('error', err.message);
+    } finally {
+      setBusyId(null);
+      setConfirm(null);
     }
-  };
-  
-  // Cancel delete
-  const cancelDeleteAdmin = () => {
-    setShowDeleteConfirmation(false);
-    setAdminToDelete(null);
-  };
-
-  // Handle view admin details
-  const handleViewAdmin = (admin) => {
-    // This would open a view modal or navigate to a details page
-    // For now, we'll show an alert with admin details
-    alert(`Administrator Details:\n\nName: ${admin.name}\nEmail: ${admin.email}\nRole: ${admin.role}\nStatus: ${admin.status}\nCreated: ${formatDate(admin.createdAt)}\nLast Login: ${formatDate(admin.lastLogin)}`);
-  };
-
-  // Handle edit admin
-  const handleEditAdmin = (admin) => {
-    // This would open an edit modal or navigate to an edit page
-    // For now, we'll show an alert
-    alert(`Edit functionality for ${admin.name} would be implemented here.`);
-  };
-
-  const handleToggleStatus = async (adminId, currentStatus, adminName) => {
-    const newStatus = currentStatus === 'Active' ? 'Inactive' : 'Active';
-    
-    try {
-      // This would be replaced with actual API call
-      // await apiService.users.updateAdministratorStatus(adminId, newStatus);
-      
-      setAdmins(admins.map(admin => 
-        admin.id === adminId ? { ...admin, status: newStatus } : admin
-      ));
-      
-      setAlert({
-        show: true,
-        type: 'success',
-        message: `${adminName} status updated to ${newStatus}`
-      });
-      
-      // Auto-hide success alert after 3 seconds
-      setTimeout(() => {
-        setAlert({ show: false, type: '', message: '' });
-      }, 3000);
-    } catch (error) {
-      setAlert({
-        show: true,
-        type: 'error',
-        message: 'Failed to update administrator status'
-      });
-    }
-  };
-
-  const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric'
-    });
   };
 
   return (
     <div className="w-full max-w-7xl mx-auto">
-      <header className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-800">Manage Administrators</h1>
-        <p className="text-gray-600 text-lg mt-2">View and manage all administrator accounts</p>
-      </header>
+      {/* Toolbar */}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <SearchInput
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          onClear={() => setSearchTerm('')}
+          placeholder="Search administrators..."
+          className="w-full sm:w-72"
+        />
+        <Link
+          to="/app/administrator"
+          className="inline-flex items-center px-5 py-2 border border-transparent text-sm font-semibold rounded-lg text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+        >
+          <Icon name="plus" className="w-5 h-5 mr-2" />
+          Add Admin
+        </Link>
+      </div>
 
-      {/* Alert Message */}
-      {alert.show && (
-        <div className={`mb-6 p-4 ${
-          alert.type === 'success' ? 'bg-emerald-50 border-l-4 border-emerald-500' : 
-          'bg-red-50 border-l-4 border-red-500'
+      {message && (
+        <div className={`mb-4 flex items-center gap-2 rounded-sm border bg-white px-4 py-3 text-sm font-medium ${
+          message.type === 'success' ? 'border-emerald-200 text-emerald-700' : 'border-red-200 text-red-700'
         }`}>
-          <div className="flex">
-            <div className="flex-shrink-0">
-              {alert.type === 'success' ? (
-                <Icon name="check-circle" className="h-5 w-5 text-emerald-400" />
-              ) : (
-                <Icon name="x-circle" className="h-5 w-5 text-red-400" />
-              )}
-            </div>
-            <div className="ml-3">
-              <p className="text-base font-medium text-gray-800">
-                {alert.message}
-              </p>
-            </div>
-          </div>
+          {message.type === 'success'
+            ? <img src="/images/check.png" alt="" className="h-5 w-5" />
+            : <Icon name="x-circle" className="h-5 w-5 text-red-500" />}
+          {message.text}
         </div>
       )}
 
-      {/* Search and Stats */}
-      <div className="bg-white border border-gray-100 mb-6">
-        <div className="px-6 py-4 border-b border-gray-200">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
-              <h2 className="text-xl font-semibold text-gray-800">All Administrators</h2>
-              <p className="text-gray-600 mt-1">Total: {filteredAdmins.length} administrator(s)</p>
-            </div>
-            
-            {/* Search Bar */}
-            <SearchInput value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search administrators..." className="w-full sm:w-72" />
-          </div>
+      {error ? (
+        <div className="rounded-sm border border-gray-100 bg-white p-8 text-center">
+          <Icon name="warning" className="mx-auto h-8 w-8 text-red-500" />
+          <p className="mt-2 text-sm font-medium text-gray-900">{error}</p>
+          <button onClick={fetchAdmins} className="mt-3 text-sm font-medium text-emerald-700 hover:text-emerald-800">
+            Try again
+          </button>
         </div>
-
-        {/* Administrators Table */}
-        <div className="overflow-x-auto">
-          {loading ? (
-            <div className="flex justify-center items-center py-12">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-600"></div>
-              <span className="ml-2 text-gray-600">Loading administrators...</span>
-            </div>
-          ) : filteredAdmins.length === 0 ? (
-            <div className="text-center py-12">
-              <Icon name="users" className="mx-auto h-12 w-12 text-gray-400" />
-              <h3 className="mt-2 text-sm font-medium text-gray-900">No administrators found</h3>
-              <p className="mt-1 text-sm text-gray-500">
-                {searchTerm ? 'Try adjusting your search terms.' : 'Get started by creating a new administrator.'}
-              </p>
-            </div>
-          ) : (
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+      ) : (
+        <>
+          <div className={t.wrap}>
+            <table className={t.table}>
+              <thead>
                 <tr>
-                  <th className="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
-                    #
-                  </th>
-                  <th className="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
-                    Administrator
-                  </th>
-                  <th className="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
-                    Role
-                  </th>
-                  <th className="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
-                    Status
-                  </th>
-                  <th className="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
-                    Created
-                  </th>
-                  <th className="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
-                    Last Login
-                  </th>
-                  <th className="px-6 py-3 text-right text-sm font-medium text-gray-500 uppercase tracking-wider">
-                    Actions
-                  </th>
+                  <th className={`${t.th} w-12`}>#</th>
+                  <th className={t.th}>Administrator</th>
+                  <th className={t.th}>Role</th>
+                  <th className={t.th}>Status</th>
+                  <th className={t.th}>Created</th>
+                  <th className={`${t.th} text-right`}>Actions</th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
-                {filteredAdmins.map((admin, index) => (
-                  <tr key={admin.id} className="hover:bg-gray-50">
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-base font-medium text-gray-900">
-                        {index + 1}
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div>
-                        <div className="text-base font-medium text-gray-900">{admin.name}</div>
-                        <div className="text-base text-gray-500">{admin.email}</div>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <span className="inline-flex px-3 py-1 text-sm font-semibold rounded-full bg-blue-100 text-blue-800">
-                        {admin.role}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <span className={`inline-flex px-3 py-1 text-sm font-semibold rounded-full ${
-                        admin.status === 'Active' 
-                          ? 'bg-green-100 text-green-800' 
-                          : 'bg-red-100 text-red-800'
-                      }`}>
-                        {admin.status}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-base text-gray-500">
-                      {formatDate(admin.createdAt)}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-base text-gray-500">
-                      {formatDate(admin.lastLogin)}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-right text-base font-medium">
-                      <div className="flex justify-end space-x-2">
-                        <button
-                          onClick={() => handleViewAdmin(admin)}
-                          className="px-3 py-1.5 text-sm font-medium rounded-md bg-blue-100 text-blue-800 hover:bg-blue-200 transition-colors"
-                          title="View Details"
-                        >
-                          View
-                        </button>
-                        <button
-                          onClick={() => handleEditAdmin(admin)}
-                          className="px-3 py-1.5 text-sm font-medium rounded-md bg-gray-100 text-gray-800 hover:bg-gray-200 transition-colors"
-                          title="Edit Administrator"
-                        >
-                          Edit
-                        </button>
-                        <button
-                          onClick={() => handleToggleStatus(admin.id, admin.status, admin.name)}
-                          className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${
-                            admin.status === 'Active'
-                              ? 'bg-yellow-100 text-yellow-800 hover:bg-yellow-200'
-                              : 'bg-green-100 text-green-800 hover:bg-green-200'
-                          }`}
-                          title={admin.status === 'Active' ? 'Deactivate Administrator' : 'Activate Administrator'}
-                        >
-                          {admin.status === 'Active' ? 'Deactivate' : 'Activate'}
-                        </button>
-                        <button
-                          onClick={() => handleDeleteAdmin(admin)}
-                          className="px-3 py-1.5 text-sm font-medium rounded-md bg-red-100 text-red-800 hover:bg-red-200 transition-colors"
-                          title="Delete Administrator"
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
+              <tbody className={t.tbody}>
+                {loading
+                  ? [...Array(5)].map((_, i) => (
+                      <tr key={i} className="animate-pulse">
+                        <td className={t.td}><div className="h-4 w-4 rounded bg-gray-200" /></td>
+                        <td className={t.td}><div className="h-4 w-48 rounded bg-gray-200" /></td>
+                        <td className={t.td}><div className="h-4 w-16 rounded bg-gray-200" /></td>
+                        <td className={t.td}><div className="h-5 w-16 rounded-full bg-gray-200" /></td>
+                        <td className={t.td}><div className="h-4 w-20 rounded bg-gray-200" /></td>
+                        <td className={t.td}><div className="ml-auto h-7 w-20 rounded-sm bg-gray-200" /></td>
+                      </tr>
+                    ))
+                  : filteredAdmins.map((admin, index) => (
+                      <tr key={admin.id} className={t.tr}>
+                        <td className={`${t.td} text-gray-400`}>{index + 1}</td>
+                        <td className={t.td}>
+                          <div className="flex items-center gap-3">
+                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-xs font-semibold text-emerald-700">
+                              {initials(admin.name)}
+                            </span>
+                            <div className="min-w-0">
+                              <div className="font-medium text-gray-900">{admin.name}</div>
+                              <div className="text-gray-500">{admin.email}</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td className={`${t.td} whitespace-nowrap`}>{roleLabel(admin.role)}</td>
+                        <td className={t.td}>
+                          <StatusBadge status={admin.isEnabled === false ? 'disabled' : 'active'} />
+                        </td>
+                        <td className={`${t.td} whitespace-nowrap`}>{formatDate(admin.createdAt)}</td>
+                        <td className={`${t.td} text-right`}>
+                          {admin.isEnabled === false ? (
+                            <button
+                              onClick={() => setEnabled(admin, true)}
+                              disabled={busyId === admin.id}
+                              className="rounded-sm border border-emerald-200 bg-white px-2.5 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-50 disabled:opacity-50"
+                            >
+                              Enable
+                            </button>
+                          ) : (
+                            <button
+                              onClick={() => setConfirm(admin)}
+                              disabled={busyId === admin.id}
+                              className="rounded-sm border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+                            >
+                              Disable
+                            </button>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
               </tbody>
             </table>
-          )}
-        </div>
-      </div>
 
-      {/* Delete Confirmation Modal */}
-      {showDeleteConfirmation && (
-        <div className="fixed inset-0 z-[1000] flex items-center justify-center" style={{ backgroundColor: 'rgba(0, 0, 0, 0.5)' }}>
-          <div className="bg-white rounded-lg w-full max-w-md mx-4 overflow-hidden" style={{ pointerEvents: 'auto' }}>
-            {/* Header */}
-            <div className="bg-white px-4 pt-5 pb-4 sm:p-6">
-              <div className="sm:flex sm:items-start">
-                <div className="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10">
-                  <Icon name="warning" className="h-6 w-6 text-red-600" />
-                </div>
-                <div className="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
-                  <h3 className="text-lg leading-6 font-medium text-gray-900">Delete Administrator</h3>
-                  <div className="mt-2">
-                    <p className="text-sm text-gray-500">
-                      Are you sure you want to delete <strong>{adminToDelete?.name}</strong>? This action cannot be undone.
-                    </p>
-                  </div>
-                </div>
+            {!loading && filteredAdmins.length === 0 && (
+              <div className="py-12 text-center">
+                <Icon name="users" className="mx-auto h-10 w-10 text-gray-300" />
+                <p className="mt-2 text-sm font-medium text-gray-900">No administrators found</p>
+                <p className="mt-1 text-sm text-gray-500">
+                  {searchTerm ? 'Try a different search.' : 'Create the first administrator to get started.'}
+                </p>
               </div>
-            </div>
-            
-            {/* Footer */}
-            <div className="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
-              <button 
-                type="button" 
-                className="w-full inline-flex justify-center rounded-md border border-transparent px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm"
-                onClick={confirmDeleteAdmin}
-              >
-                Delete
-              </button>
-              <button 
-                type="button" 
-                className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
-                onClick={cancelDeleteAdmin}
+            )}
+          </div>
+
+          {!loading && filteredAdmins.length > 0 && (
+            <p className="mt-3 text-sm text-gray-500">
+              {filteredAdmins.length} of {admins.length} administrator{admins.length === 1 ? '' : 's'}
+            </p>
+          )}
+        </>
+      )}
+
+      {/* Disable confirmation */}
+      {confirm && (
+        <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-gray-900/40 p-4">
+          <div className="w-full max-w-md rounded-lg border border-gray-200 bg-white p-6">
+            <h3 className="text-lg font-medium text-gray-900">Disable {confirm.name}?</h3>
+            <p className="mt-2 text-sm text-gray-600">
+              They will not be able to sign in to the dashboard until an admin enables the account again.
+            </p>
+            <div className="mt-6 flex justify-end gap-3">
+              <button
+                onClick={() => setConfirm(null)}
+                className="rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
               >
                 Cancel
+              </button>
+              <button
+                onClick={() => setEnabled(confirm, false)}
+                disabled={busyId === confirm.id}
+                className="rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50"
+              >
+                Disable
               </button>
             </div>
           </div>

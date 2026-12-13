@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import apiService from '../../../services/apiService';
-import PageHeader from './components/PageHeader';
 import StatsCards from './components/StatsCards';
 import SearchAndFilters from './components/SearchAndFilters';
 import ReportsTable from './components/ReportsTable';
 import SkeletonLoader from './components/SkeletonLoader';
 import Icon from '../../common/Icon';
+import exportReportsCsv from './components/exportReportsCsv';
 
 const AllReports = () => {
   const [loading, setLoading] = useState(true);
@@ -156,12 +156,11 @@ const AllReports = () => {
   }
 
   return (
-    <div className="w-full max-w-6xl mx-auto">
-      <PageHeader />
+    <div className="w-full max-w-7xl mx-auto">
       <StatsCards stats={stats} loading={loading} />
       
       {error ? (
-        <div className="bg-white rounded-xl border border-gray-200 p-8">
+        <div className="bg-white rounded-sm border border-gray-100 p-8">
           <div className="text-center">
             <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100 mb-4">
               <Icon name="warning" className="h-6 w-6 text-red-600" />
@@ -202,15 +201,20 @@ const AllReports = () => {
             setTypeFilter={setTypeFilter}
             priorityFilter={priorityFilter}
             setPriorityFilter={setPriorityFilter}
-            filteredReports={filteredReports}
-            totalReports={pagination.totalItems}
+            actions={
+              <button
+                onClick={() => exportReportsCsv(filteredReports)}
+                disabled={filteredReports.length === 0}
+                className="inline-flex items-center px-5 py-2 border border-transparent text-sm font-semibold rounded-lg text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <Icon name="download" className="w-5 h-5 mr-2" />
+                Export Reports
+              </button>
+            }
           />
           <ReportsTable 
-            filteredReports={filteredReports} 
-            pagination={pagination}
-            onPageChange={handlePageChange}
+            filteredReports={filteredReports}
             loading={filterLoading}
-            error={error}
           />
         </>
       )}

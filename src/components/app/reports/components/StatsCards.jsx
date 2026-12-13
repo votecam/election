@@ -1,114 +1,36 @@
 import React from 'react';
 import Icon from '../../../common/Icon';
 
-// Stats Card Component - Compact version for single row layout
-const StatsCard = ({ title, value, icon, iconBg, iconColor, loading }) => {
-  return (
-    <div 
-      className="bg-white rounded-md border border-gray-200 hover:border-emerald-100 transition-all duration-300 focus-within:ring-2 focus-within:ring-emerald-500 relative overflow-hidden"
-      tabIndex="0"
-      role="region"
-      aria-label={`${title} statistics card showing ${value}`}
-    >
-      {/* Large gray background decorative icon */}
-      <div className="absolute right-[-20px] bottom-[-30px] opacity-[0.04] pointer-events-none" aria-hidden="true">
-        <div className="w-24 h-24">
-          {React.cloneElement(icon, { className: "w-full h-full text-gray-500" })}
-        </div>
-      </div>
-          
-      <div className="p-4 relative z-10">
-        <div className="flex flex-col items-center text-center">
-          {/* Icon */}
-          <div 
-            className={`w-10 h-10 rounded-md flex items-center justify-center ${iconBg} mb-3`}
-            aria-hidden="true"
-          >
-            {icon}
-          </div>
-          
-          {/* Title and Value */}
-          <h3 className="text-base font-medium text-gray-700 mb-1">{title}</h3>
-          {loading ? (
-            <div className="w-16 h-8 bg-gray-200 rounded animate-pulse"></div>
-          ) : (
-            <p className="text-3xl font-bold text-emerald-800">{value}</p>
-          )}
-        </div>
-      </div>
+// Compact count tiles: white, thin border, small icon, label and number.
+const Tile = ({ title, value, icon, loading }) => (
+  <div className="rounded-sm border border-gray-100 bg-white px-4 py-3" role="region" aria-label={`${title}: ${value}`}>
+    <div className="flex items-center gap-2 text-sm text-gray-500">
+      {icon}
+      <span>{title}</span>
     </div>
-  );
-};
+    {loading ? (
+      <div className="mt-2 h-7 w-12 animate-pulse rounded bg-gray-200"></div>
+    ) : (
+      <p className="mt-1 text-2xl font-semibold text-gray-900">{value}</p>
+    )}
+  </div>
+);
 
 const StatsCards = ({ stats, loading }) => {
-  // Provide default values to prevent errors - matching the incidents API response structure
-  const safeStats = {
-    total: stats?.total || 0,
-    pending: stats?.pending || 0,
-    investigating: stats?.investigating || 0,
-    resolved: stats?.resolved || 0,
-    dismissed: stats?.dismissed || 0,
-    critical: stats?.critical || 0,
-    high: stats?.high || 0,
-    medium: stats?.medium || 0,
-    low: stats?.low || 0,
-    today: stats?.today || 0,
-    thisWeek: stats?.thisWeek || 0,
-    thisMonth: stats?.thisMonth || 0
-  };
+  const n = (key) => String(stats?.[key] || 0);
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-8">
-      <StatsCard
-        title="Total Incidents"
-        value={safeStats.total.toString()}
-        iconBg="bg-emerald-100"
-        iconColor="text-emerald-700"
-        loading={loading}
-        icon={
-          <Icon name="file-text" className="h-6 w-6 text-emerald-700" />
-        }
-      />
-      <StatsCard
-        title="Pending"
-        value={safeStats.pending.toString()}
-        iconBg="bg-amber-100"
-        iconColor="text-amber-700"
-        loading={loading}
-        icon={
-          <Icon name="clock" className="h-6 w-6 text-amber-700" />
-        }
-      />
-      <StatsCard
-        title="Investigating"
-        value={safeStats.investigating.toString()}
-        iconBg="bg-blue-100"
-        iconColor="text-blue-700"
-        loading={loading}
-        icon={
-          <Icon name="search" className="h-6 w-6 text-blue-700" />
-        }
-      />
-      <StatsCard
-        title="Resolved"
-        value={safeStats.resolved.toString()}
-        iconBg="bg-green-100"
-        iconColor="text-green-700"
-        loading={loading}
-        icon={
-          <Icon name="check" className="h-6 w-6 text-green-700" />
-        }
-      />
-      <StatsCard
-        title="Dismissed"
-        value={safeStats.dismissed.toString()}
-        iconBg="bg-red-100"
-        iconColor="text-red-700"
-        loading={loading}
-        icon={
-          <Icon name="close" className="h-6 w-6 text-red-700" />
-        }
-      />
+    <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <Tile title="Total" value={n('total')} loading={loading}
+        icon={<Icon name="file-text" className="h-4 w-4 text-emerald-600" />} />
+      <Tile title="Pending" value={n('pending')} loading={loading}
+        icon={<span className="h-2 w-2 rounded-full bg-amber-500" />} />
+      <Tile title="Investigating" value={n('investigating')} loading={loading}
+        icon={<span className="h-2 w-2 rounded-full bg-blue-500" />} />
+      <Tile title="Resolved" value={n('resolved')} loading={loading}
+        icon={<img src="/images/check.png" alt="" className="h-4 w-4" />} />
+      <Tile title="Dismissed" value={n('dismissed')} loading={loading}
+        icon={<span className="h-2 w-2 rounded-full bg-gray-400" />} />
     </div>
   );
 };

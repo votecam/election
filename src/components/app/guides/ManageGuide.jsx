@@ -300,26 +300,26 @@ const ManageGuide = () => {
       )}
       
       {/* Guides Table */}
-      <div className="bg-white rounded-md border border-gray-200 overflow-hidden">
+      <div className="bg-white rounded-sm border border-gray-100 overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-100">
+          <table className="min-w-full divide-y divide-gray-100">
+            <thead>
               <tr>
-                <th scope="col" className="px-3 py-3.5 text-left text-sm font-medium text-gray-700 uppercase w-16">
+                <th scope="col" className="px-3 py-3 text-left w-16 text-xs font-semibold uppercase tracking-wide text-gray-500">
                   #
                 </th>
-                <th scope="col" className="px-6 py-3.5 text-left text-sm font-medium text-gray-700 uppercase">
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
                   Guide Title
                 </th>
-                <th scope="col" className="px-6 py-3.5 text-left text-sm font-medium text-gray-700 uppercase">
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
                   Upload Date
                 </th>
-                <th scope="col" className="px-3 py-3.5 text-center text-sm font-medium text-gray-700 uppercase w-20">
+                <th scope="col" className="px-3 py-3 text-center w-20 text-xs font-semibold uppercase tracking-wide text-gray-500">
                   Actions
                 </th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
+            <tbody className="bg-white divide-y divide-gray-100">
               {loading && guides.length === 0 ? (
                 <GuideSkeleton />
               ) : filteredGuides.length > 0 ? (

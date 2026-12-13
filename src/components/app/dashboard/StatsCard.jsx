@@ -140,10 +140,11 @@ const AdvancedStatsCard = () => {
           console.error('Error fetching reports data:', reportsError);
         }
         
-        // Fetch admins count (mock data for now since we don't have an admins API yet)
+        // Admin accounts count from the API
         try {
-          // For now, we'll use mock data since admins API might not be implemented yet
-          setStats(prev => ({ ...prev, admins: 3 })); // Mock count for admin users
+          const adminsResult = await apiService.users.getAdmins(1, 1);
+          const adminTotal = adminsResult.pagination?.total ?? adminsResult.data.length;
+          setStats(prev => ({ ...prev, admins: adminTotal }));
         } catch (adminsError) {
           console.error('Error fetching admins data:', adminsError);
         }

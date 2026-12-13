@@ -481,15 +481,15 @@ const ManageCentre = () => {
         <div className="overflow-x-auto -mx-4 sm:-mx-6 lg:-mx-8 w-auto">
           <div className="w-full max-w-none align-middle">
             <div className="overflow-hidden border border-gray-200 rounded-lg">
-              <table className="w-full table-fixed divide-y divide-gray-200">
-                <thead className="bg-gray-50">
+              <table className="w-full table-fixed divide-y divide-gray-100">
+                <thead>
                   <tr>
-                    <th scope="col" className="pl-4 sm:pl-5 pr-2 sm:pr-3 py-4 text-center text-sm sm:text-base font-bold text-gray-800 w-10">#</th>
-                    <th scope="col" className="pl-5 sm:pl-6 pr-3 sm:pr-4 py-4 text-left text-sm sm:text-base font-bold text-gray-800">Region/Description</th>
-                    <th scope="col" className="hidden md:table-cell px-6 py-4 text-left text-sm sm:text-base font-bold text-gray-800">Municipality</th>
-                    <th scope="col" className="hidden lg:table-cell px-6 py-4 text-left text-sm sm:text-base font-bold text-gray-800">Subdivision</th>
-                    <th scope="col" className="hidden xl:table-cell px-6 py-4 text-center text-sm sm:text-base font-bold text-gray-800">Wait Time</th>
-                    <th scope="col" className="px-2 sm:px-6 py-4 text-right text-sm sm:text-base font-bold text-gray-800">Actions</th>
+                    <th scope="col" className="pl-4 sm:pl-5 pr-2 sm:pr-3 py-3 text-center w-10 text-xs font-semibold uppercase tracking-wide text-gray-500">#</th>
+                    <th scope="col" className="pl-5 sm:pl-6 pr-3 sm:pr-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Region/Description</th>
+                    <th scope="col" className="hidden md:table-cell px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Municipality</th>
+                    <th scope="col" className="hidden lg:table-cell px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Subdivision</th>
+                    <th scope="col" className="hidden xl:table-cell px-6 py-3 text-center text-xs font-semibold uppercase tracking-wide text-gray-500">Wait Time</th>
+                    <th scope="col" className="px-2 sm:px-6 py-3 text-right text-xs font-semibold uppercase tracking-wide text-gray-500">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-gray-100">
@@ -551,15 +551,15 @@ const ManageCentre = () => {
                 </div>
               )}
               
-              <table className={`w-full table-fixed divide-y divide-gray-200 ${tableLoading ? 'opacity-70' : ''}`}>
-                <thead className="bg-gray-50">
+              <table className={`w-full table-fixed divide-y divide-gray-100 ${tableLoading ? 'opacity-70' : ''}`}>
+                <thead>
                   <tr>
-                    <th scope="col" className="pl-4 sm:pl-5 pr-2 sm:pr-3 py-4 text-center text-sm sm:text-base font-bold text-gray-800 w-10">#</th>
-                    <th scope="col" className="pl-5 sm:pl-6 pr-3 sm:pr-4 py-4 text-left text-sm sm:text-base font-bold text-gray-800">Region/Description</th>
-                    <th scope="col" className="hidden md:table-cell px-6 py-4 text-left text-sm sm:text-base font-bold text-gray-800">Municipality</th>
-                    <th scope="col" className="hidden lg:table-cell px-6 py-4 text-left text-sm sm:text-base font-bold text-gray-800">Subdivision</th>
-                    <th scope="col" className="hidden xl:table-cell px-6 py-4 text-center text-sm sm:text-base font-bold text-gray-800">Wait Time</th>
-                    <th scope="col" className="px-2 sm:px-6 py-4 text-right text-sm sm:text-base font-bold text-gray-800">Actions</th>
+                    <th scope="col" className="pl-4 sm:pl-5 pr-2 sm:pr-3 py-3 text-center w-10 text-xs font-semibold uppercase tracking-wide text-gray-500">#</th>
+                    <th scope="col" className="pl-5 sm:pl-6 pr-3 sm:pr-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Region/Description</th>
+                    <th scope="col" className="hidden md:table-cell px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Municipality</th>
+                    <th scope="col" className="hidden lg:table-cell px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Subdivision</th>
+                    <th scope="col" className="hidden xl:table-cell px-6 py-3 text-center text-xs font-semibold uppercase tracking-wide text-gray-500">Wait Time</th>
+                    <th scope="col" className="px-2 sm:px-6 py-3 text-right text-xs font-semibold uppercase tracking-wide text-gray-500">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-gray-100">

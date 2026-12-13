@@ -54,7 +54,7 @@ const NotificationRow = ({ notification, onDelete }) => (
     </div>
     <div className="flex shrink-0 items-start gap-2">
       <div className="flex flex-col items-end gap-1.5">
-        <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+        <span className="rounded-full border border-emerald-200 bg-white px-2 py-0.5 text-xs font-medium text-emerald-700">
           All users
         </span>
         <span className="whitespace-nowrap text-xs text-gray-500" title={formatDate(notification.createdAt)}>

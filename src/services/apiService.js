@@ -408,6 +408,37 @@ const apiService = {
       }
     },
     
+    // Admin accounts (GET /user/admins) -> { data: [admins], pagination }
+    getAdmins: async (page = 1, limit = 100, search = '') => {
+      try {
+        const params = new URLSearchParams({ page: String(page), limit: String(limit) });
+        if (search) params.append('search', search);
+        const response = await api.get(`/user/admins?${params.toString()}`);
+        if (response.data && response.data.status === 'success') {
+          return { data: response.data.data || [], pagination: response.data.pagination || {} };
+        }
+        throw new Error('Failed to load administrators');
+      } catch (error) {
+        if (error.response?.status === 403) {
+          throw new Error('Your account is not allowed to view administrators.');
+        }
+        throw new Error(error.response?.data?.message || error.message || 'Failed to load administrators');
+      }
+    },
+
+    // Enable or disable an admin account
+    setAdminEnabled: async (id, isEnabled) => {
+      try {
+        const response = await api.patch(`/user/admins/${id}/toggle-status`, { isEnabled });
+        if (response.data && response.data.status === 'success') {
+          return response.data.data;
+        }
+        throw new Error('Failed to update administrator');
+      } catch (error) {
+        throw new Error(error.response?.data?.message || error.message || 'Failed to update administrator');
+      }
+    },
+
     getUserByEmail: async (email) => {
       try {
         const response = await api.get(`/user/by-email/${email}`);

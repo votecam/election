@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import apiService from '../../../services/apiService';
 import jsPDF from 'jspdf';
 import Icon from '../../common/Icon';
+import StatusBadge from '../../common/StatusBadge';
 import SearchInput from '../../common/SearchInput';
 
 const Users = () => {
@@ -304,7 +305,7 @@ const Users = () => {
         </div>
 
         {/* Search Bar Skeleton */}
-        <div className="bg-white rounded-xl border border-gray-200 p-6 mb-6">
+        <div className="bg-white rounded-sm border border-gray-100 p-6 mb-6">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0">
             <div className="h-10 w-96 bg-gray-200 rounded-lg animate-pulse"></div>
             <div className="flex items-center space-x-3">
@@ -315,10 +316,10 @@ const Users = () => {
         </div>
 
         {/* Table Skeleton */}
-        <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div className="bg-white rounded-sm border border-gray-100 overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-100">
+            <table className="min-w-full divide-y divide-gray-100">
+              <thead>
                 <tr>
                   {[...Array(6)].map((_, i) => (
                     <th key={i} className="px-3 py-5">
@@ -327,25 +328,25 @@ const Users = () => {
                   ))}
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody className="bg-white divide-y divide-gray-100">
                 {[...Array(8)].map((_, i) => (
                   <tr key={i}>
-                    <td className="px-3 py-5">
+                    <td className="px-3 py-3">
                       <div className="h-5 w-8 bg-gray-200 rounded animate-pulse mx-auto"></div>
                     </td>
-                    <td className="px-6 py-5">
+                    <td className="px-6 py-3">
                       <div className="h-5 w-32 bg-gray-200 rounded animate-pulse"></div>
                     </td>
-                    <td className="px-6 py-5">
+                    <td className="px-6 py-3">
                       <div className="h-5 w-48 bg-gray-200 rounded animate-pulse"></div>
                     </td>
-                    <td className="px-6 py-5">
+                    <td className="px-6 py-3">
                       <div className="h-5 w-36 bg-gray-200 rounded animate-pulse"></div>
                     </td>
-                    <td className="px-6 py-5">
+                    <td className="px-6 py-3">
                       <div className="h-5 w-40 bg-gray-200 rounded animate-pulse"></div>
                     </td>
-                    <td className="px-3 py-5">
+                    <td className="px-3 py-3">
                       <div className="h-7 w-20 bg-gray-200 rounded-full animate-pulse mx-auto"></div>
                     </td>
                   </tr>
@@ -397,7 +398,7 @@ const Users = () => {
         )}
 
         {/* Search and Filters */}
-        <div className="bg-white rounded-xl border border-gray-200 p-6 mb-6">
+        <div className="bg-white rounded-sm border border-gray-100 p-6 mb-6">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0">
             <div className="flex-1 max-w-3xl">
               <SearchInput value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search users by name, email, or phone number..." onClear={() => setSearchTerm('')} />
@@ -480,17 +481,17 @@ const Users = () => {
         </div>
 
         {/* Users Table */}
-        <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div className="bg-white rounded-sm border border-gray-100 overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-100">
+            <table className="min-w-full divide-y divide-gray-100">
+              <thead>
                 <tr>
-                  <th scope="col" className="px-3 py-5 text-left text-base font-semibold text-gray-700 uppercase w-16">
+                  <th scope="col" className="px-3 py-3 text-left w-16 text-xs font-semibold uppercase tracking-wide text-gray-500">
                     #
                   </th>
                   <th 
                     scope="col" 
-                    className="px-6 py-5 text-left text-base font-semibold text-gray-700 uppercase cursor-pointer hover:bg-gray-200 transition-colors"
+                    className="px-6 py-3 text-left cursor-pointer hover:bg-gray-200 transition-colors text-xs font-semibold uppercase tracking-wide text-gray-500"
                     onClick={() => handleSort('name')}
                   >
                     <div className="flex items-center space-x-2">
@@ -500,7 +501,7 @@ const Users = () => {
                   </th>
                   <th 
                     scope="col" 
-                    className="px-6 py-5 text-left text-base font-semibold text-gray-700 uppercase cursor-pointer hover:bg-gray-200 transition-colors"
+                    className="px-6 py-3 text-left cursor-pointer hover:bg-gray-200 transition-colors text-xs font-semibold uppercase tracking-wide text-gray-500"
                     onClick={() => handleSort('email')}
                   >
                     <div className="flex items-center space-x-2">
@@ -508,12 +509,12 @@ const Users = () => {
                       <SortIcon field="email" />
                     </div>
                   </th>
-                  <th scope="col" className="px-6 py-5 text-left text-base font-semibold text-gray-700 uppercase">
+                  <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
                     Phone
                   </th>
                   <th 
                     scope="col" 
-                    className="px-6 py-5 text-left text-base font-semibold text-gray-700 uppercase cursor-pointer hover:bg-gray-200 transition-colors"
+                    className="px-6 py-3 text-left cursor-pointer hover:bg-gray-200 transition-colors text-xs font-semibold uppercase tracking-wide text-gray-500"
                     onClick={() => handleSort('createdAt')}
                   >
                     <div className="flex items-center space-x-2">
@@ -521,34 +522,32 @@ const Users = () => {
                       <SortIcon field="createdAt" />
                     </div>
                   </th>
-                  <th scope="col" className="px-3 py-5 text-center text-base font-semibold text-gray-700 uppercase w-20">
+                  <th scope="col" className="px-3 py-3 text-center w-20 text-xs font-semibold uppercase tracking-wide text-gray-500">
                     Status
                   </th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody className="bg-white divide-y divide-gray-100">
                 {filteredAndSortedUsers.length > 0 ? (
                   filteredAndSortedUsers.map((user, index) => (
                     <tr key={user.id} className="hover:bg-gray-50">
-                      <td className="px-3 py-5 whitespace-nowrap text-lg font-semibold text-gray-800 text-center">
+                      <td className="px-3 py-3 whitespace-nowrap text-sm font-semibold text-gray-800 text-center">
                         {(pagination.page - 1) * pagination.limit + index + 1}
                       </td>
-                      <td className="px-6 py-5 whitespace-nowrap">
-                        <div className="text-lg font-semibold text-gray-900">{user.name}</div>
+                      <td className="px-6 py-3 whitespace-nowrap">
+                        <div className="text-sm font-semibold text-gray-900">{user.name}</div>
                       </td>
-                      <td className="px-6 py-5 whitespace-nowrap">
-                        <div className="text-lg text-gray-700 font-medium">{user.email}</div>
+                      <td className="px-6 py-3 whitespace-nowrap">
+                        <div className="text-sm text-gray-700 font-medium">{user.email}</div>
                       </td>
-                      <td className="px-6 py-5 whitespace-nowrap text-lg text-gray-700 font-medium">
+                      <td className="px-6 py-3 whitespace-nowrap text-sm text-gray-700 font-medium">
                         {user.phone}
                       </td>
-                      <td className="px-6 py-5 whitespace-nowrap text-lg text-gray-700 font-medium">
+                      <td className="px-6 py-3 whitespace-nowrap text-sm text-gray-700 font-medium">
                         {formatDate(user.createdAt)}
                       </td>
-                      <td className="px-3 py-5 whitespace-nowrap text-center">
-                        <span className={`inline-flex px-3 py-1.5 rounded-full text-sm font-semibold ${getStatusBadge(user.isActive ? 'active' : 'inactive')}`}>
-                          {user.isActive ? 'Active' : 'Inactive'}
-                        </span>
+                      <td className="px-3 py-3 whitespace-nowrap text-center">
+                        <StatusBadge status={user.isActive ? 'active' : 'inactive'} />
                       </td>
                     </tr>
                   ))
@@ -559,7 +558,7 @@ const Users = () => {
                         <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-gray-100">
                           <Icon name="users" className="h-8 w-8 text-gray-400" />
                         </div>
-                        <h3 className="mt-3 text-lg font-medium text-gray-900">No Users Found</h3>
+                        <h3 className="mt-3 text-sm font-medium text-gray-900">No Users Found</h3>
                         <p className="mt-2 text-gray-500 max-w-md mx-auto">
                           {searchTerm ? 'No users match your search criteria.' : 'No users have been registered yet.'}
                         </p>

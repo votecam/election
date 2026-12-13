@@ -121,7 +121,7 @@ const ManageSettings = () => {
           </div>
         </header>
 
-        <div className="bg-white rounded-md border border-gray-200">
+        <div className="bg-white rounded-sm border border-gray-100">
           <div className="px-6 py-4 bg-gray-50 border-b border-gray-200">
             <div className="h-6 w-32 bg-gray-200 rounded animate-pulse"></div>
           </div>
@@ -185,7 +185,7 @@ const ManageSettings = () => {
         </div>
       )}
 
-      <div className="bg-white rounded-md border border-gray-200">
+      <div className="bg-white rounded-sm border border-gray-100">
         <div className="px-6 py-4 bg-gray-50 border-b border-gray-200">
           <h2 className="text-xl font-semibold text-gray-800">All Settings</h2>
         </div>
@@ -195,16 +195,16 @@ const ManageSettings = () => {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+            <table className="min-w-full divide-y divide-gray-100">
+              <thead>
                 <tr>
-                  <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b-2 border-gray-300">#</th>
-                  <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b-2 border-gray-300">Election Category</th>
-                  <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b-2 border-gray-300">Date</th>
-                  <th scope="col" className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider border-b-2 border-gray-300">Actions</th>
+                  <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">#</th>
+                  <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Election Category</th>
+                  <th scope="col" className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Date</th>
+                  <th scope="col" className="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wide text-gray-500">Actions</th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody className="bg-white divide-y divide-gray-100">
                 {filteredSettings.length === 0 ? (
                   <tr>
                     <td colSpan="4" className="px-6 py-4 text-center">
