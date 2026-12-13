@@ -404,7 +404,6 @@ const ManageCentre = () => {
     <div className="py-6 px-4 sm:px-6 lg:px-8 bg-gray-50">
       <div className="mb-6">
         <h1 className="text-3xl font-bold text-gray-900">Manage Centres</h1>
-        <div className="w-32 h-0.5 bg-emerald-600 rounded-sm mt-2"></div>
         <p className="text-base text-gray-600 mt-3">View and manage polling centres across all regions</p>
       </div>
       

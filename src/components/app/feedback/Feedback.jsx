@@ -7,34 +7,25 @@ import SearchInput from '../../common/SearchInput';
 // Skeleton feedback item component
 const SkeletonFeedbackItem = () => {
   return (
-    <div className="border-l-2 border-gray-200 bg-white">
-      <div className="px-5 py-4">
-        {/* Header row with name, date and rating */}
-        <div className="flex justify-between items-start mb-2">
-          <div className="flex items-start">
-            {/* Name with avatar skeleton */}
-            <div className="flex items-center">
-              <div className="w-9 h-9 flex-shrink-0 bg-gray-200 animate-pulse mr-3 rounded"></div>
-              <div>
-                <div className="h-4 bg-gray-200 animate-pulse rounded w-24 mb-2"></div>
-                <div className="flex items-center mt-1 space-x-1">
-                  {[...Array(5)].map((_, i) => (
-                    <div key={i} className="w-4 h-4 bg-gray-200 animate-pulse rounded"></div>
-                  ))}
-                  <div className="w-8 h-3 bg-gray-200 animate-pulse rounded ml-2"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="w-16 h-3 bg-gray-200 animate-pulse rounded"></div>
+    <div className="w-full border border-gray-100 rounded-sm bg-white">
+      <div className="flex items-center justify-between gap-4 px-5 py-3">
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 flex-shrink-0 bg-gray-200 animate-pulse rounded-full"></div>
+          <div className="h-4 bg-gray-200 animate-pulse rounded w-32"></div>
         </div>
-        
-        {/* Feedback content skeleton */}
-        <div className="mt-3 pl-12">
+        <div className="flex gap-0.5">
+          {[...Array(5)].map((_, i) => (
+            <div key={i} className="w-4 h-4 bg-gray-200 animate-pulse rounded"></div>
+          ))}
+        </div>
+      </div>
+      <hr className="border-gray-100" />
+      <div className="flex items-start justify-between gap-4 px-5 py-3">
+        <div className="flex-1">
           <div className="h-4 bg-gray-200 animate-pulse rounded w-full mb-2"></div>
-          <div className="h-4 bg-gray-200 animate-pulse rounded w-5/6 mb-2"></div>
           <div className="h-4 bg-gray-200 animate-pulse rounded w-4/6"></div>
         </div>
+        <div className="w-20 h-3 bg-gray-200 animate-pulse rounded"></div>
       </div>
     </div>
   );
@@ -43,7 +34,7 @@ const SkeletonFeedbackItem = () => {
 // Skeleton pagination component
 const SkeletonPagination = () => {
   return (
-    <div className="bg-gray-50 px-6 py-3 border-t border-gray-200 flex items-center justify-between">
+    <div className="mt-3 bg-gray-50 px-5 py-3 border border-gray-100 rounded-sm flex items-center justify-between">
       <div className="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
         <div>
           <div className="h-4 bg-gray-200 animate-pulse rounded w-48"></div>
@@ -100,15 +91,27 @@ const Feedback = () => {
 
   // Render star rating
   const renderStars = (rating) => {
-    const stars = [];
-    for (let i = 1; i <= 5; i++) {
-      stars.push(
-        <Icon name="star" />
-      );
-    }
+    const value = Math.round(Number(rating) || 0);
     return (
-      <div className="flex space-x-0.5">{stars}</div>
+      <div className="flex items-center gap-0.5" aria-label={`${value} out of 5 stars`}>
+        {[1, 2, 3, 4, 5].map((i) => (
+          <Icon
+            key={i}
+            name="star"
+            className={`w-4 h-4 ${i <= value ? 'text-amber-400' : 'text-gray-200'}`}
+          />
+        ))}
+      </div>
     );
+  };
+
+  // First letters of the first and last name, e.g. "Jean Paul Mbarga" -> "JM"
+  const getInitials = (name = '') => {
+    const parts = name.trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return '?';
+    const first = parts[0].charAt(0);
+    const last = parts.length > 1 ? parts[parts.length - 1].charAt(0) : '';
+    return (first + last).toUpperCase();
   };
 
   // Format date for display
@@ -163,54 +166,44 @@ const Feedback = () => {
 
   return (
     <div className="w-full max-w-7xl mx-auto">
-      {/* Header with emerald underline */}
-      <header className="mb-8">
-        <div className="flex justify-between items-start">
-          <div>
-            <h1 className="text-4xl font-bold text-gray-800">User Feedback</h1>
-            <div className="w-40 h-0.5 bg-emerald-600 mt-2 mb-3"></div>
-            <p className="text-base text-gray-600">What our users are saying about the platform</p>
-          </div>
-          
-          {/* Export Button */}
-          <button
-            onClick={() => setShowExportModal(true)}
-            disabled={feedbacks.length === 0}
-            className="inline-flex items-center px-6 py-3 border border-transparent text-base font-semibold rounded-lg text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <Icon name="export" className="w-5 h-5 mr-3" />
-            Export Feedback
-          </button>
-        </div>
-      </header>
-      
-      <div className="bg-white border-t border-b border-gray-200 md:border">
-        <div className="px-6 py-4 bg-gray-50 border-b border-gray-200 flex justify-between items-center flex-wrap gap-4">
-          <h2 className="text-xl font-semibold text-gray-800">Feedback</h2>
-          
-          {/* Search and filter controls */}
-          <div className="flex flex-wrap gap-3 items-center">
-            {/* Search input */}
-            <SearchInput value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search feedback..." className="w-full sm:w-64" />
-            
-            {/* Sort options */}
+      {/* Toolbar: search and sort on the left, export on the right */}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <SearchInput value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search feedback..." className="w-full sm:w-72" />
+          <div className="relative">
             <select
               value={sortOption}
               onChange={(e) => setSortOption(e.target.value)}
-              className="py-2 px-3 border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
+              className="appearance-none py-2 pl-3 pr-10 border border-gray-300 rounded-sm bg-white text-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
             >
               <option value="date">Newest First</option>
               <option value="dateAsc">Oldest First</option>
               <option value="rating">Highest Rating</option>
               <option value="ratingAsc">Lowest Rating</option>
             </select>
+            <Icon
+              name="chevron-down"
+              className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"
+            />
           </div>
         </div>
-        
+
+        <button
+          onClick={() => setShowExportModal(true)}
+          disabled={feedbacks.length === 0}
+          className="inline-flex items-center px-5 py-2 border border-transparent text-sm font-semibold rounded-lg text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <Icon name="export" className="w-5 h-5 mr-2" />
+          Export Feedback
+        </button>
+      </div>
+
+      <div className="bg-white">
+
         {/* Loading state with skeleton UI */}
         {loading && (
           <>
-            <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="flex flex-col gap-3">
               {[...Array(6)].map((_, index) => (
                 <SkeletonFeedbackItem key={index} />
               ))}
@@ -230,56 +223,43 @@ const Feedback = () => {
         
         {/* Feedback list - Modern design with two columns and emerald outline */}
         {!loading && !error && filteredFeedback.length > 0 ? (
-          <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-              {filteredFeedback.map((feedback) => (
-              <div 
-                key={feedback.id} 
-                className="border-l-2 border-emerald-600 bg-white hover:bg-gray-50 transition-colors duration-150"
+          <div className="flex flex-col gap-3">
+            {filteredFeedback.map((feedback) => (
+              <div
+                key={feedback.id}
+                className="w-full border border-gray-100 rounded-sm bg-white"
               >
-                <div className="px-5 py-4">
-                  {/* Header row with name, date and rating */}
-                  <div className="flex justify-between items-start mb-2">
-                    <div className="flex items-start">
-                      {/* Name with first letter avatar */}
-                      <div className="flex items-center">
-                        <div className="w-9 h-9 flex-shrink-0 bg-emerald-50 text-emerald-700 font-semibold flex items-center justify-center mr-3">
-                          {feedback.name.charAt(0).toUpperCase()}
-                        </div>
-                        <div>
-                          <h3 className="font-medium text-gray-900">{feedback.name}</h3>
-                          <div className="flex items-center mt-1 space-x-2">
-                          {renderStars(feedback.rating)}
-                            <span className="text-xs text-gray-500 font-medium">{feedback.rating}/5</span>
-                          </div>
-                        </div>
-                      </div>
+                {/* User: initials + name, rating on the right */}
+                <div className="flex items-center justify-between gap-4 px-5 py-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-9 h-9 flex-shrink-0 rounded-full bg-emerald-50 text-emerald-700 text-sm font-semibold flex items-center justify-center">
+                      {getInitials(feedback.name)}
                     </div>
-                    <span className="text-xs text-gray-500 font-medium">{formatDate(feedback.createdAt)}</span>
+                    <h3 className="font-medium text-gray-900 truncate">{feedback.name}</h3>
                   </div>
-                  
-                  {/* Feedback content */}
-                  <div className="mt-3 pl-12">
-                    <p className="text-gray-700">{feedback.body}</p>
-                    
-                    {/* Admin response - if any */}
-                    {feedback.reply && (
-                      <div className="mt-3 pt-3 border-t border-gray-100">
-                        <div className="flex items-start">
-                          <div className="w-7 h-7 flex-shrink-0 bg-blue-50 text-blue-600 font-semibold text-xs flex items-center justify-center mr-2">
-                            A
-                          </div>
-                          <div>
-                            <h4 className="text-xs font-medium text-blue-700">Admin Response</h4>
-                            <p className="text-sm text-gray-600 mt-1">{feedback.reply}</p>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                  </div>
+                  {renderStars(feedback.rating)}
                 </div>
-              ))}
-            </div>
+
+                <hr className="border-gray-100" />
+
+                {/* Feedback text, date on the right */}
+                <div className="flex items-start justify-between gap-4 px-5 py-3">
+                  <p className="text-gray-700 flex-1 min-w-0 break-words">{feedback.body}</p>
+                  <span className="text-xs text-gray-500 font-medium whitespace-nowrap pt-0.5">
+                    {formatDate(feedback.createdAt)}
+                  </span>
+                </div>
+
+                {/* Admin response - if any */}
+                {feedback.reply && (
+                  <div className="mx-5 mb-3 pt-3 border-t border-gray-100">
+                    <h4 className="text-xs font-medium text-blue-700">Admin Response</h4>
+                    <p className="text-sm text-gray-600 mt-1">{feedback.reply}</p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
         ) : !loading && !error ? (
           <div className="p-8 text-center">
             <Icon name="file-text" className="mx-auto h-10 w-10 text-gray-400" />
@@ -290,7 +270,7 @@ const Feedback = () => {
         
         {/* Pagination */}
         {!loading && !error && pagination.pages > 1 && (
-          <div className="bg-gray-50 px-6 py-3 border-t border-gray-200 flex items-center justify-between">
+          <div className="mt-3 bg-gray-50 px-5 py-3 border border-gray-100 rounded-sm flex items-center justify-between">
             <div className="flex-1 flex justify-between sm:hidden">
               <button
                 onClick={() => handlePageChange(pagination.page - 1)}
@@ -366,7 +346,7 @@ const Feedback = () => {
         )}
         
         {!loading && !error && filteredFeedback.length > 0 && pagination.pages <= 1 && (
-          <div className="bg-gray-50 px-6 py-3 border-t border-gray-200 text-sm text-gray-500">
+          <div className="mt-3 bg-gray-50 px-5 py-3 border border-gray-100 rounded-sm text-sm text-gray-500">
             Showing {filteredFeedback.length} of {pagination.total} feedback items
           </div>
         )}

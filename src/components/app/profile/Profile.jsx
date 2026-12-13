@@ -75,7 +75,6 @@ const Profile = () => {
       <div className="w-full">
         <header className="mb-6">
           <div className="h-8 bg-gray-200 rounded w-1/3 animate-pulse"></div>
-          <div className="w-32 h-0.5 bg-emerald-600 rounded-sm mt-2"></div>
           <div className="h-6 bg-gray-200 rounded w-1/2 mt-2 animate-pulse"></div>
         </header>
 
@@ -145,7 +144,6 @@ const Profile = () => {
       <div className="w-full">
         <header className="mb-6">
           <h1 className="text-3xl font-bold text-gray-800">Your Profile</h1>
-          <div className="w-32 h-0.5 bg-emerald-600 rounded-sm mt-2"></div>
           <p className="text-gray-600 text-lg mt-1">Manage your account information</p>
         </header>
         
@@ -172,7 +170,6 @@ const Profile = () => {
     <div className="w-full">
       <header className="mb-6">
         <h1 className="text-3xl font-bold text-gray-800">Your Profile</h1>
-        <div className="w-32 h-0.5 bg-emerald-600 rounded-sm mt-2"></div>
         <p className="text-gray-600 text-lg mt-1">Manage your account information</p>
       </header>
 

@@ -144,7 +144,6 @@ const ManageSettings = () => {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold text-gray-800">Manage Settings</h1>
-            <div className="w-32 h-0.5 bg-emerald-600 rounded-sm mt-2"></div>
             <p className="text-gray-600 text-base sm:text-lg mt-1">View and manage all election settings</p>
           </div>
           <Link

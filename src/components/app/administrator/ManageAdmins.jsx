@@ -173,7 +173,6 @@ const ManageAdmins = () => {
     <div className="w-full max-w-7xl mx-auto">
       <header className="mb-6">
         <h1 className="text-3xl font-bold text-gray-800">Manage Administrators</h1>
-        <div className="w-32 h-0.5 bg-emerald-600 rounded-sm mt-2"></div>
         <p className="text-gray-600 text-lg mt-2">View and manage all administrator accounts</p>
       </header>
 
