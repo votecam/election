@@ -43,6 +43,16 @@ const Layout = () => {
     setSidebarOpen(!sidebarOpen);
   };
 
+  // Desktop: sidebar can collapse to an icon rail; remembered between visits
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(
+    () => localStorage.getItem('sidebarCollapsed') === 'true'
+  );
+  const setCollapsed = (value) => {
+    setSidebarCollapsed(value);
+    localStorage.setItem('sidebarCollapsed', String(value));
+  };
+  const collapsed = sidebarCollapsed && !isMobile;
+
   // Show loading state while checking authentication but only if not during logout
   if (loading && localStorage.getItem('token')) {
     return <div className="flex h-screen items-center justify-center">Loading...</div>;
@@ -51,12 +61,17 @@ const Layout = () => {
   return (
     <div className="flex h-screen bg-white overflow-hidden">
       {/* Sidebar */}
-      <Sidebar isOpen={sidebarOpen} toggleSidebar={toggleSidebar} />
-      
+      <Sidebar
+        isOpen={sidebarOpen}
+        toggleSidebar={toggleSidebar}
+        collapsed={collapsed}
+        setCollapsed={setCollapsed}
+      />
+
       {/* Main Content */}
       <div className={`flex flex-col flex-1 min-w-0 w-full transition-all duration-300 ${
-        // For desktop always push content by the full width
-        !isMobile ? 'lg:ml-80' : ''
+        // For desktop push content by the sidebar's width
+        !isMobile ? (collapsed ? 'lg:ml-20' : 'lg:ml-80') : ''
       }`}>
         {/* Navbar */}
         <Navbar toggleSidebar={toggleSidebar} sidebarOpen={sidebarOpen} />

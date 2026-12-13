@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../../../context/AuthContext';
 import Icon from '../../../common/Icon';
 
-const Sidebar = ({ isOpen, toggleSidebar }) => {
+const Sidebar = ({ isOpen, toggleSidebar, collapsed = false, setCollapsed = () => {} }) => {
   const location = useLocation();
   const { user, hasPermission, isAdmin, isSuperAdmin, logout } = useAuth();
   
@@ -177,6 +177,19 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
     };
   }, []);
 
+  // Collapsed icon rail (desktop only)
+  const mini = collapsed && !isMobile;
+
+  // Clicking a group while collapsed opens the sidebar with that group expanded
+  const openMenu = (menu) => {
+    if (mini) {
+      setCollapsed(false);
+      setExpandedMenus(prev => ({ ...prev, [menu]: true }));
+      return;
+    }
+    toggleMenu(menu);
+  };
+
   // Handle menu item click - close sidebar on mobile
   const handleMenuItemClick = () => {
     if (isMobile && isOpen) {
@@ -215,10 +228,10 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
 
       {/* Sidebar */}
       <div 
-        className={`fixed inset-0 left-0 z-40 w-80 ${
+        className={`fixed inset-0 left-0 z-40 ${mini ? 'w-20' : 'w-80'} ${
           // On mobile, translate based on isOpen state
           isMobile ? (isOpen ? 'translate-x-0' : '-translate-x-full') : 'translate-x-0'
-        } transition-transform duration-300 ease-in-out overflow-hidden`}
+        } transition-[width,transform] duration-300 ease-in-out overflow-hidden`}
         aria-label="Main navigation"
         role="navigation"
       >
@@ -239,9 +252,9 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
         {/* Sidebar content container */}
         <div className="relative h-full flex flex-col text-emerald-50">
           {/* Sidebar Header - Modernized */}
-          <div className="flex items-center h-16 border-b border-white/20 w-full px-8">
+          <div className={`flex items-center h-16 border-b border-white/20 w-full ${mini ? 'justify-center px-0' : 'justify-between px-6'}`}>
             {/* Logo */}
-            <div className="flex items-center">
+            <div className={`flex items-center ${mini ? 'hidden' : ''}`}>
               <img 
                 src="/images/logo_admin2.png" 
                 alt="Electoral System Logo" 
@@ -249,6 +262,19 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
               />
             </div>
             
+            {/* Desktop collapse / expand, inline with the logo */}
+            {!isMobile && (
+              <button
+                type="button"
+                onClick={() => setCollapsed(!collapsed)}
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-white transition-colors hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                aria-label={mini ? 'Expand sidebar' : 'Collapse sidebar'}
+                title={mini ? 'Expand sidebar' : 'Collapse sidebar'}
+              >
+                <Icon name={mini ? 'sidebar-expand' : 'sidebar-collapse'} className="h-6 w-6" />
+              </button>
+            )}
+
             {/* Mobile close button */}
             {isMobile && (
               <button 
@@ -300,8 +326,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
           `}</style>
 
           {/* Sidebar Menu - Updated with professional styling */}
-          <nav className="flex-1 px-5 py-4 overflow-y-auto elegant-scrollbar" aria-label="Sidebar navigation">
-            <ul className="space-y-1">
+          <nav className={`flex-1 ${mini ? 'px-4' : 'px-5'} py-4 overflow-y-auto elegant-scrollbar`} aria-label="Sidebar navigation">
+            <ul className="space-y-1.5">
               {/* Dashboard - Updated with new home icon */}
               {/* Dashboard - Show only for Limited Admin */}
               {isAdmin() && (
@@ -319,7 +345,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                     <div className={`flex items-center justify-center w-6 h-6 ${isActive('/dashboard') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
                       <Icon name="dashboard" className="h-5 w-5" />
                     </div>
-                    <span className="ml-3 font-medium text-lg whitespace-nowrap">Dashboard</span>
+                    <span className={`ml-3 font-medium text-lg whitespace-nowrap ${mini ? 'hidden' : ''}`}>Dashboard</span>
                   </Link>
                 </li>
               )}
@@ -330,7 +356,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                 <li>
                   <div>
                     <button
-                      onClick={() => toggleMenu('centres')}
+                      onClick={() => openMenu('centres')}
                       className={`w-full flex items-center justify-between px-3 py-2 transition-all duration-200 group focus-visible-only ${
                         isMenuActive('/app/centres') 
                           ? 'bg-white text-gray-800 font-medium' 
@@ -343,13 +369,13 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                         <div className={`flex items-center justify-center w-6 h-6 ${isMenuActive('/app/centres') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
                           <Icon name="building" className="h-5 w-5" />
                         </div>
-                        <span className="ml-3 font-medium text-lg whitespace-nowrap">Centre Management</span>
+                        <span className={`ml-3 font-medium text-lg whitespace-nowrap ${mini ? 'hidden' : ''}`}>Centre Management</span>
                       </div>
-                      <Icon name="chevron-down" />
+                      {!mini && <Icon name="chevron-down" />}
                     </button>
                     
-                    {expandedMenus.centres && (
-                      <ul id="centres-menu" className="mt-1 pl-9 space-y-0.5">
+                    {!mini && expandedMenus.centres && (
+                      <ul id="centres-menu" className="mt-1.5 pl-9 space-y-1">
                         <li>
                           <Link 
                             to="/app/centres/register"
@@ -406,7 +432,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                 <li>
                 <div>
                   <button
-                    onClick={() => toggleMenu('candidates')}
+                    onClick={() => openMenu('candidates')}
                     className={`w-full flex items-center justify-between px-3 py-2 transition-all duration-200 group focus-visible-only ${
                       isMenuActive('/app/candidates') 
                         ? 'bg-white text-gray-800 font-medium' 
@@ -419,13 +445,13 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                       <div className={`flex items-center justify-center w-6 h-6 ${isMenuActive('/app/candidates') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
                         <Icon name="users" className="h-5 w-5" />
                       </div>
-                      <span className="ml-3 font-medium text-lg whitespace-nowrap">Candidate Management</span>
+                      <span className={`ml-3 font-medium text-lg whitespace-nowrap ${mini ? 'hidden' : ''}`}>Candidate Management</span>
                     </div>
-                    <Icon name="chevron-down" />
+                    {!mini && <Icon name="chevron-down" />}
                   </button>
                   
-                  {expandedMenus.candidates && (
-                    <ul id="candidates-menu" className="mt-1 pl-9 space-y-0.5">
+                  {!mini && expandedMenus.candidates && (
+                    <ul id="candidates-menu" className="mt-1.5 pl-9 space-y-1">
                       <li>
                         <Link 
                           to="/app/candidates/register"
@@ -479,7 +505,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                   <div className={`flex items-center justify-center w-6 h-6 ${isActive('/users') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
                     <Icon name="citizens" className="h-5 w-5" />
                   </div>
-                  <span className="ml-3 font-medium text-lg whitespace-nowrap">Citizens</span>
+                  <span className={`ml-3 font-medium text-lg whitespace-nowrap ${mini ? 'hidden' : ''}`}>Citizens</span>
                 </Link>
               </li>
               )}
@@ -490,7 +516,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                 <li>
                 <div>
                   <button
-                    onClick={() => toggleMenu('guides')}
+                    onClick={() => openMenu('guides')}
                     className={`w-full flex items-center justify-between px-3 py-2 transition-all duration-200 group focus-visible-only ${
                       isMenuActive('/app/guides') 
                         ? 'bg-white text-gray-800 font-medium' 
@@ -503,13 +529,13 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                       <div className={`flex items-center justify-center w-6 h-6 ${isMenuActive('/app/guides') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
                         <Icon name="book-open" className="h-5 w-5" />
                       </div>
-                      <span className="ml-3 font-medium text-lg whitespace-nowrap">Guide Management</span>
+                      <span className={`ml-3 font-medium text-lg whitespace-nowrap ${mini ? 'hidden' : ''}`}>Guide Management</span>
                     </div>
-                    <Icon name="chevron-down" />
+                    {!mini && <Icon name="chevron-down" />}
                   </button>
                   
-                  {expandedMenus.guides && (
-                    <ul id="guides-menu" className="mt-1 pl-9 space-y-0.5">
+                  {!mini && expandedMenus.guides && (
+                    <ul id="guides-menu" className="mt-1.5 pl-9 space-y-1">
                       <li>
                         <Link 
                           to="/app/guides/upload"
@@ -562,7 +588,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                   <div className={`flex items-center justify-center w-6 h-6 ${isActive('/analytics') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
                     <Icon name="chart-pie" className="h-5 w-5" />
                   </div>
-                  <span className="ml-3 font-medium text-lg whitespace-nowrap">Analytics</span>
+                  <span className={`ml-3 font-medium text-lg whitespace-nowrap ${mini ? 'hidden' : ''}`}>Analytics</span>
                 </Link>
               </li>
               )}
@@ -572,7 +598,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                 <li>
                 <div>
                   <button
-                    onClick={() => toggleMenu('administrators')}
+                    onClick={() => openMenu('administrators')}
                     className={`w-full flex items-center justify-between px-3 py-2 transition-all duration-200 group focus-visible-only ${
                       isMenuActive('/app/administrators') 
                         ? 'bg-white text-gray-800 font-medium' 
@@ -585,13 +611,13 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                       <div className={`flex items-center justify-center w-6 h-6 ${isMenuActive('/app/administrators') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
                         <Icon name="user-shield" className="h-5 w-5" />
                       </div>
-                      <span className="ml-3 font-medium text-lg whitespace-nowrap">Administrators</span>
+                      <span className={`ml-3 font-medium text-lg whitespace-nowrap ${mini ? 'hidden' : ''}`}>Administrators</span>
                     </div>
-                    <Icon name="chevron-down" />
+                    {!mini && <Icon name="chevron-down" />}
                   </button>
                   
-                  {expandedMenus.administrators && (
-                    <ul id="administrators-menu" className="mt-1 pl-9 space-y-0.5">
+                  {!mini && expandedMenus.administrators && (
+                    <ul id="administrators-menu" className="mt-1.5 pl-9 space-y-1">
                       <li>
                         <Link 
                           to="/app/administrator"
@@ -644,7 +670,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                   <div className={`flex items-center justify-center w-6 h-6 ${isActive('/feedback') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
                     <Icon name="feedback" className="h-5 w-5" />
                   </div>
-                  <span className="ml-3 font-medium text-lg whitespace-nowrap">Feedback</span>
+                  <span className={`ml-3 font-medium text-lg whitespace-nowrap ${mini ? 'hidden' : ''}`}>Feedback</span>
                 </Link>
               </li>
               )}
@@ -653,7 +679,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
               <li>
                 <div>
                   <button
-                    onClick={() => toggleMenu('reports')}
+                    onClick={() => openMenu('reports')}
                     className={`w-full flex items-center justify-between px-3 py-2 transition-all duration-200 group focus-visible-only ${
                       isMenuActive('/app/reports') 
                         ? 'bg-white text-gray-800 font-medium' 
@@ -666,13 +692,13 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                       <div className={`flex items-center justify-center w-6 h-6 ${isMenuActive('/app/reports') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
                         <Icon name="report" className="h-5 w-5" />
                       </div>
-                      <span className="ml-3 font-medium text-lg whitespace-nowrap">Citizens Reports</span>
+                      <span className={`ml-3 font-medium text-lg whitespace-nowrap ${mini ? 'hidden' : ''}`}>Citizens Reports</span>
                     </div>
-                    <Icon name="chevron-down" />
+                    {!mini && <Icon name="chevron-down" />}
                   </button>
                   
-                  {expandedMenus.reports && (
-                    <ul id="reports-menu" className="mt-1 pl-9 space-y-0.5">
+                  {!mini && expandedMenus.reports && (
+                    <ul id="reports-menu" className="mt-1.5 pl-9 space-y-1">
                       <li>
                         <Link 
                           to="/app/reports/all"
@@ -713,7 +739,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                 <li>
                 <div>
                   <button
-                    onClick={() => toggleMenu('notifications')}
+                    onClick={() => openMenu('notifications')}
                     className={`w-full flex items-center justify-between px-3 py-2 transition-all duration-200 group focus-visible-only ${
                       isMenuActive('/app/notifications') 
                         ? 'bg-white text-gray-800 font-medium' 
@@ -726,13 +752,13 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                       <div className={`flex items-center justify-center w-6 h-6 ${isMenuActive('/app/notifications') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
                         <Icon name="bell" className="h-5 w-5" />
                       </div>
-                      <span className="ml-3 font-medium text-lg whitespace-nowrap">Notifications</span>
+                      <span className={`ml-3 font-medium text-lg whitespace-nowrap ${mini ? 'hidden' : ''}`}>Notifications</span>
                     </div>
-                    <Icon name="chevron-down" />
+                    {!mini && <Icon name="chevron-down" />}
                   </button>
                   
-                  {expandedMenus.notifications && (
-                    <ul id="notifications-menu" className="mt-1 pl-9 space-y-0.5">
+                  {!mini && expandedMenus.notifications && (
+                    <ul id="notifications-menu" className="mt-1.5 pl-9 space-y-1">
                       <li>
                         <Link 
                           to="/app/notifications/create"
@@ -774,7 +800,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                 <li>
                 <div>
                   <button
-                    onClick={() => toggleMenu('settings')}
+                    onClick={() => openMenu('settings')}
                     className={`w-full flex items-center justify-between px-3 py-2 transition-all duration-200 group focus-visible-only text-white hover:bg-white/10 rounded-lg focus:outline-none`}
                     aria-expanded={expandedMenus.settings}
                     aria-controls="settings-menu"
@@ -783,13 +809,13 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                       <div className={`flex items-center justify-center w-6 h-6 ${isMenuActive('/app/settings') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
                         <Icon name="settings" className="h-5 w-5" />
                       </div>
-                      <span className="ml-3 font-medium text-lg whitespace-nowrap">Settings</span>
+                      <span className={`ml-3 font-medium text-lg whitespace-nowrap ${mini ? 'hidden' : ''}`}>Settings</span>
                     </div>
-                    <Icon name="chevron-down" />
+                    {!mini && <Icon name="chevron-down" />}
                   </button>
                   
-                  {expandedMenus.settings && (
-                    <ul id="settings-menu" className="mt-1 pl-9 space-y-0.5">
+                  {!mini && expandedMenus.settings && (
+                    <ul id="settings-menu" className="mt-1.5 pl-9 space-y-1">
                       <li>
                         <Link 
                           to="/app/settings"
@@ -830,7 +856,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
           </nav>
 
           {/* Sign out, pinned to the bottom of the sidebar */}
-          <div className="shrink-0 border-t border-white/15 px-5 py-3">
+          <div className={`shrink-0 border-t border-white/15 ${mini ? 'px-4' : 'px-5'} py-3`}>
             <button
               type="button"
               onClick={() => logout()}
@@ -839,7 +865,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
               <span className="flex h-6 w-6 shrink-0 items-center justify-center">
                 <Icon name="logout" className="h-5 w-5" />
               </span>
-              <span className="ml-3 text-lg font-medium">Logout</span>
+              <span className={`ml-3 text-lg font-medium ${mini ? 'hidden' : ''}`}>Logout</span>
             </button>
           </div>
           

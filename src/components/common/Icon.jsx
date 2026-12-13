@@ -72,6 +72,19 @@ const ICONS = {
 
   // navigation
   'chevron-down': <path d="M6.5 9.5l5.5 5.5 5.5-5.5" />,
+  // sidebar panel with an arrow: points left to collapse, right to expand
+  'sidebar-collapse': (
+    <>
+      <rect x="3.75" y="4.25" width="16.5" height="15.5" rx="2.5" />
+      <path d="M9.25 4.25v15.5M15.75 9.5l-2.5 2.5 2.5 2.5" />
+    </>
+  ),
+  'sidebar-expand': (
+    <>
+      <rect x="3.75" y="4.25" width="16.5" height="15.5" rx="2.5" />
+      <path d="M9.25 4.25v15.5M13.25 9.5l2.5 2.5-2.5 2.5" />
+    </>
+  ),
   'chevron-up': <path d="M6.5 14.5L12 9l5.5 5.5" />,
   'chevron-right': <path d="M9.5 6.5l5.5 5.5-5.5 5.5" />,
   'chevron-left': <path d="M14.5 6.5L9 12l5.5 5.5" />,

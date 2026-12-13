@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../../../context/AuthContext';
-import { initTranslator, translatePage, showTranslationLoading, hideTranslationLoading } from '../../translator';
+import { initTranslator, translatePage, showTranslationLoading, hideTranslationLoading, restoreOriginalLanguage } from '../../translator';
 import apiService from '../../../../services/apiService';
 import Icon from '../../../common/Icon';
 
@@ -230,25 +230,10 @@ const Navbar = ({ toggleSidebar, sidebarOpen }) => {
     setCurrentLanguage(language);
     localStorage.setItem('selectedLanguage', language.code);
     
-    // If English is selected, restore original content without reload
+    // If English is selected, put back the original English text without a reload
     if (language.code === 'en') {
-      // Remove any translated content
-      document.querySelectorAll('[data-translated]').forEach(el => {
-        el.removeAttribute('data-translated');
-        if (el.hasAttribute('data-original')) {
-          el.textContent = el.getAttribute('data-original');
-          el.removeAttribute('data-original');
-        }
-      });
-      // Restore original attributes
-      document.querySelectorAll('[data-original-placeholder]').forEach(el => {
-        el.setAttribute('placeholder', el.getAttribute('data-original-placeholder'));
-        el.removeAttribute('data-original-placeholder');
-      });
-      document.querySelectorAll('[data-original-title]').forEach(el => {
-        el.setAttribute('title', el.getAttribute('data-original-title'));
-        el.removeAttribute('data-original-title');
-      });
+      hideTranslationLoading();
+      restoreOriginalLanguage();
       closeAllDropdowns();
       return;
     }

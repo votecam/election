@@ -20,6 +20,28 @@ export const translationConfig = {
     cache: {}
   };
   
+  // The English text each translated node / attribute had before we changed it,
+  // so switching back to English can put it back exactly.
+  const originalTextNodes = new Map(); // Text node -> original nodeValue
+  const originalAttributes = new Map(); // Element -> { attrName: original value }
+
+  const currentTargetLanguage = () => localStorage.getItem('selectedLanguage') || 'en';
+
+  /**
+   * Put every translated text node and attribute back to its original English.
+   */
+  export function restoreOriginalLanguage() {
+    originalTextNodes.forEach((text, node) => {
+      if (node.isConnected) node.nodeValue = text;
+    });
+    originalTextNodes.clear();
+    originalAttributes.forEach((attrs, el) => {
+      if (!el.isConnected) return;
+      Object.entries(attrs).forEach(([attr, value]) => el.setAttribute(attr, value));
+    });
+    originalAttributes.clear();
+  }
+
   // Translation state management
   let translationState = {
     isTranslating: false,
@@ -56,10 +78,8 @@ export const translationConfig = {
     
     // Select the language dropdown
     const languageSelector = document.getElementById('languageSelector');
-    if (!languageSelector) {
-      console.error('Language selector not found');
-      return;
-    }
+    // The dashboard uses the navbar menu (changeLanguage) instead of a <select>
+    if (!languageSelector) return;
   
     // Add event listener to language selector for immediate translation
     languageSelector.addEventListener('change', function() {
@@ -268,33 +288,15 @@ export const translationConfig = {
   export function translatePage(targetLang) {
     return new Promise(async (resolve, reject) => {
       try {
-        // Store original content before translation if not already stored
-        if (!document.body.hasAttribute('data-original-stored')) {
-          const textNodes = getTranslatableTextNodes(document.body);
-          textNodes.forEach(node => {
-            const parent = node.parentElement;
-            if (parent && !parent.hasAttribute('data-original')) {
-              parent.setAttribute('data-original', node.nodeValue);
-            }
-          });
-          document.body.setAttribute('data-original-stored', 'true');
+        // Switching back to English: restore what we changed
+        if (targetLang === 'en') {
+          restoreOriginalLanguage();
+          resolve();
+          return;
         }
 
         // Update ignore elements based on the target language
         updateIgnoreElements(targetLang);
-        
-        // If switching back to English, restore original content
-        if (targetLang === 'en') {
-          document.querySelectorAll('[data-original]').forEach(el => {
-            const originalText = el.getAttribute('data-original');
-            if (originalText) {
-              el.textContent = originalText;
-              el.removeAttribute('data-translated');
-            }
-          });
-          resolve();
-          return;
-        }
 
         // Collect all text nodes that need translation
         const textNodes = getTranslatableTextNodes(document.body);
@@ -392,7 +394,9 @@ export const translationConfig = {
       const translatedText = await translateText(block.text, sourceLang, targetLang);
       
       if (!translatedText) return;
-      
+      // The user switched language while this request was in flight
+      if (currentTargetLanguage() !== targetLang) return;
+
       // Split translated text into paragraphs
       const translatedParts = translatedText.split('\n');
       let partIndex = 0;
@@ -405,6 +409,7 @@ export const translationConfig = {
             // Preserve spacing in the original text
             const leadingSpaces = node.nodeValue.match(/^\s*/)[0];
             const trailingSpaces = node.nodeValue.match(/\s*$/)[0];
+            if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
             node.nodeValue = leadingSpaces + translatedParts[partIndex] + trailingSpaces;
             partIndex++;
           }
@@ -441,7 +446,12 @@ export const translationConfig = {
           promises.push((async () => {
             try {
               const translatedText = await translateText(originalText, 'en', targetLang);
-              if (translatedText) {
+              if (translatedText && currentTargetLanguage() === targetLang) {
+                const saved = originalAttributes.get(el) || {};
+                if (!(item.attr in saved)) {
+                  saved[item.attr] = originalText;
+                  originalAttributes.set(el, saved);
+                }
                 el.setAttribute(item.attr, translatedText);
               }
             } catch (error) {
