@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import AuthInfo from './AuthInfo';
 import Alert from '../../common/Alert';
 import apiService from '../../../services/apiService';
+import Icon from '../../common/Icon';
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState('');
@@ -146,9 +147,7 @@ const ForgotPassword = () => {
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 text-gray-600">
-                    <path d="M2.24283 6.85435L11.4895 1.3086C11.8062 1.11865 12.2019 1.11872 12.5185 1.30878L21.7573 6.85433C21.9079 6.9447 22 7.10743 22 7.28303V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V7.28315C2 7.10748 2.09218 6.94471 2.24283 6.85435ZM4 8.13261V19H20V8.13214L12.0037 3.33237L4 8.13261ZM12.0597 13.6983L17.3556 9.23532L18.6444 10.7647L12.074 16.3017L5.36401 10.7717L6.63599 9.2283L12.0597 13.6983Z"></path>
-                  </svg>
+                  <Icon name="mail" className="h-6 w-6 text-gray-600" />
                 </div>
                 {/* Vertical separator line */}
                 <div className="absolute inset-y-2 left-12 w-px bg-gray-300"></div>
@@ -183,10 +182,7 @@ const ForgotPassword = () => {
               >
                 {isLoading ? (
                   <span className="flex items-center justify-center">
-                    <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
+                    <Icon name="spinner" className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" />
                     Processing...
                   </span>
                 ) : 'Reset Password'}

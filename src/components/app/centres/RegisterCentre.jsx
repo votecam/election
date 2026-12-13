@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import apiService from '../../../services/apiService';
+import Icon from '../../common/Icon';
 
 const RegisterCentre = () => {
   const [formData, setFormData] = useState({
@@ -288,9 +289,7 @@ const RegisterCentre = () => {
         <div className="mb-6 p-4 bg-emerald-50 border-l-4 border-emerald-500">
           <div className="flex">
             <div className="flex-shrink-0">
-              <svg className="h-5 w-5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-              </svg>
+              <Icon name="check-circle" className="h-5 w-5 text-emerald-500" />
             </div>
             <div className="ml-3">
               <p className="text-base font-medium text-emerald-800">
@@ -305,9 +304,7 @@ const RegisterCentre = () => {
         <div className="mb-6 p-4 bg-red-50 border-l-4 border-red-500">
           <div className="flex">
             <div className="flex-shrink-0">
-              <svg className="h-5 w-5 text-red-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
-              </svg>
+              <Icon name="alert-circle" className="h-5 w-5 text-red-500" />
             </div>
             <div className="ml-3">
               <p className="text-base font-medium text-red-800">
@@ -328,9 +325,7 @@ const RegisterCentre = () => {
               </label>
               <div className="relative" ref={regionRef}>
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 text-gray-600">
-                    <path d="M19 21H5a1 1 0 0 1-1-1v-9H1l10.327-9.388a1 1 0 0 1 1.346 0L23 11h-3v9a1 1 0 0 1-1 1zM6 19h12V9.157l-6-5.454-6 5.454V19zm2-4h8v2H8v-2z" />
-                  </svg>
+                  <Icon name="map" className="h-6 w-6 text-gray-600" />
                 </div>
                 
                 {/* Vertical separator line */}
@@ -343,14 +338,7 @@ const RegisterCentre = () => {
                   <span className={formData.region ? "text-gray-900 font-medium" : errors.region ? "text-red-500" : "text-gray-500"}>
                     {formData.region || "Select Region"}
                   </span>
-                  <svg 
-                    className={`h-5 w-5 ${errors.region ? 'text-red-500' : 'text-emerald-600'} transition-transform duration-200 ${regionOpen ? 'transform rotate-180' : ''}`} 
-                    xmlns="http://www.w3.org/2000/svg" 
-                    viewBox="0 0 20 20" 
-                    fill="currentColor"
-                  >
-                    <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
-                  </svg>
+                  <Icon name="chevron-down" />
                 </div>
                 
                 {regionOpen && (
@@ -361,9 +349,7 @@ const RegisterCentre = () => {
                         onClick={() => handleRegionSelect("")}
                       >
                         <span className="text-gray-400 mr-2">
-                          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                            <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
-                          </svg>
+                          <Icon name="more-vertical" className="h-5 w-5" />
                         </span>
                         Select Region
                       </div>
@@ -380,9 +366,7 @@ const RegisterCentre = () => {
                           <div className="flex items-center">
                             <span className={`flex items-center justify-center h-5 w-5 rounded-full mr-3 ${formData.region === region ? 'bg-emerald-100 text-emerald-600' : 'bg-gray-100 text-gray-500'}`}>
                               {formData.region === region ? (
-                                <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
-                                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                                </svg>
+                                <Icon name="check" className="h-3.5 w-3.5" />
                               ) : (
                                 <span className="block h-2 w-2 rounded-full bg-gray-300"></span>
                               )}
@@ -397,9 +381,7 @@ const RegisterCentre = () => {
               </div>
               {errors.region && (
                 <p className="mt-1 text-sm text-red-600 font-medium flex items-center">
-                  <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                    <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
-                  </svg>
+                  <Icon name="alert-circle" className="w-4 h-4 mr-1" />
                   {errors.region}
                 </p>
               )}
@@ -412,9 +394,7 @@ const RegisterCentre = () => {
               </label>
               <div className="relative" ref={municipalitiesRef}>
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 text-gray-600">
-                    <path d="M22 20v-9a1 1 0 0 0-.486-.857l-9-5.4a2 2 0 0 0-2.028 0l-9 5.4A1 1 0 0 0 1 11v9a1 1 0 0 0 1 1h5v-6h8v6h5a1 1 0 0 0 1-1zm-10-9v-1a2 2 0 1 0-4 0v1h4z" />
-                  </svg>
+                  <Icon name="landmark" className="h-6 w-6 text-gray-600" />
                 </div>
                 
                 {/* Vertical separator line */}
@@ -427,14 +407,7 @@ const RegisterCentre = () => {
                   <span className={formData.municipalities ? "text-gray-900 font-medium" : errors.municipalities ? "text-red-500" : "text-gray-500"}>
                     {formData.municipalities || "Select Municipality"}
                   </span>
-                  <svg 
-                    className={`h-5 w-5 ${errors.municipalities ? 'text-red-500' : 'text-emerald-600'} transition-transform duration-200 ${municipalitiesOpen ? 'transform rotate-180' : ''}`} 
-                    xmlns="http://www.w3.org/2000/svg" 
-                    viewBox="0 0 20 20" 
-                    fill="currentColor"
-                  >
-                    <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
-                  </svg>
+                  <Icon name="chevron-down" />
                 </div>
                 
                 {municipalitiesOpen && (
@@ -445,9 +418,7 @@ const RegisterCentre = () => {
                         onClick={() => handleMunicipalitiesSelect("")}
                       >
                         <span className="text-gray-400 mr-2">
-                          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                            <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
-                          </svg>
+                          <Icon name="more-vertical" className="h-5 w-5" />
                         </span>
                         Select Municipality
                       </div>
@@ -464,9 +435,7 @@ const RegisterCentre = () => {
                           <div className="flex items-center">
                             <span className={`flex items-center justify-center h-5 w-5 rounded-full mr-3 ${formData.municipalities === municipality ? 'bg-emerald-100 text-emerald-600' : 'bg-gray-100 text-gray-500'}`}>
                               {formData.municipalities === municipality ? (
-                                <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
-                                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                                </svg>
+                                <Icon name="check" className="h-3.5 w-3.5" />
                               ) : (
                                 <span className="block h-2 w-2 rounded-full bg-gray-300"></span>
                               )}
@@ -481,9 +450,7 @@ const RegisterCentre = () => {
               </div>
               {errors.municipalities && (
                 <p className="mt-1 text-sm text-red-600 font-medium flex items-center">
-                  <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                    <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
-                  </svg>
+                  <Icon name="alert-circle" className="w-4 h-4 mr-1" />
                   {errors.municipalities}
                 </p>
               )}
@@ -496,9 +463,7 @@ const RegisterCentre = () => {
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 text-gray-600">
-                    <path d="M19 21H5a1 1 0 0 1-1-1v-9H1l10.327-9.388a1 1 0 0 1 1.346 0L23 11h-3v9a1 1 0 0 1-1 1zM6 19h12V9.157l-6-5.454-6 5.454V19z" />
-                  </svg>
+                  <Icon name="building" className="h-6 w-6 text-gray-600" />
                 </div>
                 
                 {/* Vertical separator line */}
@@ -523,9 +488,7 @@ const RegisterCentre = () => {
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 text-gray-600">
-                    <path d="M20 6h-3V4c0-1.103-.897-2-2-2H9c-1.103 0-2 .897-2 2v2H4c-1.103 0-2 .897-2 2v11c0 1.103.897 2 2 2h16c1.103 0 2-.897 2-2V8c0-1.103-.897-2-2-2zm-5-2v2H9V4h6zM8 8h12v3H4V8h4zm-4 13v-8h16v8H4z" />
-                  </svg>
+                  <Icon name="briefcase" className="h-6 w-6 text-gray-600" />
                 </div>
                 
                 {/* Vertical separator line */}
@@ -550,10 +513,7 @@ const RegisterCentre = () => {
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 text-gray-600">
-                    <path d="M20 10.999h2C22 5.869 18.127 2 12.99 2v2C17.052 4 20 6.943 20 10.999z" />
-                    <path d="M13 8c2.103 0 3 .897 3 3h2c0-3.225-1.775-5-5-5v2zm3.422 5.443a1.001 1.001 0 0 0-1.391.043l-2.393 2.461c-.576-.11-1.734-.471-2.926-1.66-1.192-1.193-1.553-2.354-1.66-2.926l2.459-2.394a1 1 0 0 0 .043-1.391L6.859 3.513a1 1 0 0 0-1.391-.087l-2.17 1.861a1 1 0 0 0-.29.649c-.015.25-.301 6.172 4.291 10.766C11.305 20.707 16.323 21 17.705 21c.202 0 .326-.006.359-.008a.992.992 0 0 0 .648-.291l1.86-2.171a1 1 0 0 0-.086-1.391l-4.064-3.696z" />
-                  </svg>
+                  <Icon name="phone" className="h-6 w-6 text-gray-600" />
                 </div>
                 
                 {/* Vertical separator line */}
@@ -571,9 +531,7 @@ const RegisterCentre = () => {
               </div>
               {errors.contact_number && (
                 <p className="mt-1 text-sm text-red-600 font-medium flex items-center">
-                  <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                    <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
-                  </svg>
+                  <Icon name="alert-circle" className="w-4 h-4 mr-1" />
                   {errors.contact_number}
                 </p>
               )}
@@ -586,10 +544,7 @@ const RegisterCentre = () => {
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 text-gray-600">
-                    <path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z" />
-                    <path d="M13 7h-2v5.414l3.293 3.293 1.414-1.414L13 11.586z" />
-                  </svg>
+                  <Icon name="clock" className="h-6 w-6 text-gray-600" />
                 </div>
                 
                 {/* Vertical separator line */}
@@ -614,10 +569,7 @@ const RegisterCentre = () => {
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 text-gray-600">
-                    <path d="M12,2A10,10,0,0,0,2,12a9.89,9.89,0,0,0,2.26,6.33l-2,2a1,1,0,0,0-.21,1.09A1,1,0,0,0,3,22h9A10,10,0,0,0,12,2Zm0,18H5.41l.93-.93a1,1,0,0,0,.3-.71,1,1,0,0,0-.3-.7A8,8,0,1,1,12,20Z"></path>
-                    <path d="M12 6a3.91 3.91 0 0 0-4 4 3.91 3.91 0 0 0 4 4 3.91 3.91 0 0 0 4-4 3.91 3.91 0 0 0-4-4zm0 6a1.91 1.91 0 0 1-2-2 1.91 1.91 0 0 1 2-2 1.91 1.91 0 0 1 2 2 1.91 1.91 0 0 1-2 2z"></path>
-                  </svg>
+                  <Icon name="user" className="h-6 w-6 text-gray-600" />
                 </div>
                 
                 {/* Vertical separator line */}
@@ -635,9 +587,7 @@ const RegisterCentre = () => {
               </div>
               {errors.responsible && (
                 <p className="mt-1 text-sm text-red-600 font-medium flex items-center">
-                  <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                    <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
-                  </svg>
+                  <Icon name="alert-circle" className="w-4 h-4 mr-1" />
                   {errors.responsible}
                 </p>
               )}
@@ -694,10 +644,7 @@ const RegisterCentre = () => {
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 text-gray-600">
-                      <path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z" />
-                      <path d="M13 7h-2v5.414l3.293 3.293 1.414-1.414L13 11.586z" />
-                    </svg>
+                    <Icon name="clock" className="h-6 w-6 text-gray-600" />
                   </div>
                   
                   {/* Vertical separator line */}
@@ -721,10 +668,7 @@ const RegisterCentre = () => {
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 text-gray-600">
-                      <path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z" />
-                      <path d="M13 7h-2v5.414l3.293 3.293 1.414-1.414L13 11.586z" />
-                    </svg>
+                    <Icon name="clock" className="h-6 w-6 text-gray-600" />
                   </div>
                   
                   {/* Vertical separator line */}
@@ -764,9 +708,7 @@ const RegisterCentre = () => {
             />
             {errors.description_details && (
               <p className="mt-1 text-sm text-red-600 font-medium flex items-center">
-                <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                  <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
-                </svg>
+                <Icon name="alert-circle" className="w-4 h-4 mr-1" />
                 {errors.description_details}
               </p>
             )}
@@ -785,10 +727,7 @@ const RegisterCentre = () => {
             >
               {submitting ? (
                 <div className="flex items-center justify-center">
-                  <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                  </svg>
+                  <Icon name="spinner" className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" />
                   Registering Centre...
                 </div>
               ) : (

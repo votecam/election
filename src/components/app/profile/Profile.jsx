@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import ChangePasswordModal from './ChangePasswordModal';
 import apiService from '../../../services/apiService';
+import Icon from '../../common/Icon';
 
 const Profile = () => {
   const [user, setUser] = useState({
@@ -151,9 +152,7 @@ const Profile = () => {
         <div className="bg-white p-8 rounded-md border border-gray-200">
           <div className="text-center">
             <div className="rounded-full h-12 w-12 bg-red-100 flex items-center justify-center mx-auto mb-4">
-              <svg className="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
+              <Icon name="alert-circle" className="h-6 w-6 text-red-600" />
             </div>
             <p className="text-red-600 font-medium mb-2">Error loading profile</p>
             <p className="text-gray-500 mb-4">{error}</p>
@@ -222,9 +221,7 @@ const Profile = () => {
                   </label>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                      <svg className="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                      </svg>
+                      <Icon name="user" className="h-5 w-5 text-gray-600" />
                     </div>
                     <div className="absolute inset-y-2 left-12 w-px bg-gray-300"></div>
                     <input
@@ -248,9 +245,7 @@ const Profile = () => {
                   </label>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                      <svg className="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
-                      </svg>
+                      <Icon name="mail" className="h-5 w-5 text-gray-600" />
                     </div>
                     <div className="absolute inset-y-2 left-12 w-px bg-gray-300"></div>
                     <input
@@ -275,9 +270,7 @@ const Profile = () => {
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <svg className="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                    </svg>
+                    <Icon name="shield-check" className="h-5 w-5 text-gray-600" />
                   </div>
                   <div className="absolute inset-y-2 left-12 w-px bg-gray-300"></div>
                   <input
@@ -312,9 +305,7 @@ const Profile = () => {
                 }}
                 onClick={openModal}
               >
-                <svg className="h-5 w-5 mr-2" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
-                </svg>
+                <Icon name="key" className="h-5 w-5 mr-2" />
                 Change Password
               </button>
             </div>

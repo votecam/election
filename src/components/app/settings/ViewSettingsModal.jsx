@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { XMarkIcon, CalendarIcon, DocumentTextIcon } from '@heroicons/react/24/outline';
 import apiService from '../../../services/apiService';
+import Icon from '../../common/Icon';
 
 const ViewSettingsModal = ({ isOpen, onClose, settingId, onSettingDeleted }) => {
   const [isVisible, setIsVisible] = useState(false);
@@ -176,7 +176,7 @@ const ViewSettingsModal = ({ isOpen, onClose, settingId, onSettingDeleted }) => 
             }}
             className="p-2 rounded-full hover:bg-gray-100 transition-colors"
           >
-            <XMarkIcon className="h-6 w-6 text-gray-500" />
+            <Icon name="close" className="h-6 w-6 text-gray-500" />
           </button>
         </div>
 
@@ -290,7 +290,7 @@ const ViewSettingsModal = ({ isOpen, onClose, settingId, onSettingDeleted }) => 
                   <h4 className="text-lg font-semibold text-gray-800 mb-4">Election Details</h4>
                   
                   <div className="flex items-start space-x-3">
-                    <DocumentTextIcon className="h-5 w-5 text-gray-500 mt-1" />
+                    <Icon name="file-text" className="h-5 w-5 text-gray-500 mt-1" />
                     <div>
                       <p className="text-sm text-gray-500">Election Category</p>
                       <p className="text-gray-800 font-medium">{setting.election_category}</p>
@@ -298,7 +298,7 @@ const ViewSettingsModal = ({ isOpen, onClose, settingId, onSettingDeleted }) => 
                   </div>
 
                   <div className="flex items-start space-x-3">
-                    <CalendarIcon className="h-5 w-5 text-gray-500 mt-1" />
+                    <Icon name="calendar" className="h-5 w-5 text-gray-500 mt-1" />
                     <div>
                       <p className="text-sm text-gray-500">Election Date</p>
                       <p className="text-gray-800 font-medium">
@@ -347,9 +347,7 @@ const ViewSettingsModal = ({ isOpen, onClose, settingId, onSettingDeleted }) => 
             <div className="bg-white px-4 pt-5 pb-4 sm:p-6">
               <div className="sm:flex sm:items-start">
                 <div className="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10">
-                  <svg className="h-6 w-6 text-red-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                  </svg>
+                  <Icon name="warning" className="h-6 w-6 text-red-600" />
                 </div>
                 <div className="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
                   <h3 className="text-lg leading-6 font-medium text-gray-900">Delete Setting</h3>
@@ -377,10 +375,7 @@ const ViewSettingsModal = ({ isOpen, onClose, settingId, onSettingDeleted }) => 
               >
                 {isDeleting ? (
                   <span className="flex items-center">
-                    <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
+                    <Icon name="spinner" className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" />
                     Deleting...
                   </span>
                 ) : "Delete"}

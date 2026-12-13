@@ -1,6 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import apiService from '../../../services/apiService';
+import { FileTypeIcon, fileTypeFromPath } from '../../common/Icon';
+import Icon from '../../common/Icon';
+import SearchInput from '../../common/SearchInput';
 
 const ManageGuide = () => {
   const [guides, setGuides] = useState([]);
@@ -191,52 +194,8 @@ const ManageGuide = () => {
     return new Date(dateString).toLocaleDateString(undefined, options);
   };
 
-  // Get file icon based on file type
-  const getFileIcon = (filePath) => {
-    if (!filePath) return getDefaultIcon();
-    
-    const extension = filePath.split('.').pop().toLowerCase();
-    
-    switch(extension) {
-      case 'pdf':
-        return (
-          <svg className="h-5 w-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-          </svg>
-        );
-      case 'doc':
-      case 'docx':
-        return (
-          <svg className="h-5 w-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-          </svg>
-        );
-      case 'ppt':
-      case 'pptx':
-        return (
-          <svg className="h-5 w-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
-          </svg>
-        );
-      case 'xls':
-      case 'xlsx':
-        return (
-          <svg className="h-5 w-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-          </svg>
-        );
-      default:
-        return getDefaultIcon();
-    }
-  };
-  
-  const getDefaultIcon = () => {
-    return (
-      <svg className="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-      </svg>
-    );
-  };
+  // File-type icon (PDF, Word, Excel, PowerPoint) for a guide
+  const getFileIcon = (filePath) => <FileTypeIcon type={fileTypeFromPath(filePath)} className="h-8 w-8" />;
   
   // Skeleton loader component for table rows
   const GuideSkeleton = () => {
@@ -282,9 +241,7 @@ const ManageGuide = () => {
         <div className="bg-white p-8 rounded-md border border-gray-200">
           <div className="text-center">
             <div className="rounded-full h-12 w-12 bg-red-100 flex items-center justify-center mx-auto mb-4">
-              <svg className="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
+              <Icon name="alert-circle" className="h-6 w-6 text-red-600" />
             </div>
             <p className="text-red-600 font-medium mb-2">Error loading guides</p>
             <p className="text-gray-500 mb-4">{error}</p>
@@ -318,9 +275,7 @@ const ManageGuide = () => {
               "--tw-ring-color": "#00694B" 
             }}
           >
-            <svg className="h-5 w-5 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M9 2.00318V2H19.9978C20.5513 2 21 2.45531 21 2.9918V21.0082C21 21.556 20.5551 22 20.0066 22H3.9934C3.44476 22 3 21.5501 3 20.9932V8L9 2.00318ZM5.82918 8H9V4.83086L5.82918 8ZM11 4V9C11 9.55228 10.5523 10 10 10H5V20H19V4H11Z"></path>
-            </svg>
+            <Icon name="upload" className="h-5 w-5 mr-2" />
             Upload New Guide
           </Link>
         </div>
@@ -328,37 +283,14 @@ const ManageGuide = () => {
       
       {/* Search */}
       <div className="mb-6">
-        <div className="relative">
-          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-            <svg className="h-6 w-6 text-gray-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </div>
-          {/* Vertical separator line */}
-          <div className="absolute inset-y-2 left-12 w-px bg-gray-300"></div>
-          <input
-            type="text"
-            className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:ring-1 focus:border-emerald-600 duration-300 text-base font-medium bg-white"
-            style={{ 
-              "--tw-ring-color": "#00694B",
-              "--tw-border-opacity": 1,
-              "--tw-border-color": "rgba(0, 105, 75, var(--tw-border-opacity))"
-            }}
-            placeholder="Search guides by title"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
-        </div>
+        <SearchInput value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search guides by title" />
       </div>
       
       {successAlert.show && (
         <div className="mb-6 p-4 bg-emerald-50 border-l-4 border-emerald-500">
           <div className="flex">
             <div className="flex-shrink-0">
-              <svg className="h-5 w-5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-              </svg>
+              <Icon name="check-circle" className="h-5 w-5 text-emerald-500" />
             </div>
             <div className="ml-3">
               <p className="text-base font-medium text-emerald-800">
@@ -400,7 +332,7 @@ const ManageGuide = () => {
                     </td>
                     <td className="px-6 py-4 min-w-64">
                       <div className="flex items-center">
-                        <div className="flex-shrink-0 h-8 w-8 flex items-center justify-center bg-gray-100 rounded-md">
+                        <div className="flex-shrink-0 h-8 w-8 flex items-center justify-center">
                           {getFileIcon(guide.file_path)}
                         </div>
                         <div className="ml-3">
@@ -419,9 +351,7 @@ const ManageGuide = () => {
                         onClick={() => setActiveMenu(activeMenu === guide.id ? null : guide.id)}
                         className="text-gray-500 hover:text-emerald-600 focus:outline-none"
                       >
-                        <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
-                        </svg>
+                        <Icon name="more-vertical" className="h-5 w-5" />
                       </button>
                       
                       {activeMenu === guide.id && (
@@ -461,9 +391,7 @@ const ManageGuide = () => {
                                 }
                               }}
                             >
-                              <svg className="mr-2 h-4 w-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                              </svg>
+                              <Icon name="download" className="mr-2 h-4 w-4 text-emerald-600" />
                               Download
                             </button>
                             <button
@@ -474,9 +402,7 @@ const ManageGuide = () => {
                                 setActiveMenu(null);
                               }}
                             >
-                              <svg className="mr-2 h-4 w-4 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                              </svg>
+                              <Icon name="trash" className="mr-2 h-4 w-4 text-red-600" />
                               Delete
                             </button>
                           </div>
@@ -489,9 +415,7 @@ const ManageGuide = () => {
                 <tr>
                   <td colSpan="4" className="px-6 py-10 text-center text-sm text-gray-500">
                     <div className="flex flex-col items-center justify-center">
-                      <svg className="h-10 w-10 text-gray-400 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                      </svg>
+                      <Icon name="file-text" className="h-10 w-10 text-gray-400 mb-3" />
                       <p>No guides found matching your search criteria.</p>
                       {!searchTerm && (
                         <Link 
@@ -560,9 +484,7 @@ const ManageGuide = () => {
             <div className="bg-white px-4 pt-5 pb-4 sm:p-6">
               <div className="sm:flex sm:items-start">
                 <div className="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10">
-                  <svg className="h-6 w-6 text-red-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                  </svg>
+                  <Icon name="warning" className="h-6 w-6 text-red-600" />
                 </div>
                 <div className="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
                   <h3 className="text-lg leading-6 font-medium text-gray-900">Delete Guide</h3>

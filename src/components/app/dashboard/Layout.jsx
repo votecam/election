@@ -49,7 +49,7 @@ const Layout = () => {
   }
 
   return (
-    <div className="flex h-screen bg-gray-50 overflow-hidden">
+    <div className="flex h-screen bg-white overflow-hidden">
       {/* Sidebar */}
       <Sidebar isOpen={sidebarOpen} toggleSidebar={toggleSidebar} />
       
@@ -62,7 +62,7 @@ const Layout = () => {
         <Navbar toggleSidebar={toggleSidebar} sidebarOpen={sidebarOpen} />
         
         {/* Main Content Area */}
-        <main className="flex-1 p-4 md:p-6 overflow-y-auto bg-gray-50">
+        <main className="flex-1 p-4 md:p-6 overflow-y-auto bg-white">
           <Outlet />
         </main>
         

@@ -1,4 +1,5 @@
 import React from 'react';
+import Icon from '../../../common/Icon';
 
 // Stats Card Component - Compact version for single row layout
 const StatsCard = ({ title, value, icon, iconBg, iconColor, loading }) => {
@@ -65,9 +66,7 @@ const StatsCards = ({ stats, loading }) => {
         iconColor="text-emerald-700"
         loading={loading}
         icon={
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-          </svg>
+          <Icon name="file-text" className="h-6 w-6 text-emerald-700" />
         }
       />
       <StatsCard
@@ -77,9 +76,7 @@ const StatsCards = ({ stats, loading }) => {
         iconColor="text-amber-700"
         loading={loading}
         icon={
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-amber-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
+          <Icon name="clock" className="h-6 w-6 text-amber-700" />
         }
       />
       <StatsCard
@@ -89,9 +86,7 @@ const StatsCards = ({ stats, loading }) => {
         iconColor="text-blue-700"
         loading={loading}
         icon={
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-blue-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
+          <Icon name="search" className="h-6 w-6 text-blue-700" />
         }
       />
       <StatsCard
@@ -101,9 +96,7 @@ const StatsCards = ({ stats, loading }) => {
         iconColor="text-green-700"
         loading={loading}
         icon={
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-green-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-          </svg>
+          <Icon name="check" className="h-6 w-6 text-green-700" />
         }
       />
       <StatsCard
@@ -113,9 +106,7 @@ const StatsCards = ({ stats, loading }) => {
         iconColor="text-red-700"
         loading={loading}
         icon={
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-red-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-          </svg>
+          <Icon name="close" className="h-6 w-6 text-red-700" />
         }
       />
     </div>

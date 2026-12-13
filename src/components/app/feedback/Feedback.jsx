@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import apiService from '../../../services/apiService';
 import FeedbackExportModal from './FeedbackExportModal';
+import Icon from '../../common/Icon';
+import SearchInput from '../../common/SearchInput';
 
 // Skeleton feedback item component
 const SkeletonFeedbackItem = () => {
@@ -101,15 +103,7 @@ const Feedback = () => {
     const stars = [];
     for (let i = 1; i <= 5; i++) {
       stars.push(
-        <svg 
-          key={i} 
-          className={`w-4 h-4 ${i <= rating ? 'text-yellow-500' : 'text-gray-200'}`}
-          xmlns="http://www.w3.org/2000/svg" 
-          viewBox="0 0 20 20" 
-          fill="currentColor"
-        >
-          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-        </svg>
+        <Icon name="star" />
       );
     }
     return (
@@ -184,9 +178,7 @@ const Feedback = () => {
             disabled={feedbacks.length === 0}
             className="inline-flex items-center px-6 py-3 border border-transparent text-base font-semibold rounded-lg text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <svg className="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
+            <Icon name="export" className="w-5 h-5 mr-3" />
             Export Feedback
           </button>
         </div>
@@ -199,20 +191,7 @@ const Feedback = () => {
           {/* Search and filter controls */}
           <div className="flex flex-wrap gap-3 items-center">
             {/* Search input */}
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <svg className="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-              </div>
-              <input
-                type="text"
-                placeholder="Search feedback..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10 py-2 pr-3 border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
-              />
-            </div>
+            <SearchInput value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search feedback..." className="w-full sm:w-64" />
             
             {/* Sort options */}
             <select
@@ -243,17 +222,7 @@ const Feedback = () => {
         {/* Error state */}
         {error && !loading && (
           <div className="p-8 text-center">
-            <svg 
-              className="mx-auto h-10 w-10 text-red-500"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            >
-              <circle cx="12" cy="12" r="10" />
-              <line x1="12" y1="8" x2="12" y2="12" />
-              <line x1="12" y1="16" x2="12.01" y2="16" />
-            </svg>
+            <Icon name="alert-circle" className="mx-auto h-10 w-10 text-red-500" />
             <p className="mt-3 text-red-500 font-medium">{error}</p>
             <p className="text-sm text-gray-500 mt-1">Please try again later</p>
           </div>
@@ -313,19 +282,7 @@ const Feedback = () => {
             </div>
         ) : !loading && !error ? (
           <div className="p-8 text-center">
-            <svg 
-              className="mx-auto h-10 w-10 text-gray-400"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            >
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-              <polyline points="14 2 14 8 20 8" />
-              <line x1="16" y1="13" x2="8" y2="13" />
-              <line x1="16" y1="17" x2="8" y2="17" />
-              <line x1="10" y1="9" x2="8" y2="9" />
-            </svg>
+            <Icon name="file-text" className="mx-auto h-10 w-10 text-gray-400" />
             <p className="mt-3 text-gray-500 font-medium">No feedback matching your filters</p>
             <p className="text-sm text-gray-400 mt-1">Try adjusting your search criteria</p>
           </div>
@@ -374,9 +331,7 @@ const Feedback = () => {
                     }`}
                   >
                     <span className="sr-only">Previous</span>
-                    <svg className="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fillRule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
+                    <Icon name="chevron-left" className="h-5 w-5" />
                   </button>
                   
                   {/* Page numbers */}
@@ -402,9 +357,7 @@ const Feedback = () => {
                     }`}
                   >
                     <span className="sr-only">Next</span>
-                    <svg className="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" />
-                    </svg>
+                    <Icon name="chevron-right" className="h-5 w-5" />
                   </button>
                 </nav>
               </div>

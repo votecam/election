@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import apiService from '../../../services/apiService';
 import jsPDF from 'jspdf';
+import Icon from '../../common/Icon';
+import SearchInput from '../../common/SearchInput';
 
 const Users = () => {
   const [users, setUsers] = useState([]);
@@ -274,26 +276,20 @@ const Users = () => {
   const SortIcon = ({ field }) => {
     if (sortField !== field) {
       return (
-        <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
-        </svg>
+        <Icon name="sort" className="w-4 h-4 text-gray-400" />
       );
     }
     
     return sortDirection === 'asc' ? (
-      <svg className="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12" />
-      </svg>
+      <Icon name="sort-asc" className="w-4 h-4 text-emerald-600" />
     ) : (
-      <svg className="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4h13M3 8h9m-9 4h9m5-4v12m0 0l-4-4m4 4l4-4" />
-      </svg>
+      <Icon name="sort-desc" className="w-4 h-4 text-emerald-600" />
     );
   };
 
   // Skeleton loader component
   const SkeletonLoader = () => (
-    <div className="min-h-screen bg-gray-50 py-8">
+    <div className="min-h-screen bg-white py-8">
       <div className="w-full px-4 sm:px-6 lg:px-8">
         {/* Header Skeleton */}
         <div className="w-full">
@@ -381,9 +377,7 @@ const Users = () => {
                 onClick={exportToPDF}
                 className="inline-flex items-center px-6 py-3 border border-transparent text-base font-semibold rounded-md text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 transition-colors"
               >
-                <svg className="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
+                <Icon name="export" className="w-5 h-5 mr-3" />
                 Export Users
               </button>
             </div>
@@ -394,9 +388,7 @@ const Users = () => {
           <div className="mb-6 bg-red-50 border border-red-200 rounded-lg p-4">
             <div className="flex">
               <div className="flex-shrink-0">
-                <svg className="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
-                </svg>
+                <Icon name="x-circle" className="h-5 w-5 text-red-400" />
               </div>
               <div className="ml-3">
                 <p className="text-sm font-medium text-red-800">{error}</p>
@@ -409,30 +401,7 @@ const Users = () => {
         <div className="bg-white rounded-xl border border-gray-200 p-6 mb-6">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0">
             <div className="flex-1 max-w-3xl">
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                  <svg className="h-6 w-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                  </svg>
-                </div>
-                <input
-                  type="text"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="block w-full pl-12 pr-4 py-4 text-lg font-medium text-gray-700 bg-gray-50 focus:outline-none focus:bg-white focus:ring-2 focus:ring-emerald-500 placeholder-gray-500"
-                  placeholder="Search users by name, email, or phone number..."
-                />
-                {searchTerm && (
-                  <button
-                    onClick={() => setSearchTerm('')}
-                    className="absolute inset-y-0 right-0 pr-4 flex items-center"
-                  >
-                    <svg className="h-5 w-5 text-gray-400 hover:text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                  </button>
-                )}
-              </div>
+              <SearchInput value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search users by name, email, or phone number..." onClear={() => setSearchTerm('')} />
             </div>
             
             <div className="flex items-center space-x-4">
@@ -444,9 +413,7 @@ const Users = () => {
                     : 'bg-gray-50 text-gray-700 hover:bg-gray-100'
                 } focus:outline-none focus:ring-2 focus:ring-emerald-500`}
               >
-                <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
-                </svg>
+                <Icon name="filter" className="w-5 h-5 mr-2" />
                 Filters
                 {searchTerm && (
                   <span className="ml-2 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
@@ -456,9 +423,7 @@ const Users = () => {
               </button>
               
               <div className="flex items-center space-x-2 text-base text-gray-600">
-                <svg className="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                </svg>
+                <Icon name="chart-bar" className="w-5 h-5 text-emerald-500" />
                 <span className="font-semibold text-emerald-600">{filteredAndSortedUsers.length}</span>
                 <span>of</span>
                 <span className="font-semibold text-gray-800">{users.length}</span>
@@ -481,9 +446,7 @@ const Users = () => {
                     <option value="email">Email</option>
                   </select>
                 <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-                  <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
+                  <Icon name="chevron-down" className="w-4 h-4 text-gray-500" />
                 </div>
                 </div>
                 
@@ -497,9 +460,7 @@ const Users = () => {
                     <option value="asc">Oldest First</option>
                   </select>
                 <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-                  <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
+                  <Icon name="chevron-down" className="w-4 h-4 text-gray-500" />
                 </div>
                 </div>
                 
@@ -512,9 +473,7 @@ const Users = () => {
                     <option value="inactive">Inactive</option>
                   </select>
                 <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-                  <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
+                  <Icon name="chevron-down" className="w-4 h-4 text-gray-500" />
                 </div>
               </div>
               </div>
@@ -599,9 +558,7 @@ const Users = () => {
                     <td colSpan="6" className="px-6 py-12 text-center">
                       <div className="flex flex-col items-center">
                         <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-gray-100">
-                          <svg className="h-8 w-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
-                          </svg>
+                          <Icon name="users" className="h-8 w-8 text-gray-400" />
                         </div>
                         <h3 className="mt-3 text-lg font-medium text-gray-900">No Users Found</h3>
                         <p className="mt-2 text-gray-500 max-w-md mx-auto">

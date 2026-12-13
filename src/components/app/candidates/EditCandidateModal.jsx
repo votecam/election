@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { XMarkIcon } from '@heroicons/react/24/outline';
 import axios from 'axios';
 import { Transition } from '@headlessui/react';
+import Icon from '../../common/Icon';
 
 // Create an axios instance with the correct base URL
 const api = axios.create({
@@ -359,7 +359,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
             onClick={onClose}
             className="p-2 rounded-full hover:bg-gray-100 transition-colors"
           >
-            <XMarkIcon className="h-6 w-6 text-gray-500" />
+            <Icon name="close" className="h-6 w-6 text-gray-500" />
           </button>
         </div>
 
@@ -379,9 +379,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
               <div className="mb-6 p-4 bg-emerald-50 border-l-4 border-emerald-500 text-emerald-700">
                 <div className="flex">
                   <div className="flex-shrink-0">
-                    <svg className="h-5 w-5 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                    </svg>
+                    <Icon name="check-circle" className="h-5 w-5 text-emerald-400" />
                   </div>
                   <div className="ml-3">
                     <p className="text-sm font-medium">{successMessage}</p>
@@ -403,9 +401,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
               <div className="mb-6 p-4 bg-red-50 border-l-4 border-red-500 text-red-700">
                 <div className="flex">
                   <div className="flex-shrink-0">
-                    <svg className="h-5 w-5 text-red-400" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
-                    </svg>
+                    <Icon name="x-circle" className="h-5 w-5 text-red-400" />
                   </div>
                   <div className="ml-3">
                     <p className="text-sm font-medium">{submitError}</p>
@@ -434,9 +430,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center bg-gray-200 text-gray-500">
-                      <svg className="h-10 w-10" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                      </svg>
+                      <Icon name="user" className="h-10 w-10" />
                     </div>
                   )}
                 </div>
@@ -444,9 +438,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
                 <div className="flex-1">
                   <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2">
                     <label className="inline-flex items-center px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none cursor-pointer">
-                      <svg className="h-5 w-5 mr-2 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                      </svg>
+                      <Icon name="image" className="h-5 w-5 mr-2 text-gray-500" />
                       Choose Photo
                       <input
                         type="file"
@@ -462,9 +454,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
                         onClick={handleRemovePhoto}
                         className="inline-flex items-center px-4 py-2 border border-red-300 rounded-lg text-sm font-medium text-red-600 bg-white hover:bg-red-50 focus:outline-none"
                       >
-                        <svg className="h-5 w-5 mr-2 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                        </svg>
+                        <Icon name="trash" className="h-5 w-5 mr-2 text-red-500" />
                         Remove Photo
                       </button>
                     )}
@@ -495,9 +485,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
               </label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 text-gray-600">
-                          <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                        </svg>
+                        <Icon name="user" className="h-6 w-6 text-gray-600" />
                       </div>
                       
                       {/* Vertical separator line */}
@@ -528,9 +516,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
               </label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 text-gray-600">
-                          <path d="M18 14H17V15H18V14Z M7 15H13C13.55 15 14 14.55 14 14C14 13.45 13.55 13 13 13H7C6.45 13 6 13.45 6 14C6 14.55 6.45 15 7 15Z M13 11H7C6.45 11 6 10.55 6 10C6 9.45 6.45 9 7 9H13C13.55 9 14 9.45 14 10C14 10.55 13.55 11 13 11Z M7 7H13C13.55 7 14 6.55 14 6C14 5.45 13.55 5 13 5H7C6.45 5 6 5.45 6 6C6 6.55 6.45 7 7 7Z M18 12H17V13H18V12Z M19 3H14.82C14.4 1.84 13.3 1 12 1C10.7 1 9.6 1.84 9.18 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3Z M12 3C12.55 3 13 3.45 13 4C13 4.55 12.55 5 12 5C11.45 5 11 4.55 11 4C11 3.45 11.45 3 12 3Z M19 19H5V5H19V19Z M18 10H17V11H18V10Z" />
-                        </svg>
+                        <Icon name="briefcase" className="h-6 w-6 text-gray-600" />
                       </div>
                       
                       {/* Vertical separator line */}
@@ -571,9 +557,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
                   </label>
                   <div className="relative" ref={partyDropdownRef}>
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 text-gray-600">
-                        <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
-                      </svg>
+                      <Icon name="flag" className="h-6 w-6 text-gray-600" />
                     </div>
                     
                     {/* Vertical separator line */}
@@ -581,10 +565,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
                     
                 {loadingParties ? (
                       <div className="pl-16 w-full px-4 py-3 border border-gray-300 rounded-none text-base font-medium bg-white flex items-center">
-                        <svg className="animate-spin mr-2 h-4 w-4 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                        </svg>
+                        <Icon name="spinner" className="animate-spin mr-2 h-4 w-4 text-emerald-500" />
                         Loading parties...
                       </div>
                     ) : (
@@ -642,9 +623,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
                         )}
                         
                         <span className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-                          <svg className="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                            <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
-                          </svg>
+                          <Icon name="chevron-down" className="h-5 w-5 text-gray-400" />
                         </span>
                       </button>
                     )}
@@ -718,9 +697,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
                                 
                                 {formData.party_id == party.id && (
                                   <span className="absolute inset-y-0 right-0 flex items-center pr-4 text-emerald-600">
-                                    <svg className="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                                    </svg>
+                                    <Icon name="check" className="h-5 w-5" />
                                   </span>
                                 )}
                               </li>
@@ -758,10 +735,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
                   </label>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 text-gray-600">
-                        <path d="M19 4h-4V3c0-.55-.45-1-1-1h-4c-.55 0-1 .45-1 1v1H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V6h14v14z"/>
-                        <path d="M10.92 12.94L9.5 14.36l-1.06-1.06L7.38 14.36l2.12 2.12 3.54-3.54z"/>
-                      </svg>
+                      <Icon name="calendar-check" className="h-6 w-6 text-gray-600" />
                     </div>
                     
                     {/* Vertical separator line */}
@@ -781,9 +755,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
                       )}
                       
                       <span className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-                        <svg className="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                      <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
-                    </svg>
+                        <Icon name="chevron-down" className="h-5 w-5 text-gray-400" />
                       </span>
                     </button>
                     
@@ -815,9 +787,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
                             <span className="capitalize">{type}</span>
                             {formData.election_type === type && (
                               <span className="absolute inset-y-0 right-0 flex items-center pr-4 text-emerald-600">
-                                <svg className="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                                </svg>
+                                <Icon name="check" className="h-5 w-5" />
                               </span>
                             )}
                           </div>
@@ -852,10 +822,7 @@ const EditCandidateModal = ({ isOpen, onClose, candidate, onCandidateUpdated }) 
                 >
                   {isSubmitting ? (
                   <span className="flex items-center justify-center">
-                      <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                      </svg>
+                      <Icon name="spinner" className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" />
                       Saving Changes...
                   </span>
                 ) : 'Save Changes'}

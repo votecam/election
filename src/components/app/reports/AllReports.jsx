@@ -5,6 +5,7 @@ import StatsCards from './components/StatsCards';
 import SearchAndFilters from './components/SearchAndFilters';
 import ReportsTable from './components/ReportsTable';
 import SkeletonLoader from './components/SkeletonLoader';
+import Icon from '../../common/Icon';
 
 const AllReports = () => {
   const [loading, setLoading] = useState(true);
@@ -163,9 +164,7 @@ const AllReports = () => {
         <div className="bg-white rounded-xl border border-gray-200 p-8">
           <div className="text-center">
             <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100 mb-4">
-              <svg className="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
-              </svg>
+              <Icon name="warning" className="h-6 w-6 text-red-600" />
             </div>
             <h3 className="text-lg font-medium text-gray-900 mb-2">Unable to Load Incident Reports</h3>
             <p className="text-gray-600 mb-4">{error}</p>
@@ -173,9 +172,7 @@ const AllReports = () => {
               <div className="bg-yellow-50 border border-yellow-200 rounded-md p-4 mb-4">
                 <div className="flex">
                   <div className="flex-shrink-0">
-                    <svg className="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
-                      <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
-                    </svg>
+                    <Icon name="warning" className="h-5 w-5 text-yellow-400" />
                   </div>
                   <div className="ml-3">
                     <h4 className="text-sm font-medium text-yellow-800">Server Issue Detected</h4>
@@ -191,9 +188,7 @@ const AllReports = () => {
               onClick={() => fetchIncidents(1)}
               className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500"
             >
-              <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-              </svg>
+              <Icon name="refresh" className="w-4 h-4 mr-2" />
               Try Again
             </button>
           </div>

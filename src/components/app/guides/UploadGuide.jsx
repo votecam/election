@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import apiService from '../../../services/apiService';
+import Icon from '../../common/Icon';
 
 const UploadGuide = () => {
   const [title, setTitle] = useState('');
@@ -116,9 +117,7 @@ const UploadGuide = () => {
         <div className="mb-6 p-4 bg-emerald-50 border-l-4 border-emerald-500 rounded-md">
           <div className="flex">
             <div className="flex-shrink-0">
-              <svg className="h-5 w-5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-              </svg>
+              <Icon name="check-circle" className="h-5 w-5 text-emerald-500" />
             </div>
             <div className="ml-3">
               <p className="text-base font-medium text-emerald-800">
@@ -134,9 +133,7 @@ const UploadGuide = () => {
         <div className="mb-6 p-4 bg-red-50 border-l-4 border-red-500 rounded-md">
           <div className="flex">
             <div className="flex-shrink-0">
-              <svg className="h-5 w-5 text-red-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v4a1 1 0 102 0V7zm0 8a1 1 0 10-2 0 1 1 0 102 0z" clipRule="evenodd" />
-              </svg>
+              <Icon name="alert-circle" className="h-5 w-5 text-red-500" />
             </div>
             <div className="ml-3">
               <p className="text-base font-medium text-red-800">
@@ -157,9 +154,7 @@ const UploadGuide = () => {
             </label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 text-gray-600">
-                  <path d="M19.937 8.68l-6-3.682A2 2 0 0012 5.933v-.933a1 1 0 00-1-1H5a1 1 0 00-1 1v14a1 1 0 001 1h7a1 1 0 001-1v-1h3l4 3V9a1 1 0 00-.063-.32zM12 17H6V6h6v11zm2-9h2.5l2 2v7l-2 2H14V8z" />
-                </svg>
+                <Icon name="type" className="h-6 w-6 text-gray-600" />
               </div>
               {/* Vertical separator line */}
               <div className="absolute inset-y-2 left-12 w-px bg-gray-300"></div>
@@ -189,21 +184,7 @@ const UploadGuide = () => {
             </label>
             <div className="mt-2 flex items-center justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
               <div className="space-y-2 text-center">
-                <svg
-                  className="mx-auto h-14 w-14 text-emerald-600"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth="1"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                  <polyline points="14 2 14 8 20 8" />
-                  <line x1="16" y1="13" x2="8" y2="13" />
-                  <line x1="16" y1="17" x2="8" y2="17" />
-                  <line x1="10" y1="9" x2="8" y2="9" />
-                </svg>
+                <Icon name="file-text" className="mx-auto h-14 w-14 text-emerald-600" />
                 
                 <div className="flex flex-wrap justify-center text-base text-gray-600">
                   <label
@@ -251,10 +232,7 @@ const UploadGuide = () => {
             >
               {submitting ? (
                 <div className="flex items-center justify-center">
-                  <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                  </svg>
+                  <Icon name="spinner" className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" />
                   Uploading...
                 </div>
               ) : (
@@ -278,9 +256,7 @@ const UploadGuide = () => {
             ].map((item) => (
               <div key={item.name} className="flex items-start bg-white p-3 rounded-md border border-gray-100">
                 <div className="flex-shrink-0 h-5 w-5 text-emerald-500">
-                  <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                  </svg>
+                  <Icon name="check-circle" className="h-5 w-5" />
                 </div>
                 <div className="ml-2">
                   <p className="text-base font-medium text-gray-700">{item.name}</p>

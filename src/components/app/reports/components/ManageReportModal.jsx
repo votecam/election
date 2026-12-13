@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { XMarkIcon, ExclamationTriangleIcon, CheckCircleIcon, XMarkIcon as XIcon } from '@heroicons/react/24/outline';
 import apiService from '../../../../services/apiService';
+import Icon from '../../../common/Icon';
 
 const ManageReportModal = ({ isOpen, onClose, report, onReportUpdated }) => {
   const [isVisible, setIsVisible] = useState(false);
@@ -112,7 +112,7 @@ const ManageReportModal = ({ isOpen, onClose, report, onReportUpdated }) => {
             onClick={onClose}
             className="p-2 rounded-full hover:bg-white/80 transition-colors"
           >
-            <XMarkIcon className="h-6 w-6 text-gray-500" />
+            <Icon name="close" className="h-6 w-6 text-gray-500" />
           </button>
         </div>
 
@@ -163,7 +163,7 @@ const ManageReportModal = ({ isOpen, onClose, report, onReportUpdated }) => {
                         className="flex items-center justify-between p-4 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 transition-colors"
                       >
                         <div className="flex items-center">
-                          <ExclamationTriangleIcon className="h-5 w-5 text-blue-600 mr-3" />
+                          <Icon name="warning" className="h-5 w-5 text-blue-600 mr-3" />
                           <div className="text-left">
                         <div className="text-xl font-bold text-blue-800">Investigate</div>
                             <div className="text-base text-blue-600">Escalate for detailed investigation</div>
@@ -178,7 +178,7 @@ const ManageReportModal = ({ isOpen, onClose, report, onReportUpdated }) => {
                       className="flex items-center justify-between p-4 bg-green-50 border border-green-200 rounded-lg hover:bg-green-100 transition-colors"
                     >
                       <div className="flex items-center">
-                        <CheckCircleIcon className="h-5 w-5 text-green-600 mr-3" />
+                        <Icon name="check-circle" className="h-5 w-5 text-green-600 mr-3" />
                         <div className="text-left">
                         <div className="text-xl font-bold text-green-800">Resolve</div>
                             <div className="text-base text-green-600">Mark incident as resolved</div>
@@ -192,7 +192,7 @@ const ManageReportModal = ({ isOpen, onClose, report, onReportUpdated }) => {
                       className="flex items-center justify-between p-4 bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 transition-colors"
                     >
                       <div className="flex items-center">
-                        <XIcon className="h-5 w-5 text-red-600 mr-3" />
+                        <Icon name="close" className="h-5 w-5 text-red-600 mr-3" />
                         <div className="text-left">
                         <div className="text-xl font-bold text-red-800">Dismiss</div>
                             <div className="text-base text-red-600">Dismiss incident as invalid</div>
@@ -280,7 +280,7 @@ const ManageReportModal = ({ isOpen, onClose, report, onReportUpdated }) => {
           ) : (
             <div className="text-center py-8">
               <div className="text-gray-400 mb-4">
-                <ExclamationTriangleIcon className="h-12 w-12 mx-auto" />
+                <Icon name="warning" className="h-12 w-12 mx-auto" />
               </div>
               <h3 className="text-xl font-bold text-gray-800 mb-2">No Report Selected</h3>
               <p className="text-base text-gray-600">Please select a report to manage.</p>
@@ -313,10 +313,7 @@ const ManageReportModal = ({ isOpen, onClose, report, onReportUpdated }) => {
               >
                 {isUpdating ? (
                   <div className="flex items-center">
-                    <svg className="animate-spin -ml-1 mr-2 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
+                    <Icon name="spinner" className="animate-spin -ml-1 mr-2 h-5 w-5 text-white" />
                     Updating...
                   </div>
                 ) : 'Update Status'}

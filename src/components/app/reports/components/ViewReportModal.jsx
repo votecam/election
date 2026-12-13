@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { XMarkIcon, DocumentTextIcon } from '@heroicons/react/24/outline';
+import Icon from '../../../common/Icon';
 
 
 // Video Player Component
@@ -67,9 +67,7 @@ const VideoPlayer = ({ media, index }) => {
                 onClick={togglePlayPause}
                 className="w-16 h-16 rounded-full flex items-center justify-center bg-white hover:bg-gray-100 transition-all duration-200"
               >
-                <svg className="w-8 h-8 text-gray-600 ml-1" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M8 5v14l11-7z"/>
-                </svg>
+                <Icon name="play" className="w-8 h-8 text-gray-600 ml-1" />
               </button>
             </div>
           </div>
@@ -83,9 +81,7 @@ const VideoPlayer = ({ media, index }) => {
                 onClick={togglePlayPause}
                 className="w-12 h-12 rounded-full flex items-center justify-center bg-emerald-600 hover:bg-emerald-700 transition-all duration-200"
               >
-                <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
-                </svg>
+                <Icon name="pause" className="w-6 h-6 text-white" />
               </button>
             </div>
           </div>
@@ -95,9 +91,7 @@ const VideoPlayer = ({ media, index }) => {
       {/* Video Info */}
       <div className="p-4">
         <div className="flex items-center space-x-2 mb-2">
-          <svg className="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-          </svg>
+          <Icon name="video" className="w-4 h-4 text-red-600" />
           <span className="text-sm font-medium text-gray-900">Video {index + 1}</span>
           <span className="text-xs text-gray-500">• {formatTime(duration)}</span>
         </div>
@@ -211,22 +205,16 @@ const VoiceNotePlayer = ({ media, index }) => {
           }`}
         >
           {isPlaying ? (
-            <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
-            </svg>
+            <Icon name="pause" className="w-6 h-6 text-white" />
           ) : (
-            <svg className="w-6 h-6 text-gray-600 ml-1" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M8 5v14l11-7z"/>
-            </svg>
+            <Icon name="play" className="w-6 h-6 text-gray-600 ml-1" />
           )}
         </button>
 
         {/* Voice Note Info */}
         <div className="flex-1">
           <div className="flex items-center space-x-2 mb-2">
-            <svg className="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
-            </svg>
+            <Icon name="mic" className="w-4 h-4 text-emerald-600" />
             <span className="text-sm font-medium text-gray-900">Voice Note {index + 1}</span>
             <span className="text-xs text-gray-500">• {formatTime(duration)}</span>
           </div>
@@ -349,7 +337,7 @@ const ViewReportModal = ({ isOpen, onClose, report }) => {
             }}
             className="p-2 rounded-full hover:bg-gray-100 transition-colors"
           >
-            <XMarkIcon className="h-6 w-6 text-gray-500" />
+            <Icon name="close" className="h-6 w-6 text-gray-500" />
           </button>
         </div>
 
@@ -512,9 +500,7 @@ const ViewReportModal = ({ isOpen, onClose, report }) => {
                     {report.timeline.map((event, index) => (
                       <div key={index} className="flex items-start space-x-3">
                         <div className="flex-shrink-0 w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center">
-                          <svg className="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                          </svg>
+                          <Icon name="clock" className="w-5 h-5 text-emerald-600" />
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center space-x-2">
@@ -557,9 +543,7 @@ const ViewReportModal = ({ isOpen, onClose, report }) => {
                     {report.media.filter(media => media.type === 'image').length > 0 && (
                       <div>
                         <h5 className="text-md font-medium text-gray-700 mb-3 flex items-center">
-                          <svg className="w-4 h-4 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                          </svg>
+                          <Icon name="image" className="w-4 h-4 mr-2 text-blue-600" />
                           Images ({report.media.filter(media => media.type === 'image').length})
                         </h5>
                         
@@ -583,9 +567,7 @@ const ViewReportModal = ({ isOpen, onClose, report }) => {
                                 onClick={() => setExpandedImageIndex(null)}
                                 className="absolute top-2 right-2 p-2 bg-black bg-opacity-50 rounded-full text-white hover:bg-opacity-70 transition-colors"
                               >
-                                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                                </svg>
+                                <Icon name="close" className="w-5 h-5" />
                               </button>
                             </div>
                             <div className="p-3 bg-gray-800 text-white">
@@ -631,9 +613,7 @@ const ViewReportModal = ({ isOpen, onClose, report }) => {
                     {report.media.filter(media => media.type === 'video').length > 0 && (
                       <div>
                         <h5 className="text-md font-medium text-gray-700 mb-3 flex items-center">
-                          <svg className="w-4 h-4 mr-2 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                          </svg>
+                          <Icon name="video" className="w-4 h-4 mr-2 text-red-600" />
                           Videos ({report.media.filter(media => media.type === 'video').length})
                         </h5>
                         <div className="space-y-4">
@@ -648,9 +628,7 @@ const ViewReportModal = ({ isOpen, onClose, report }) => {
                     {report.media.filter(media => media.type === 'audio').length > 0 && (
                       <div>
                         <h5 className="text-md font-medium text-gray-700 mb-3 flex items-center">
-                          <svg className="w-4 h-4 mr-2 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
-                          </svg>
+                          <Icon name="mic" className="w-4 h-4 mr-2 text-emerald-600" />
                           Voice Notes ({report.media.filter(media => media.type === 'audio').length})
                         </h5>
                         <div className="space-y-4">
@@ -664,9 +642,7 @@ const ViewReportModal = ({ isOpen, onClose, report }) => {
                 ) : (
                   <div className="text-center py-8">
                     <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
-                      </svg>
+                      <Icon name="mic" className="w-8 h-8 text-gray-400" />
                     </div>
                     <h3 className="mt-2 text-sm font-medium text-gray-900">No media attached</h3>
                     <p className="mt-1 text-sm text-gray-500">This incident report has no media files attached.</p>
@@ -677,7 +653,7 @@ const ViewReportModal = ({ isOpen, onClose, report }) => {
             </>
           ) : (
             <div className="text-center py-8">
-              <DocumentTextIcon className="mx-auto h-12 w-12 text-gray-400" />
+              <Icon name="file-text" className="mx-auto h-12 w-12 text-gray-400" />
               <h3 className="mt-2 text-sm font-medium text-gray-900">No report selected</h3>
               <p className="mt-1 text-sm text-gray-500">Please select a report to view its details.</p>
             </div>

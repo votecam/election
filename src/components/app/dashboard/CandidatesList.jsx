@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import apiService from '../../../services/apiService';
 import { useNavigate } from 'react-router-dom';
+import Icon from '../../common/Icon';
 
 // Skeleton candidate item component
 const SkeletonCandidateItem = () => {
@@ -130,9 +131,7 @@ const CandidatesList = () => {
           />
         ) : (
           // Default SVG if no logo is available
-            <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1 sm:mr-1.5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2L2 7v9.5C2 19.58 6.5 22 12 22s10-2.42 10-10.5V7L12 2z"/>
-            </svg>
+            <Icon name="flag" className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1 sm:mr-1.5" />
         )}
         <span className="truncate max-w-[80px] sm:max-w-none">{party.name}</span>
           </span>
@@ -271,9 +270,7 @@ const CandidatesList = () => {
     return (
       <div className="bg-white rounded-lg border border-gray-100 h-full flex items-center justify-center p-4 sm:p-8">
         <div className="text-red-500 text-center">
-          <svg className="h-12 w-12 text-red-500 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
+          <Icon name="alert-circle" className="h-12 w-12 text-red-500 mx-auto mb-4" />
           <div className="font-medium">{error}</div>
           <button 
             onClick={() => window.location.reload()} 
@@ -388,9 +385,7 @@ const CandidatesList = () => {
           ) : (
             <div className="flex items-center justify-center h-full p-8">
               <div className="text-center">
-                <svg className="h-12 w-12 text-gray-300 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                </svg>
+                <Icon name="users" className="h-12 w-12 text-gray-300 mx-auto mb-3" />
                 <p className="text-gray-500">No candidates found</p>
               </div>
             </div>
@@ -403,9 +398,7 @@ const CandidatesList = () => {
             className="w-full text-center text-sm sm:text-base font-medium text-emerald-600 hover:text-emerald-700 flex items-center justify-center py-1.5 transition-colors"
           >
             View all candidates
-            <svg className="ml-1 sm:ml-1.5 h-4 w-4 sm:h-5 sm:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-              <path fillRule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
-            </svg>
+            <Icon name="arrow-right" className="ml-1 sm:ml-1.5 h-4 w-4 sm:h-5 sm:w-5" />
           </button>
         </div>
       </div>

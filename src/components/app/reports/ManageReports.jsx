@@ -1,17 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  FunnelIcon, 
-  ExclamationTriangleIcon, 
-  CheckCircleIcon, 
-  ClockIcon, 
-  XMarkIcon,
-  EyeIcon,
-  ArrowDownTrayIcon
-} from '@heroicons/react/24/outline';
 import ViewReportModal from './components/ViewReportModal';
 import ManageReportModal from './components/ManageReportModal';
 import SearchAndFilters from './components/SearchAndFilters';
 import apiService from '../../../services/apiService';
+import Icon from '../../common/Icon';
 
 // Loading skeleton component
 const SkeletonLoader = () => (
@@ -286,15 +278,15 @@ const ManageReports = () => {
     
     switch (statusLower) {
       case 'pending':
-        return <ClockIcon className={`${iconClass} text-yellow-600`} />;
+        return <Icon name="clock" className={`${iconClass} text-yellow-600`} />;
       case 'investigating':
-        return <ExclamationTriangleIcon className={`${iconClass} text-blue-600`} />;
+        return <Icon name="warning" className={`${iconClass} text-blue-600`} />;
       case 'resolved':
-        return <CheckCircleIcon className={`${iconClass} text-green-600`} />;
+        return <Icon name="check-circle" className={`${iconClass} text-green-600`} />;
       case 'dismissed':
-        return <XMarkIcon className={`${iconClass} text-red-600`} />;
+        return <Icon name="close" className={`${iconClass} text-red-600`} />;
       default:
-        return <ClockIcon className={`${iconClass} text-gray-600`} />;
+        return <Icon name="clock" className={`${iconClass} text-gray-600`} />;
     }
   };
 
@@ -340,7 +332,7 @@ const ManageReports = () => {
       {successMessage && (
         <div className="bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded-r-lg">
           <div className="flex items-center">
-            <CheckCircleIcon className="h-5 w-5 text-emerald-500 mr-3" />
+            <Icon name="check-circle" className="h-5 w-5 text-emerald-500 mr-3" />
             <p className="text-emerald-700 font-medium">{successMessage}</p>
           </div>
         </div>
@@ -349,7 +341,7 @@ const ManageReports = () => {
       {error && (
         <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg">
           <div className="flex items-center">
-            <ExclamationTriangleIcon className="h-5 w-5 text-red-500 mr-3" />
+            <Icon name="warning" className="h-5 w-5 text-red-500 mr-3" />
             <p className="text-red-700 font-medium">{error}</p>
           </div>
         </div>
@@ -369,7 +361,7 @@ const ManageReports = () => {
           onClick={handleExport}
           className="inline-flex items-center px-6 py-3 border border-transparent text-base font-semibold rounded-lg text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-all duration-200"
         >
-          <ArrowDownTrayIcon className="w-5 h-5 mr-3" />
+          <Icon name="download" className="w-5 h-5 mr-3" />
             Export Reports
           </button>
       </header>
@@ -429,7 +421,7 @@ const ManageReports = () => {
             {reports.length === 0 ? (
               <div className="text-center py-12">
                 <div className="mx-auto w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-                  <FunnelIcon className="w-8 h-8 text-gray-400" />
+                  <Icon name="filter" className="w-8 h-8 text-gray-400" />
                 </div>
                 <h3 className="text-lg font-bold text-gray-900 mb-2">No reports found</h3>
                 <p className="text-base text-gray-600 font-medium">
@@ -486,25 +478,18 @@ const ManageReports = () => {
                       </p>
                       <div className="space-y-2 text-sm text-gray-600">
                         <div className="flex items-center font-medium">
-                          <svg className="w-4 h-4 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                        </svg>
+                          <Icon name="user" className="w-4 h-4 mr-2 text-gray-500" />
                           <span className="font-bold">
                         {report.reporter?.name || report.reporter?.fullDetails?.name || 'Anonymous'}
                           </span>
                       </div>
                         <div className="flex items-center font-medium">
-                          <svg className="w-4 h-4 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
+                          <Icon name="calendar" className="w-4 h-4 mr-2 text-gray-500" />
                           <span className="font-bold">{formatDate(report.createdAt)}</span>
                       </div>
                       {report.location && report.location !== 'Unknown Location' && (
                           <div className="flex items-center font-medium">
-                            <svg className="w-4 h-4 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                          </svg>
+                            <Icon name="map-pin" className="w-4 h-4 mr-2 text-gray-500" />
                             <span className="truncate font-bold">{report.location}</span>
                         </div>
                       )}
@@ -520,21 +505,21 @@ const ManageReports = () => {
                           onClick={() => handleStatusUpdate(report.id || report._id, 'investigating')}
                           className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-bold rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors"
                         >
-                          <ExclamationTriangleIcon className="w-3 h-3 mr-1" />
+                          <Icon name="warning" className="w-3 h-3 mr-1" />
                           Investigate
                         </button>
                         <button
                           onClick={() => handleStatusUpdate(report.id || report._id, 'resolved')}
                           className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-bold rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors"
                         >
-                          <CheckCircleIcon className="w-3 h-3 mr-1" />
+                          <Icon name="check-circle" className="w-3 h-3 mr-1" />
                           Resolve
                         </button>
                         <button
                           onClick={() => handleStatusUpdate(report.id || report._id, 'dismissed')}
                           className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-bold rounded-md text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors"
                         >
-                          <XMarkIcon className="w-3 h-3 mr-1" />
+                          <Icon name="close" className="w-3 h-3 mr-1" />
                           Dismiss
                         </button>
                       </>
@@ -546,14 +531,14 @@ const ManageReports = () => {
                           onClick={() => handleStatusUpdate(report.id || report._id, 'resolved')}
                           className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-bold rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors"
                         >
-                          <CheckCircleIcon className="w-3 h-3 mr-1" />
+                          <Icon name="check-circle" className="w-3 h-3 mr-1" />
                           Resolve
                         </button>
                         <button
                           onClick={() => handleStatusUpdate(report.id || report._id, 'dismissed')}
                           className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-bold rounded-md text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors"
                         >
-                          <XMarkIcon className="w-3 h-3 mr-1" />
+                          <Icon name="close" className="w-3 h-3 mr-1" />
                           Dismiss
                         </button>
                       </>
@@ -564,10 +549,7 @@ const ManageReports = () => {
                       onClick={() => handleManageReport(report)}
                       className="inline-flex items-center px-4 py-2 border border-emerald-300 text-sm font-bold rounded-md text-emerald-700 bg-emerald-50 hover:bg-emerald-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-colors"
                     >
-                      <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                      </svg>
+                      <Icon name="settings" className="w-4 h-4 mr-2" />
                       Manage
                     </button>
                     
@@ -575,7 +557,7 @@ const ManageReports = () => {
                       onClick={() => handleViewReport(report)}
                       className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-bold rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-colors"
                     >
-                      <EyeIcon className="w-4 h-4 mr-2" />
+                      <Icon name="eye" className="w-4 h-4 mr-2" />
                       View
                     </button>
                   </div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import apiService from '../../../services/apiService';
+import Icon from '../../common/Icon';
 
 const CreateNotification = () => {
   const [formData, setFormData] = useState({
@@ -162,9 +163,7 @@ const CreateNotification = () => {
         <div className="mb-6 p-4 bg-emerald-50 border-l-4 border-emerald-500">
           <div className="flex">
             <div className="flex-shrink-0">
-              <svg className="h-5 w-5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-              </svg>
+              <Icon name="check-circle" className="h-5 w-5 text-emerald-500" />
             </div>
             <div className="ml-3">
               <p className="text-base font-medium text-emerald-800">
@@ -179,9 +178,7 @@ const CreateNotification = () => {
         <div className="mb-6 p-4 bg-red-50 border-l-4 border-red-500">
           <div className="flex">
             <div className="flex-shrink-0">
-              <svg className="h-5 w-5 text-red-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
-              </svg>
+              <Icon name="alert-circle" className="h-5 w-5 text-red-500" />
             </div>
             <div className="ml-3">
               <p className="text-base font-medium text-red-800">
@@ -201,9 +198,7 @@ const CreateNotification = () => {
             </label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 text-gray-600">
-                  <path d="M13.26 3.2L13 3h-2c-.55 0-1 .45-1 1v.25C9.58 4.82 9.22 5.5 8.71 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-3.77c-.51-.5-.87-1.18-1.23-1.8L13.26 3.2zM15 9c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-9 8c0-2 4-3.1 6-3.1s6 1.1 6 3.1v1H6v-1z" />
-                </svg>
+                <Icon name="megaphone" className="h-6 w-6 text-gray-600" />
               </div>
               
               {/* Vertical separator line */}
@@ -221,9 +216,7 @@ const CreateNotification = () => {
             </div>
             {errors.title && (
               <p className="mt-1 text-sm text-red-600 font-medium flex items-center">
-                <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                  <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
-                </svg>
+                <Icon name="alert-circle" className="w-4 h-4 mr-1" />
                 {errors.title}
               </p>
             )}
@@ -250,9 +243,7 @@ const CreateNotification = () => {
             ></textarea>
             {errors.message && (
               <p className="mt-1 text-sm text-red-600 font-medium flex items-center">
-                <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                  <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
-                </svg>
+                <Icon name="alert-circle" className="w-4 h-4 mr-1" />
                 {errors.message}
               </p>
             )}
@@ -271,17 +262,12 @@ const CreateNotification = () => {
             >
               {isSubmitting ? (
                 <div className="flex items-center justify-center">
-                  <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                  </svg>
+                  <Icon name="spinner" className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" />
                   Sending...
                 </div>
               ) : (
                 <div className="flex items-center justify-center">
-                  <svg className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clipRule="evenodd" />
-                  </svg>
+                  <Icon name="plus" className="h-5 w-5 mr-2" />
                   Create Notification
                 </div>
               )}

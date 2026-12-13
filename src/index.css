@@ -39,6 +39,7 @@
   }
 
   body {
+    background-color: #fff;
     font-size: var(--text-base);
     line-height: var(--text-base--line-height);
   }

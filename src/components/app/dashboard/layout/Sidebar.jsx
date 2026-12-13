@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../../../context/AuthContext';
+import Icon from '../../../common/Icon';
 
 const Sidebar = ({ isOpen, toggleSidebar }) => {
   const location = useLocation();
@@ -256,21 +257,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                 aria-label="Close sidebar"
                 aria-expanded={isOpen}
               >
-                <svg 
-                  xmlns="http://www.w3.org/2000/svg" 
-                  className="h-6 w-6" 
-                  fill="none" 
-                  viewBox="0 0 24 24" 
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  <path 
-                    strokeLinecap="round" 
-                    strokeLinejoin="round" 
-                    strokeWidth={2} 
-                    d="M6 18L18 6M6 6l12 12" 
-                  />
-                </svg>
+                <Icon name="close" className="h-6 w-6" />
               </button>
             )}
           </div>
@@ -330,18 +317,9 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                     aria-current={isActive('/dashboard') ? 'page' : undefined}
                   >
                     <div className={`flex items-center justify-center w-9 h-9 ${isActive('/dashboard') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
-                      <svg 
-                        xmlns="http://www.w3.org/2000/svg" 
-                        width="24" 
-                        height="24" 
-                        viewBox="0 0 24 24" 
-                        className="fill-current"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 22h14a2 2 0 0 0 2-2v-9a1 1 0 0 0-.29-.71l-8-8a1 1 0 0 0-1.41 0l-8 8A1 1 0 0 0 3 11v9a2 2 0 0 0 2 2zm5-2v-5h4v5zm-5-8.59 7-7 7 7V20h-3v-5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v5H5z"></path>
-                      </svg>
+                      <Icon name="dashboard" className="h-6 w-6" />
                     </div>
-                    <span className="ml-3 font-medium text-xl whitespace-nowrap">Dashboard</span>
+                    <span className="ml-3 font-medium text-lg whitespace-nowrap">Dashboard</span>
                   </Link>
                 </li>
               )}
@@ -363,41 +341,11 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                     >
                       <div className="flex items-center">
                         <div className={`flex items-center justify-center w-9 h-9 ${isMenuActive('/app/centres') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
-                          <svg 
-                            xmlns="http://www.w3.org/2000/svg" 
-                            className="h-7 w-7" 
-                            fill="none" 
-                            viewBox="0 0 24 24" 
-                            stroke="currentColor"
-                            aria-hidden="true"
-                          >
-                            <path 
-                              strokeLinecap="round" 
-                              strokeLinejoin="round" 
-                              strokeWidth={2} 
-                              d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" 
-                            />
-                          </svg>
+                          <Icon name="building" className="h-6 w-6" />
                         </div>
-                        <span className="ml-3 font-medium text-xl whitespace-nowrap">Centre Management</span>
+                        <span className="ml-3 font-medium text-lg whitespace-nowrap">Centre Management</span>
                       </div>
-                      <svg 
-                        xmlns="http://www.w3.org/2000/svg" 
-                        className={`h-5 w-5 shrink-0 ml-2 transition-transform duration-200 ${
-                          expandedMenus.centres ? 'transform rotate-180' : ''
-                        }`} 
-                        fill="none" 
-                        viewBox="0 0 24 24" 
-                        stroke="currentColor"
-                        aria-hidden="true"
-                      >
-                        <path 
-                          strokeLinecap="round" 
-                          strokeLinejoin="round" 
-                          strokeWidth={2} 
-                          d="M19 9l-7 7-7-7" 
-                        />
-                      </svg>
+                      <Icon name="chevron-down" />
                     </button>
                     
                     {expandedMenus.centres && (
@@ -413,20 +361,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                             } transition-colors duration-200 rounded-lg focus:outline-none`}
                             aria-current={isActive('/app/centres/register') ? 'page' : undefined}
                           >
-                            <svg 
-                              className="h-5 w-5 mr-2"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            >
-                              <rect width="18" height="18" x="3" y="3" rx="2" />
-                              <path d="M12 8v8" />
-                              <path d="M8 12h8" />
-                            </svg>
-                            <span className="text-lg">Register Centre</span>
+                            <Icon name="plus-square" className="h-5 w-5 mr-2" />
+                            <span className="text-base">Register Centre</span>
                           </Link>
                         </li>
                         <li>
@@ -440,20 +376,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                             } transition-colors duration-200 rounded-lg focus:outline-none`}
                             aria-current={isActive('/app/centres/upload') ? 'page' : undefined}
                           >
-                            <svg 
-                              className="h-5 w-5 mr-2"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            >
-                              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                              <polyline points="17 8 12 3 7 8" />
-                              <line x1="12" x2="12" y1="3" y2="15" />
-                            </svg>
-                            <span className="text-lg">Upload Centre</span>
+                            <Icon name="upload" className="h-5 w-5 mr-2" />
+                            <span className="text-base">Upload Centre</span>
                           </Link>
                         </li>
                         <li>
@@ -467,19 +391,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                             } transition-colors duration-200 rounded-lg focus:outline-none`}
                             aria-current={isActive('/app/centres/manage-polling') ? 'page' : undefined}
                           >
-                            <svg 
-                              className="h-5 w-5 mr-2"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            >
-                              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-                            </svg>
-                            <span className="text-lg">Manage Centre</span>
+                            <Icon name="building" className="h-5 w-5 mr-2" />
+                            <span className="text-base">Manage Centre</span>
                           </Link>
                         </li>
                       </ul>
@@ -504,41 +417,11 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                   >
                     <div className="flex items-center">
                       <div className={`flex items-center justify-center w-9 h-9 ${isMenuActive('/app/candidates') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
-                        <svg 
-                          xmlns="http://www.w3.org/2000/svg" 
-                          className="h-7 w-7" 
-                          fill="none" 
-                          viewBox="0 0 24 24" 
-                          stroke="currentColor"
-                          aria-hidden="true"
-                        >
-                          <path 
-                            strokeLinecap="round" 
-                            strokeLinejoin="round" 
-                            strokeWidth={2} 
-                            d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" 
-                          />
-                        </svg>
+                        <Icon name="users" className="h-6 w-6" />
                       </div>
-                      <span className="ml-3 font-medium text-xl whitespace-nowrap">Candidate Management</span>
+                      <span className="ml-3 font-medium text-lg whitespace-nowrap">Candidate Management</span>
                     </div>
-                    <svg 
-                      xmlns="http://www.w3.org/2000/svg" 
-                      className={`h-5 w-5 shrink-0 ml-2 transition-transform duration-200 ${
-                        expandedMenus.candidates ? 'transform rotate-180' : ''
-                      }`} 
-                      fill="none" 
-                      viewBox="0 0 24 24" 
-                      stroke="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path 
-                        strokeLinecap="round" 
-                        strokeLinejoin="round" 
-                        strokeWidth={2} 
-                        d="M19 9l-7 7-7-7" 
-                      />
-                    </svg>
+                    <Icon name="chevron-down" />
                   </button>
                   
                   {expandedMenus.candidates && (
@@ -554,21 +437,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                           } transition-colors duration-200 rounded-lg focus:outline-none`}
                           aria-current={isActive('/app/candidates/register') ? 'page' : undefined}
                         >
-                          <svg 
-                            className="h-5 w-5 mr-2"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                            <circle cx="9" cy="7" r="4" />
-                            <path d="M19 8v6" />
-                            <path d="M16 11h6" />
-                          </svg>
-                          <span className="text-lg">Register Candidate</span>
+                          <Icon name="user-plus" className="h-5 w-5 mr-2" />
+                          <span className="text-base">Register Candidate</span>
                         </Link>
                       </li>
                   
@@ -583,21 +453,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                           } transition-colors duration-200 rounded-lg focus:outline-none`}
                           aria-current={isActive('/app/candidates/manage') ? 'page' : undefined}
                         >
-                          <svg 
-                            className="h-5 w-5 mr-2"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                            <circle cx="9" cy="7" r="4" />
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                          </svg>
-                          <span className="text-lg">Manage Candidates</span>
+                          <Icon name="users" className="h-5 w-5 mr-2" />
+                          <span className="text-base">Manage Candidates</span>
                         </Link>
                       </li>
                     </ul>
@@ -620,17 +477,9 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                   aria-current={isActive('/users') ? 'page' : undefined}
                 >
                   <div className={`flex items-center justify-center w-9 h-9 ${isActive('/users') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
-                    <svg 
-                      xmlns="http://www.w3.org/2000/svg" 
-                      viewBox="0 0 24 24" 
-                      fill="currentColor"
-                      className="h-7 w-7"
-                      aria-hidden="true"
-                    >
-                      <path d="M2 22C2 17.5817 5.58172 14 10 14C14.4183 14 18 17.5817 18 22H16C16 18.6863 13.3137 16 10 16C6.68629 16 4 18.6863 4 22H2ZM10 13C6.685 13 4 10.315 4 7C4 3.685 6.685 1 10 1C13.315 1 16 3.685 16 7C16 10.315 13.315 13 10 13ZM10 11C12.21 11 14 9.21 14 7C14 4.79 12.21 3 10 3C7.79 3 6 4.79 6 7C6 9.21 7.79 11 10 11ZM18.2837 14.7028C21.0644 15.9561 23 18.752 23 22H21C21 19.564 19.5483 17.4671 17.4628 16.5271L18.2837 14.7028ZM17.5962 3.41321C19.5944 4.23703 21 6.20361 21 8.5C21 11.3702 18.8042 13.7252 16 13.9776V11.9646C17.6967 11.7222 19 10.264 19 8.5C19 7.11935 18.2016 5.92603 17.041 5.35635L17.5962 3.41321Z"></path>
-                    </svg>
+                    <Icon name="citizens" className="h-6 w-6" />
                   </div>
-                  <span className="ml-3 font-medium text-xl whitespace-nowrap">Citizens</span>
+                  <span className="ml-3 font-medium text-lg whitespace-nowrap">Citizens</span>
                 </Link>
               </li>
               )}
@@ -652,41 +501,11 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                   >
                     <div className="flex items-center">
                       <div className={`flex items-center justify-center w-9 h-9 ${isMenuActive('/app/guides') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
-                        <svg 
-                          xmlns="http://www.w3.org/2000/svg" 
-                          className="h-7 w-7" 
-                          fill="none" 
-                          viewBox="0 0 24 24" 
-                          stroke="currentColor"
-                          aria-hidden="true"
-                        >
-                          <path 
-                            strokeLinecap="round" 
-                            strokeLinejoin="round" 
-                            strokeWidth={2} 
-                            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" 
-                          />
-                        </svg>
+                        <Icon name="book-open" className="h-6 w-6" />
                       </div>
-                      <span className="ml-3 font-medium text-xl whitespace-nowrap">Guide Management</span>
+                      <span className="ml-3 font-medium text-lg whitespace-nowrap">Guide Management</span>
                     </div>
-                    <svg 
-                      xmlns="http://www.w3.org/2000/svg" 
-                      className={`h-5 w-5 shrink-0 ml-2 transition-transform duration-200 ${
-                        expandedMenus.guides ? 'transform rotate-180' : ''
-                      }`} 
-                      fill="none" 
-                      viewBox="0 0 24 24" 
-                      stroke="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path 
-                        strokeLinecap="round" 
-                        strokeLinejoin="round" 
-                        strokeWidth={2} 
-                        d="M19 9l-7 7-7-7" 
-                      />
-                    </svg>
+                    <Icon name="chevron-down" />
                   </button>
                   
                   {expandedMenus.guides && (
@@ -702,20 +521,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                           } transition-colors duration-200 rounded-lg focus:outline-none`}
                           aria-current={isActive('/app/guides/upload') ? 'page' : undefined}
                         >
-                          <svg 
-                            className="h-5 w-5 mr-2"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                            <polyline points="17 8 12 3 7 8" />
-                            <line x1="12" x2="12" y1="3" y2="15" />
-                          </svg>
-                          <span className="text-lg">Upload Guide</span>
+                          <Icon name="upload" className="h-5 w-5 mr-2" />
+                          <span className="text-base">Upload Guide</span>
                         </Link>
                       </li>
                       <li>
@@ -729,19 +536,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                           } transition-colors duration-200 rounded-lg focus:outline-none`}
                           aria-current={isActive('/app/guides/manage') ? 'page' : undefined}
                         >
-                          <svg 
-                            className="h-5 w-5 mr-2"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-                          </svg>
-                          <span className="text-lg">Manage Guides</span>
+                          <Icon name="file-text" className="h-5 w-5 mr-2" />
+                          <span className="text-base">Manage Guides</span>
                         </Link>
                       </li>
                     </ul>
@@ -764,16 +560,9 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                   aria-current={isActive('/analytics') ? 'page' : undefined}
                 >
                   <div className={`flex items-center justify-center w-9 h-9 ${isActive('/analytics') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
-                    <svg 
-                      xmlns="http://www.w3.org/2000/svg" 
-                      viewBox="0 0 24 24" 
-                      fill="currentColor"
-                      className="w-7 h-7"
-                    >
-                      <path d="M9 2.4578V4.58152C6.06817 5.76829 4 8.64262 4 12C4 16.4183 7.58172 20 12 20C15.3574 20 18.2317 17.9318 19.4185 15H21.5422C20.2679 19.0571 16.4776 22 12 22C6.47715 22 2 17.5228 2 12C2 7.52236 4.94289 3.73207 9 2.4578ZM12 2C17.5228 2 22 6.47715 22 12C22 12.3375 21.9833 12.6711 21.9506 13H11V2.04938C11.3289 2.01672 11.6625 2 12 2ZM13 4.06189V11H19.9381C19.4869 7.38128 16.6187 4.51314 13 4.06189Z"></path>
-                    </svg>
+                    <Icon name="chart-pie" className="h-6 w-6" />
                   </div>
-                  <span className="ml-3 font-medium text-xl whitespace-nowrap">Analytics</span>
+                  <span className="ml-3 font-medium text-lg whitespace-nowrap">Analytics</span>
                 </Link>
               </li>
               )}
@@ -794,41 +583,11 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                   >
                     <div className="flex items-center">
                       <div className={`flex items-center justify-center w-9 h-9 ${isMenuActive('/app/administrators') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
-                        <svg 
-                          xmlns="http://www.w3.org/2000/svg" 
-                          viewBox="0 0 24 24" 
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="w-7 h-7"
-                        >
-                          <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                          <circle cx="8.5" cy="7" r="4"></circle>
-                          <path d="M20 8v6"></path>
-                          <path d="M23 11h-6"></path>
-                        </svg>
+                        <Icon name="user-shield" className="h-6 w-6" />
                       </div>
-                      <span className="ml-3 font-medium text-xl whitespace-nowrap">Administrators</span>
+                      <span className="ml-3 font-medium text-lg whitespace-nowrap">Administrators</span>
                     </div>
-                    <svg 
-                      xmlns="http://www.w3.org/2000/svg" 
-                      className={`h-5 w-5 shrink-0 ml-2 transition-transform duration-200 ${
-                        expandedMenus.administrators ? 'transform rotate-180' : ''
-                      }`} 
-                      fill="none" 
-                      viewBox="0 0 24 24" 
-                      stroke="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path 
-                        strokeLinecap="round" 
-                        strokeLinejoin="round" 
-                        strokeWidth={2} 
-                        d="M19 9l-7 7-7-7" 
-                      />
-                    </svg>
+                    <Icon name="chevron-down" />
                   </button>
                   
                   {expandedMenus.administrators && (
@@ -844,20 +603,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                           } transition-colors duration-200 rounded-lg focus:outline-none`}
                           aria-current={isActive('/app/administrator') ? 'page' : undefined}
                         >
-                          <svg 
-                            className="h-5 w-5 mr-2"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <rect width="18" height="18" x="3" y="3" rx="2" />
-                            <path d="M12 8v8" />
-                            <path d="M8 12h8" />
-                          </svg>
-                          <span className="text-lg">Add/Create Admin</span>
+                          <Icon name="user-plus" className="h-5 w-5 mr-2" />
+                          <span className="text-base">Add/Create Admin</span>
                         </Link>
                       </li>
                       <li>
@@ -871,19 +618,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                           } transition-colors duration-200 rounded-lg focus:outline-none`}
                           aria-current={isActive('/app/administrators/all') ? 'page' : undefined}
                         >
-                          <svg 
-                            className="h-5 w-5 mr-2"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-                          </svg>
-                          <span className="text-lg">View All Admins</span>
+                          <Icon name="user-shield" className="h-5 w-5 mr-2" />
+                          <span className="text-base">View All Admins</span>
                         </Link>
                       </li>
                     </ul>
@@ -906,18 +642,9 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                   aria-current={isActive('/feedback') ? 'page' : undefined}
                 >
                   <div className={`flex items-center justify-center w-9 h-9 ${isActive('/feedback') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
-                    <svg 
-                      xmlns="http://www.w3.org/2000/svg" 
-                      width="24" 
-                      height="24" 
-                      viewBox="0 0 24 24" 
-                      className="fill-current"
-                      aria-hidden="true"
-                    >
-                      <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z"/>
-                    </svg>
+                    <Icon name="feedback" className="h-6 w-6" />
                   </div>
-                  <span className="ml-3 font-medium text-xl whitespace-nowrap">Feedback</span>
+                  <span className="ml-3 font-medium text-lg whitespace-nowrap">Feedback</span>
                 </Link>
               </li>
               )}
@@ -937,40 +664,11 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                   >
                     <div className="flex items-center">
                       <div className={`flex items-center justify-center w-9 h-9 ${isMenuActive('/app/reports') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
-                        <svg 
-                          xmlns="http://www.w3.org/2000/svg" 
-                          width="24" 
-                          height="24" 
-                          viewBox="0 0 24 24" 
-                          className="fill-current"
-                          aria-hidden="true"
-                        >
-                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                          <polyline points="14,2 14,8 20,8"/>
-                          <line x1="16" y1="13" x2="8" y2="13"/>
-                          <line x1="16" y1="17" x2="8" y2="17"/>
-                          <polyline points="10,9 9,9 8,9"/>
-                        </svg>
+                        <Icon name="report" className="h-6 w-6" />
                       </div>
-                      <span className="ml-3 font-medium text-xl whitespace-nowrap">Citizens Reports</span>
+                      <span className="ml-3 font-medium text-lg whitespace-nowrap">Citizens Reports</span>
                     </div>
-                    <svg 
-                      xmlns="http://www.w3.org/2000/svg" 
-                      className={`h-5 w-5 shrink-0 ml-2 transition-transform duration-200 ${
-                        expandedMenus.reports ? 'transform rotate-180' : ''
-                      }`} 
-                      fill="none" 
-                      viewBox="0 0 24 24" 
-                      stroke="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path 
-                        strokeLinecap="round" 
-                        strokeLinejoin="round" 
-                        strokeWidth={2} 
-                        d="M19 9l-7 7-7-7" 
-                      />
-                    </svg>
+                    <Icon name="chevron-down" />
                   </button>
                   
                   {expandedMenus.reports && (
@@ -986,19 +684,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                           } transition-colors duration-200 rounded-lg focus:outline-none`}
                           aria-current={isActive('/app/reports/all') ? 'page' : undefined}
                         >
-                          <svg 
-                            className="h-5 w-5 mr-2"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-                          </svg>
-                          <span className="text-lg">All Reports</span>
+                          <Icon name="report" className="h-5 w-5 mr-2" />
+                          <span className="text-base">All Reports</span>
                         </Link>
                       </li>
                       <li>
@@ -1012,18 +699,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                           } transition-colors duration-200 rounded-lg focus:outline-none`}
                           aria-current={isActive('/app/reports/manage') ? 'page' : undefined}
                         >
-                          <svg 
-                            className="h-5 w-5 mr-2"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4" />
-                          </svg>
-                          <span className="text-lg">Manage Reports</span>
+                          <Icon name="sliders" className="h-5 w-5 mr-2" />
+                          <span className="text-base">Manage Reports</span>
                         </Link>
                       </li>
                     </ul>
@@ -1047,39 +724,11 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                   >
                     <div className="flex items-center">
                       <div className={`flex items-center justify-center w-9 h-9 ${isMenuActive('/app/notifications') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
-                        <svg 
-                          xmlns="http://www.w3.org/2000/svg" 
-                          viewBox="0 0 24 24" 
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="w-7 h-7"
-                        >
-                          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-                        </svg>
+                        <Icon name="bell" className="h-6 w-6" />
                       </div>
-                      <span className="ml-3 font-medium text-xl whitespace-nowrap">Notifications</span>
+                      <span className="ml-3 font-medium text-lg whitespace-nowrap">Notifications</span>
                     </div>
-                    <svg 
-                      xmlns="http://www.w3.org/2000/svg" 
-                      className={`h-5 w-5 shrink-0 ml-2 transition-transform duration-200 ${
-                        expandedMenus.notifications ? 'transform rotate-180' : ''
-                      }`} 
-                      fill="none" 
-                      viewBox="0 0 24 24" 
-                      stroke="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path 
-                        strokeLinecap="round" 
-                        strokeLinejoin="round" 
-                        strokeWidth={2} 
-                        d="M19 9l-7 7-7-7" 
-                      />
-                    </svg>
+                    <Icon name="chevron-down" />
                   </button>
                   
                   {expandedMenus.notifications && (
@@ -1095,20 +744,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                           } transition-colors duration-200 rounded-lg focus:outline-none`}
                           aria-current={isActive('/app/notifications/create') ? 'page' : undefined}
                         >
-                          <svg 
-                            className="h-5 w-5 mr-2"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <rect width="18" height="18" x="3" y="3" rx="2" />
-                            <path d="M12 8v8" />
-                            <path d="M8 12h8" />
-                          </svg>
-                          <span className="text-lg">Create Notification</span>
+                          <Icon name="plus-square" className="h-5 w-5 mr-2" />
+                          <span className="text-base">Create Notification</span>
                         </Link>
                       </li>
                       <li>
@@ -1122,19 +759,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                           } transition-colors duration-200 rounded-lg focus:outline-none`}
                           aria-current={isActive('/app/notifications/all') ? 'page' : undefined}
                         >
-                          <svg 
-                            className="h-5 w-5 mr-2"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-                          </svg>
-                          <span className="text-lg">All Notifications</span>
+                          <Icon name="bell" className="h-5 w-5 mr-2" />
+                          <span className="text-base">All Notifications</span>
                         </Link>
                       </li>
                     </ul>
@@ -1155,41 +781,11 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                   >
                     <div className="flex items-center">
                       <div className={`flex items-center justify-center w-9 h-9 ${isMenuActive('/app/settings') ? 'text-gray-800' : 'text-white group-hover:text-white'}`}>
-                        <svg 
-                          xmlns="http://www.w3.org/2000/svg" 
-                          width="24" 
-                          height="24" 
-                          viewBox="0 0 24 24" 
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="w-7 h-7"
-                        >
-                          <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
-                          <circle cx="12" cy="12" r="3"></circle>
-                        </svg>
+                        <Icon name="settings" className="h-6 w-6" />
                       </div>
-                      <span className="ml-3 font-medium text-xl whitespace-nowrap">Settings</span>
+                      <span className="ml-3 font-medium text-lg whitespace-nowrap">Settings</span>
                     </div>
-                    <svg 
-                      xmlns="http://www.w3.org/2000/svg" 
-                      className={`h-5 w-5 shrink-0 ml-2 transition-transform duration-200 ${
-                        expandedMenus.settings ? 'transform rotate-180' : ''
-                      }`} 
-                      fill="none" 
-                      viewBox="0 0 24 24" 
-                      stroke="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path 
-                        strokeLinecap="round" 
-                        strokeLinejoin="round" 
-                        strokeWidth={2} 
-                        d="M19 9l-7 7-7-7" 
-                      />
-                    </svg>
+                    <Icon name="chevron-down" />
                   </button>
                   
                   {expandedMenus.settings && (
@@ -1205,20 +801,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                           } transition-colors duration-200 rounded-lg focus:outline-none`}
                           aria-current={isActive('/app/settings') && location.pathname === '/app/settings' ? 'page' : undefined}
                         >
-                          <svg 
-                            className="h-5 w-5 mr-2"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <rect width="18" height="18" x="3" y="3" rx="2" />
-                            <path d="M12 8v8" />
-                            <path d="M8 12h8" />
-                          </svg>
-                          <span className="text-lg">Add Settings</span>
+                          <Icon name="plus-square" className="h-5 w-5 mr-2" />
+                          <span className="text-base">Add Settings</span>
                         </Link>
                       </li>
                       <li>
@@ -1232,19 +816,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                           } transition-colors duration-200 rounded-lg focus:outline-none`}
                           aria-current={isActive('/app/settings/manage') ? 'page' : undefined}
                         >
-                          <svg 
-                            className="h-5 w-5 mr-2"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-                          </svg>
-                          <span className="text-lg">Manage Settings</span>
+                          <Icon name="sliders" className="h-5 w-5 mr-2" />
+                          <span className="text-base">Manage Settings</span>
                         </Link>
                       </li>
                     </ul>

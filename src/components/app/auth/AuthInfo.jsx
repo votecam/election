@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import Icon from '../../common/Icon';
 
 const AuthSidebar = ({ title }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -161,39 +162,27 @@ const AuthSidebar = ({ title }) => {
             
             <div className="pt-6 grid grid-cols-2 gap-x-8 gap-y-5 max-w-md mt-20">
               <div className="flex items-start space-x-3 animate-fadeInItem" style={{ animationDelay: '0.1s' }}>
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 mt-0.5 flex-shrink-0" style={{ color: "white" }} viewBox="0 0 20 20" fill="currentColor">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                </svg>
+                <Icon name="check-circle" className="h-8 w-8 mt-0.5 flex-shrink-0" style={{ color: "white" }} />
                 <span className="text-white font-medium text-2xl">Voter Guides</span>
               </div>
               <div className="flex items-start space-x-3 animate-fadeInItem" style={{ animationDelay: '0.2s' }}>
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 mt-0.5 flex-shrink-0" style={{ color: "white" }} viewBox="0 0 20 20" fill="currentColor">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                </svg>
+                <Icon name="check-circle" className="h-8 w-8 mt-0.5 flex-shrink-0" style={{ color: "white" }} />
                 <span className="text-white font-medium text-2xl">Candidate Profiles</span>
               </div>
               <div className="flex items-start space-x-3 animate-fadeInItem" style={{ animationDelay: '0.3s' }}>
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 mt-0.5 flex-shrink-0" style={{ color: "white" }} viewBox="0 0 20 20" fill="currentColor">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                </svg>
+                <Icon name="check-circle" className="h-8 w-8 mt-0.5 flex-shrink-0" style={{ color: "white" }} />
                 <span className="text-white font-medium text-2xl">Polling Locations</span>
               </div>
               <div className="flex items-start space-x-3 animate-fadeInItem" style={{ animationDelay: '0.4s' }}>
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 mt-0.5 flex-shrink-0" style={{ color: "white" }} viewBox="0 0 20 20" fill="currentColor">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                </svg>
+                <Icon name="check-circle" className="h-8 w-8 mt-0.5 flex-shrink-0" style={{ color: "white" }} />
                 <span className="text-white font-medium text-2xl">Key Dates</span>
               </div>
               <div className="flex items-start space-x-3 animate-fadeInItem" style={{ animationDelay: '0.5s' }}>
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 mt-0.5 flex-shrink-0" style={{ color: "white" }} viewBox="0 0 20 20" fill="currentColor">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                </svg>
+                <Icon name="check-circle" className="h-8 w-8 mt-0.5 flex-shrink-0" style={{ color: "white" }} />
                 <span className="text-white font-medium text-2xl">Civic Education</span>
               </div>
               <div className="flex items-start space-x-3 animate-fadeInItem" style={{ animationDelay: '0.6s' }}>
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 mt-0.5 flex-shrink-0" style={{ color: "white" }} viewBox="0 0 20 20" fill="currentColor">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                </svg>
+                <Icon name="check-circle" className="h-8 w-8 mt-0.5 flex-shrink-0" style={{ color: "white" }} />
                 <span className="text-white font-medium text-2xl">Citizen Feedback</span>
               </div>
             </div>
